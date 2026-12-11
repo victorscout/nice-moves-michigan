@@ -481,9 +481,10 @@ const doc = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(site.title)}</title>
   <meta name="description" content="${esc(site.description)}">
-  <link rel="canonical" href="${esc(url)}/">
+  <link rel="canonical" href="${esc(url)}/">${site.noindex ? `
+  <meta name="robots" content="noindex, nofollow">` : ""}
   <meta name="theme-color" content="${esc(themeColor)}">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(site.business_name)}">
   <meta property="og:title" content="${esc(site.title)}">
@@ -522,8 +523,13 @@ for (const f of readdirSync(join(ROOT, "img"), { withFileTypes: true })) {
 
 copyFileSync(join(ROOT, "favicons", `${design}.svg`), join(DIST, "favicon.svg"));
 
-writeFileSync(join(DIST, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`);
+/* While the site is parked somewhere that is not its real address, or is
+   still missing its carrier numbers, keeping it out of search is the point.
+   An indexed preview competes with the business's own listing and sends
+   people to a form that goes nowhere. */
+writeFileSync(join(DIST, "robots.txt"), site.noindex
+  ? `User-agent: *\nDisallow: /\n`
+  : `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`);
 
 writeFileSync(join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -576,6 +582,10 @@ move-out cleaning.
 `);
 
 
+
+if (site.noindex)
+  console.log("\n  NOTE: this build is set to stay out of search (site.noindex).\n" +
+              "  Turn it off in the editor when the real domain is live.\n");
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0) + " KB";
 console.log(`

@@ -39,6 +39,7 @@ content:
           - { name: headline, label: Headline on the front page, type: string, description: "Leave empty to keep the wording that comes with the design you picked. Type something here and it replaces it on every design. Aim for under 50 characters." }
           - { name: intro, label: The line under the headline, type: text, description: "Leave empty to keep the design's own wording. Two sentences at most." }
           - { name: title, label: Browser tab and Google headline, type: string, description: "Around 60 characters. Put the town in it." }
+          - { name: noindex, label: Keep this site out of Google for now, type: boolean, description: "Leave ticked until the real domain is live and the license numbers are filled in. Untick it to let Google find the site." }
           - { name: description, label: Google description, type: text, description: "Around 155 characters. This is the gray text under your name in search results." }
 
       - name: business

@@ -1,0 +1,588 @@
+#!/usr/bin/env node
+/**
+ * Builds the live site from content/site.json + templates/<design>.html.
+ *
+ * Run `npm run build` locally, or let Cloudflare Pages run it on every save
+ * from the editor. Output goes to dist/, which is what gets served.
+ *
+ * Nothing here has a fallback value on purpose: a missing or misspelt field
+ * stops the build with the field named, rather than quietly publishing a
+ * page with a hole in it.
+ */
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const DIST = join(ROOT, "dist");
+
+const DESIGNS = {
+  "build-sheet":  "The Build Sheet",
+  "pad-strap":    "Pad & Strap",
+  "inventory":    "The Inventory",
+  "soft-landing": "Soft Landing",
+};
+
+/* Tokens that land inside the calculator's JavaScript. They must be numbers,
+   or the page would ship with a syntax error that no test would catch. */
+const NUMERIC = new Set(["rate_2", "rate_3", "rate_4", "min_hours", "deposit_pct"]);
+
+/* Fields the business may legitimately not have yet. Left empty they render
+   as the ruled blank the design draws, which reads as "to be filled in"
+   rather than as a broken page. Everything else is required. */
+const OPTIONAL = new Set([
+  "rate_caveat", "social_note", "rev1_detail", "rev2_detail",
+  "usdot", "mc", "state_reg", "fv_deductible", "fv_per_1000",
+  "late_minutes", "late_credit", "claim_ack_days", "claim_settle",
+  "faq_2bed_low", "faq_2bed_high", "deposit_amount", "reply_hours",
+  "moves_completed", "years_running",
+  "crew_1_name", "crew_2_name", "crew_3_name",
+]);
+
+/* Fields where the surrounding sentence already supplies the label or unit. */
+/* Empty means "leave nothing behind", not "draw a ruled blank". */
+const SILENT = new Set(["rate_caveat", "social_note", "rev1_detail", "rev2_detail"]);
+
+const STRIP = new Set([
+  "usdot", "mc", "fv_deductible", "fv_per_1000",
+  "late_minutes", "claim_ack_days", "reply_hours",
+]);
+
+const BLANK = '<span class="blank">&nbsp;</span>';
+
+/* These three blanks sit inside an <h3>. Left as a bare rule the heading has
+   no accessible name, so a screen reader announces "heading level 3" and
+   nothing else, and search engines see an empty heading. The ruled blank
+   still draws; the words beside it are read aloud but never shown. */
+const HEADING_BLANKS = new Set(["crew_1_name", "crew_2_name", "crew_3_name"]);
+const HIDDEN_LABEL = '<span class="vh">Name to be added</span>';
+const VISUALLY_HIDDEN_CSS =
+  "\n.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;" +
+  "overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}\n";
+
+/* 07:00 -> 7am, 20:00 -> 8pm, 13:30 -> 1:30pm */
+const hhmm = (t) => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(t));
+  if (!m) die(`Opening hours must look like 07:00. Got "${t}".`);
+  const h = +m[1], mi = +m[2];
+  if (h > 23 || mi > 59) die(`"${t}" is not a real time.`);
+  const suffix = h < 12 ? "am" : "pm";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return mi ? `${h12}:${m[2]}${suffix}` : `${h12}${suffix}`;
+};
+
+const esc = (v) =>
+  String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+           .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function die(msg) {
+  console.error("\n  Build stopped: " + msg + "\n");
+  process.exit(1);
+}
+
+// ---------------------------------------------------------------- content
+/* Trim every string on the way in. A trailing space pasted into the editor
+   used to reach canonical, og:url, the sitemap and the JSON-LD. */
+const trimDeep = (v) =>
+  typeof v === "string" ? v.trim()
+  : Array.isArray(v) ? v.map(trimDeep)
+  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, trimDeep(x)]))
+  : v;
+const content = trimDeep(JSON.parse(readFileSync(join(ROOT, "content/site.json"), "utf8")));
+const { design, site, business, rates, social, fields, forms, photos } = content;
+
+for (const [key, val] of Object.entries({ site, business, rates, social, fields, forms, photos }))
+  if (!val || typeof val !== "object")
+    die(`content/site.json is missing the "${key}" section, or it is not an object.`);
+
+if (!Array.isArray(business.areas_served) || !business.areas_served.length)
+  die(`"business.areas_served" has to be a list of town names; Google reads it.`);
+
+if (!/^https:\/\/[^\s/]+\/?$/.test(site.url))
+  die(`"Website address" should be just the domain, like https://nicemovesmi.com, got "${site.url}"`);
+
+/* A rate of 0 is not a rate. The old code divided deposit_percent by 100
+   before checking it, and "" / 100 is 0 in JavaScript, so clearing the box
+   published a $0 deposit without a word of complaint. */
+const num = (v, label, { min = 0, max = Infinity, integer = false } = {}) => {
+  if (typeof v !== "number" || !Number.isFinite(v))
+    die(`"${label}" has to be a number. Got ${JSON.stringify(v)}.`);
+  if (v <= min) die(`"${label}" has to be more than ${min}. Got ${v}.`);
+  if (v > max) die(`"${label}" cannot be more than ${max}. Got ${v}.`);
+  if (integer && !Number.isInteger(v)) die(`"${label}" has to be a whole number. Got ${v}.`);
+  return v;
+};
+num(rates.two_movers_hourly,   "Two movers and a truck, per hour");
+num(rates.three_movers_hourly, "Three movers and a truck, per hour");
+num(rates.four_movers_hourly,  "Four movers and a truck, per hour");
+num(rates.minimum_hours,       "Minimum hours charged", { max: 24 });
+if (!["percent", "flat"].includes(rates.deposit_type))
+  die(`"How the deposit is worked out" must be either percent or flat. Got "${rates.deposit_type}".`);
+if (rates.deposit_type === "flat") {
+  if (!String(rates.deposit_flat || "").trim())
+    die(`The deposit is set to a flat amount, so "Deposit, flat amount" cannot be empty.`);
+} else {
+  num(rates.deposit_percent, "Deposit, as a percentage", { max: 100 });
+}
+
+/* The old site published two different phone numbers, one in the copy and a
+   different one behind the call button. Two fields here could recreate that
+   exactly, so they have to agree. */
+const digits = (v) => String(v).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+if (digits(business.phone_display) !== digits(business.phone_e164))
+  die(`"Phone, as written on the page" (${business.phone_display}) and ` +
+      `"Phone, for the tap-to-call button" (${business.phone_e164}) are different numbers. ` +
+      `That is the bug the old site had.`);
+if (!/^\+1\d{10}$/.test(business.phone_e164))
+  die(`"Phone, for the tap-to-call button" must look like +15863356990. Got "${business.phone_e164}".`);
+
+for (const [key, entry] of Object.entries(social)) {
+  if (!entry.live) continue;
+  if (!/^https:\/\/\S+$/.test(entry.url || ""))
+    die(`The ${key} profile is ticked live but its link is "${entry.url}". ` +
+        `It has to start with https:// or it will not work.`);
+}
+
+if (forms.endpoint && !forms.subject)
+  die(`"Subject line on the email you receive" cannot be empty once a form endpoint is set.`);
+
+if (!DESIGNS[design])
+  die(`"design" is "${design}". It has to be one of: ${Object.keys(DESIGNS).join(", ")}`);
+
+const tmplPath = join(ROOT, "templates", `${design}.html`);
+let tpl;
+try { tpl = readFileSync(tmplPath, "utf8"); }
+catch { die(`no template at templates/${design}.html`); }
+
+/* One flat lookup for every {{token}} in the templates. */
+const values = {
+  phone_display: business.phone_display,
+  phone_e164:    business.phone_e164,
+  email:         business.email,
+  addr_street:   business.address_street,
+  addr_city:     business.address_city,
+  /* Opening hours used to be written into the markup AND into the structured
+     data, so editing one left Google disagreeing with the page. */
+  hours_line:    `${hhmm(business.opens)} to ${hhmm(business.closes)}`,
+  /* The FAQ used to carry its own deposit wording, which could contradict the
+     calculator on the same page. It is derived now. */
+  /* Written once, read by the questions section and the calculator, so a
+     flat deposit and a percentage can never end up contradicting each other
+     on the same page. */
+  deposit_amount: rates.deposit_type === "flat"
+                    ? String(rates.deposit_flat)
+                    : `${rates.deposit_percent} percent`,
+  /* Shown only while the business is still running on market estimates.
+     Tick "these are my own rates" in the editor and it disappears, instead
+     of a disclaimer that contradicts the price forever. */
+  /* Each photograph and the words that describe it, so swapping a stock
+     frame for one of the crew's own also updates what a screen reader and
+     Google are told it shows. */
+  ...Object.fromEntries(Object.entries(photos).flatMap(([role, p]) => [
+    [`photo_${role}`, p.file],
+    [`photo_${role}_alt`, p.alt],
+  ])),
+  headline:      site.headline,
+  intro:         site.intro,
+  rate_caveat:   rates.are_estimates
+                   ? "The figures here are Metro Detroit market rates, not a quote for your move. "
+                   : "",
+  /* Replaces a sentence that told the customer which profile the owner
+     ought to claim first. It disappears on its own once any profile is up. */
+  social_note:   Object.values(social).some((p) => p.live) ? "" : "We are setting these up now.",
+  rate_2:        rates.two_movers_hourly,
+  rate_3:        rates.three_movers_hourly,
+  rate_4:        rates.four_movers_hourly,
+  min_hours:     rates.minimum_hours,
+  deposit_pct:   rates.deposit_type === "flat" ? 0 : rates.deposit_percent / 100,
+  ...fields,
+};
+
+// ------------------------------------------------------------ substitution
+const missing = [];
+const unknown = [];
+
+let page = tpl
+  .replace(/\{\{social:(\w+)\}\}/g, (_, key) => {
+    const entry = social[key];
+    if (!entry) { missing.push(`social.${key}`); return ""; }
+    // A profile that does not exist yet stays visibly not-live rather than
+    // becoming a link to nowhere.
+    return entry.live && entry.url
+      ? `href="${esc(entry.url)}" target="_blank" rel="noopener"`
+      : 'href="#" aria-disabled="true"';
+  })
+  /* {{name|the design's own wording}} lets a field be optional WITHOUT
+     leaving a hole: empty falls back to what the template already said.
+     That is how the hero headline stays different on each design until the
+     business decides it wants one line of its own everywhere. */
+  .replace(/\{\{(~?)([a-z0-9_]+)\|([^}]*)\}\}/g, (_, optional, name, fallback) => {
+    const raw = values[name];
+    const empty = raw === "" || raw === null || raw === undefined;
+    return empty ? fallback : esc(raw);
+  })
+  .replace(/\{\{(~?)([a-z0-9_]+)\}\}/g, (_, optional, name) => {
+    if (!(name in values)) { unknown.push(name); return ""; }
+    const raw = values[name];
+    const empty = raw === "" || raw === null || raw === undefined;
+
+    if (empty) {
+      // prose that simply disappears when it does not apply
+      if (SILENT.has(name)) return "";
+      if (optional || OPTIONAL.has(name))
+        return HEADING_BLANKS.has(name) ? BLANK + HIDDEN_LABEL : BLANK;
+      missing.push(name);
+      return "";
+    }
+    /* The template already prints "USDOT", the dollar sign and the word
+       "minutes". Somebody filling the form in will naturally type them too,
+       so strip them rather than publish "USDOT USDOT 3918274". */
+    if (STRIP.has(name)) {
+      const cleaned = String(raw).trim()
+        .replace(/^(usdot|mc|dot)\s*[#:]?\s*/i, "")
+        .replace(/^\$\s*/, "")
+        .replace(/\s*(minutes|minute|mins|min|hours|hour|hrs|business days|days|day)\.?$/i, "")
+        .trim();
+      if (!cleaned) { missing.push(name); return ""; }
+      return esc(cleaned);
+    }
+    if (NUMERIC.has(name)) {
+      if (typeof raw !== "number" || !Number.isFinite(raw))
+        die(`"${name}" has to be a number, got ${JSON.stringify(raw)}. ` +
+            `It is used inside the price calculator.`);
+      return String(raw);
+    }
+    return esc(raw);
+  });
+
+if (unknown.length)
+  die(`the template asks for fields that site.json does not have: ${[...new Set(unknown)].join(", ")}`);
+if (missing.length)
+  die(`these fields are required and are empty: ${[...new Set(missing)].join(", ")}`);
+
+const leftover = page.match(/\{\{[^}]*\}\}/g);
+if (leftover) die(`tokens were left unreplaced: ${[...new Set(leftover)].join(", ")}`);
+
+
+// ------------------------------------------------------------- the form
+/* The designs ship the quote form with validation and a success panel but
+   no destination. Give it one in content/site.json and it posts for real;
+   leave it empty and the page keeps saying plainly that nothing was sent,
+   which is the only honest thing to show. A form that looks like it worked
+   and quietly drops the lead is worse than no form at all. */
+const FIELD_NAMES = {
+  qname: "Name", qphone: "Phone", qemail: "Email",
+  qfrom: "Moving from", qto: "Moving to", qsize: "Home size",
+  qdate: "Move date", qheavy: "Heavy, fragile or awkward",
+};
+
+for (const [id, label] of Object.entries(FIELD_NAMES)) {
+  const re = new RegExp(`(<(?:input|select|textarea)\\b)([^>]*\\bid="${id}")`, "g");
+  const before = page;
+  page = page.replace(re, `$1 name="${label}"$2`);
+  if (page === before) die(`the form field "${id}" was not found in ${design}`);
+}
+// Formspree and most endpoints treat a field called _gotcha as the spam trap.
+page = page.replace('id="qcap" name="captcha"', 'id="qcap" name="_gotcha"');
+
+/* Give the form a method even when it has nowhere to go. Without one, a
+   submit that escapes the JavaScript handler reloads the page with the
+   visitor's name and phone number in the address bar. */
+page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)")(?![^>]*\bmethod=)/,
+  '$1 method="POST"');
+
+const SUCCESS_LINE =
+  /form\.style\.display\s*=\s*'none';\s*sent\.classList\.add\('show'\);\s*sent\.focus\(\);/;
+
+if (forms.endpoint) {
+  if (!/^https:\/\/\S+$/.test(forms.endpoint))
+    die(`forms.endpoint must be an https address, got "${forms.endpoint}"`);
+
+  page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)")/,
+    `$1 action="${esc(forms.endpoint)}"`);
+
+  page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)"[^>]*>)/,
+    `$1<input type="hidden" name="_subject" value="${esc(forms.subject)}">`);
+
+  if (!SUCCESS_LINE.test(page)) die(`could not find the form's success step in ${design}`);
+  page = page.replace(SUCCESS_LINE, "NM_send(form, sent);");
+
+  page = page.replace("</script>", `
+function NM_send(form, sent){
+  var restore = sent.innerHTML;
+  form.style.display = 'none';
+  sent.classList.add('show');
+  sent.innerHTML = '<h3>Sending your details</h3>';
+  sent.focus();
+  fetch(form.action, {
+    method: 'POST',
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    sent.innerHTML = restore;
+  }).catch(function(){
+    sent.innerHTML = '<h3>That did not send.</h3><p>Something went wrong at our end, ' +
+      'and we would rather tell you than lose your details. Please call or text ' +
+      '<a href="tel:${esc(business.phone_e164)}">${esc(business.phone_display)}</a>.</p>';
+  });
+}
+</script>`);
+
+  page = page.replace(
+    "This is a design demonstration, so nothing was actually sent. On the live site you would get a text back inside the hours promised beside this form.",
+    "We have it. You will get a reply on the number you gave us, inside the hours promised beside this form.");
+  page = page.replace(
+    "This is a design demonstration, so nothing was sent anywhere. On the live site this is where the confirmation would appear.",
+    "We have it. You will get a reply on the number you gave us, inside the hours promised beside this form.");
+} else {
+  console.warn(
+    "\n  WARNING: forms.endpoint is empty, so the quote form sends nowhere.\n" +
+    "  The page says so in as many words, but do not go live like this.\n" +
+    "  See 'Making the form send' in the README.\n");
+}
+
+
+/* Carry the calculator's answers into the quote form.
+   Somebody spends two minutes telling the estimator where they are moving,
+   how big the place is, whether there are stairs and what is heavy, then
+   clicks through to the form and is asked to type it all again. Most people
+   do not. The form also never asked about stairs or packing at all, so the
+   business lost the two answers that move a price the most. */
+page = page.replace("</script>", `
+(function(){
+  var form = document.getElementById('rqForm') || document.getElementById('quoteForm');
+  if (!form || !window.NM) return;
+
+  var summary = document.createElement('input');
+  summary.type = 'hidden';
+  summary.name = 'From the price calculator';
+  form.appendChild(summary);
+
+  function labelOf(list, id){
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label;
+    return '';
+  }
+
+  function fill(){
+    var S = NM.state;
+
+    // Never overwrite something the visitor has already typed.
+    var pairs = [['qfrom', S.from], ['qto', S.to], ['qdate', S.date]];
+    for (var i = 0; i < pairs.length; i++){
+      var el = document.getElementById(pairs[i][0]);
+      if (el && !el.value && pairs[i][1]) el.value = pairs[i][1];
+    }
+
+    /* The calculator says "3 bedroom", the dropdown says "Three bedroom".
+       Matched on plain text, not a regex: a regex here lives inside a
+       template literal, where \\b is a backspace, and the word boundaries
+       silently became control characters. Keep these in step with the
+       dropdown's options and with NM.SIZES. */
+    var SIZE_MATCH = {
+      studio: 'studio', '1bed': 'one bedroom', '2bed': 'two bedroom',
+      '3bed': 'three bedroom', '4bed': 'four bedroom', office: 'office'
+    };
+    var sel = document.getElementById('qsize');
+    if (sel && !sel.value && S.size && SIZE_MATCH[S.size]){
+      for (var j = 0; j < sel.options.length; j++){
+        if (sel.options[j].text.toLowerCase().indexOf(SIZE_MATCH[S.size]) === 0){
+          sel.selectedIndex = j; break;
+        }
+      }
+    }
+
+    var bits = [];
+    if (S.size)   bits.push('Size: ' + labelOf(NM.SIZES, S.size));
+    if (S.access) bits.push('Access: ' + labelOf(NM.ACCESS, S.access));
+    if (S.pack)   bits.push('Packing: ' + labelOf(NM.PACK, S.pack));
+    if (S.heavy && S.heavy.length)
+      bits.push('Heavy: ' + S.heavy.map(function(h){ return labelOf(NM.HEAVY, h); }).join(', '));
+    var q = NM.quote();
+    if (q && q.mid) bits.push('Estimate shown: ' + NM.money(q.low) + ' to ' + NM.money(q.high));
+    summary.value = bits.join(' | ');
+  }
+
+  /* Run it whenever the calculator changes, not only when the form is
+     touched. fill() never overwrites something already typed, so this is
+     safe to call often, and it means the answers are waiting however the
+     visitor reaches the form: clicking the button, scrolling, or tabbing. */
+  document.addEventListener('change', fill);
+  document.addEventListener('input', fill);
+  form.addEventListener('submit', fill);
+  fill();
+})();
+</script>`);
+
+// --------------------------------------------------------- document shell
+/* The templates carry their own <title>, <style>, font <link>s and <script>
+   inline, in that order. Split them out so the result is a valid document
+   with a real <head>, instead of metadata stranded in the body. */
+const styleAt = page.indexOf("<style>");
+const styleEnd = page.indexOf("</style>") + "</style>".length;
+const scriptAt = page.indexOf("<script>");
+if (styleAt < 0 || scriptAt < 0) die("template is missing its <style> or <script> block");
+
+const preamble = page.slice(0, styleAt);
+const css      = page.slice(styleAt, styleEnd)
+                     .replace("</style>", VISUALLY_HIDDEN_CSS + "</style>");
+const body     = page.slice(styleEnd, scriptAt);
+const script   = page.slice(scriptAt);
+
+const fontLinks = [...preamble.matchAll(/<link [^>]*>/g)].map((m) => m[0]).join("\n  ");
+const themeMatch = preamble.match(/<meta name="theme-color" content="([^"]+)">/);
+const themeColor = themeMatch ? themeMatch[1] : "#16181A";
+
+const url = site.url.replace(/\/+$/, "");
+
+/* Structured data. Google reads this to build the local listing. There is
+   deliberately no aggregateRating: inventing one is a manual-action risk,
+   and the reviews on the page are not posted anywhere independent yet. */
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  name: site.business_name,
+  description: site.description,
+  url: url + "/",
+  telephone: business.phone_e164,
+  email: business.email,
+  /* Follows whichever photograph is set as the hero, so swapping it also
+     changes the picture Google and every chat app show. */
+  image: `${url}/${photos.hero.file}`,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.address_street,
+    addressLocality: business.address_locality,
+    addressRegion: business.address_region,
+    postalCode: business.address_postal_code,
+    addressCountry: "US",
+  },
+  areaServed: business.areas_served.map((name) => ({ "@type": "City", name })),
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    opens: business.opens,
+    closes: business.closes,
+  }],
+};
+if (fields.usdot) jsonld.identifier = `USDOT ${fields.usdot}`;
+
+/* JSON.stringify leaves "<" alone, so a value containing </script> would end
+   the block early and spill the rest of the JSON into the page as markup.
+   Escaping it keeps the JSON valid and the element closed. */
+const jsonldSafe = JSON.stringify(jsonld, null, 2)
+  .replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+
+const doc = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(site.title)}</title>
+  <meta name="description" content="${esc(site.description)}">
+  <link rel="canonical" href="${esc(url)}/">
+  <meta name="theme-color" content="${esc(themeColor)}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${esc(site.business_name)}">
+  <meta property="og:title" content="${esc(site.title)}">
+  <meta property="og:description" content="${esc(site.description)}">
+  <meta property="og:url" content="${esc(url)}/">
+  <meta property="og:image" content="${esc(url)}/${esc(photos.hero.file)}">
+  <meta name="twitter:card" content="summary_large_image">
+  ${fontLinks}
+  <script type="application/ld+json">${jsonldSafe}</script>
+  ${css}
+</head>
+<body>
+${body.trim()}
+${script}
+</body>
+</html>
+`;
+
+// ------------------------------------------------------------------ write
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(join(DIST, "img"), { recursive: true });
+writeFileSync(join(DIST, "index.html"), doc);
+
+/* The editor can delete and rename files in img/. Without this the build
+   happily ships a page whose hero photo 404s. */
+const wanted = [...new Set([...page.matchAll(/src="(img\/[^"]+)"/g)].map((m) => m[1]))];
+const absent = wanted.filter((p) => !existsSync(join(ROOT, p)));
+if (absent.length)
+  die(`the page needs images that are not in the img folder: ${absent.join(", ")}. ` +
+      `If they were renamed or deleted in the editor, put them back.`);
+
+for (const f of readdirSync(join(ROOT, "img"), { withFileTypes: true })) {
+  if (!f.isFile() || f.name.startsWith(".")) continue;
+  copyFileSync(join(ROOT, "img", f.name), join(DIST, "img", f.name));
+}
+
+copyFileSync(join(ROOT, "favicons", `${design}.svg`), join(DIST, "favicon.svg"));
+
+writeFileSync(join(DIST, "robots.txt"),
+  `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`);
+
+writeFileSync(join(DIST, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  `  <url><loc>${url}/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n` +
+  `</urlset>\n`);
+
+/* A plain-text summary for AI assistants and agents that fetch the site.
+   Worth being straight about this: it is not a ranking factor and the major
+   search crawlers ignore it. What actually gets a business quoted by an AI
+   answer is on the page already — real headings, the structured data above,
+   and questions answered in full sentences. This costs nothing and some
+   agents do read it. */
+const r = content.rates;
+writeFileSync(join(DIST, "llms.txt"),
+`# ${site.business_name}
+
+> ${site.description}
+
+Movers based in ${business.address_locality}, ${business.address_region}. \
+Local moves charged by the hour; long-distance priced on distance and volume.
+
+## Contact
+- Phone and text: ${business.phone_display} (${business.phone_e164})
+- Email: ${business.email}
+- Address: ${business.address_street}, ${business.address_city}
+- Crews work ${business.opens} to ${business.closes}; phone answered any hour
+
+## Rates
+- Two movers and a truck: $${r.two_movers_hourly} per hour
+- Three movers and a truck: $${r.three_movers_hourly} per hour
+- Four movers and a truck: $${r.four_movers_hourly} per hour
+- Minimum ${r.minimum_hours} hours, travel to you included
+- Deposit ${r.deposit_percent} percent, taken off the final bill
+- Included: truck, fuel, quilted pads, shrink wrap, straps, dollies, floor
+  protection, beds dismantled and rebuilt, a written inventory signed at both ends
+
+## Areas served
+${business.areas_served.join(", ")}
+
+## Services
+Local moves, out-of-state moves, packing and unpacking, safes and pianos,
+single heavy items, furniture assembly, storage between closings, car hauling,
+move-out cleaning.
+
+## Notes
+- Prices shown are market estimates for Metro Detroit unless the business has
+  replaced them with its own.
+- ${url}/
+`);
+
+
+
+const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0) + " KB";
+console.log(`
+  Built "${DESIGNS[design]}"  ->  dist/
+    index.html    ${kb(doc)}
+    images        ${readdirSync(join(DIST, "img")).length} files
+    extras        favicon.svg, robots.txt, sitemap.xml, llms.txt
+    live at       ${url}/
+`);
+

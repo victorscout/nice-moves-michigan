@@ -1,0 +1,1621 @@
+<title>Nice Moves Michigan, Pad &amp; Strap</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..125,400..900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* ============================================================
+   NICE MOVES MICHIGAN   Pad & Strap
+   The quilted moving pad and the ratchet strap. Archivo at expanded
+   widths for display (American freight lettering), IBM Plex Sans for
+   reading. Gold is the binding thread; webbing orange belongs to the
+   primary action and nothing else.
+   ============================================================ */
+:root{
+  --pad:#22262B; --pad-deep:#15181C; --pad-raise:#2B3036; --pad-line:#3B4249;
+  --canvas:#E7E6E1; --canvas-2:#DBDAD3; --canvas-line:#C4C3BA;
+  --ink:#14171A; --ink-2:#4A4F54;
+  --binding:#D8A62B; --binding-ink:#6A5107;
+  --strap:#E05A1A; --strap-deep:#B4440F;
+  --on-pad:#F1F0EB; --on-pad-2:#ADB2B0;
+  --good:#2E6B40; --good-lit:#86C79A;
+  --page:var(--canvas); --fg:var(--ink); --fg-2:var(--ink-2);
+  --line:var(--canvas-line); --panel:#FDFCFA; --accent:var(--binding-ink);
+  --quilt:rgba(255,255,255,.030);
+  --lift:0 1px 2px rgba(20,23,26,.05), 0 6px 14px -8px rgba(20,23,26,.14);
+  --lift-2:0 3px 7px rgba(20,23,26,.09), 0 22px 46px -20px rgba(20,23,26,.3);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#131619;--fg:#F1F0EB;--fg-2:#ADB2B0;--line:#2E343A;
+    --panel:#1B1F23;--canvas:#1B1F23;--canvas-2:#22262B;--canvas-line:#313840;
+    --accent:var(--binding);--good:var(--good-lit);
+    --lift:0 1px 2px rgba(0,0,0,.45), 0 6px 14px -8px rgba(0,0,0,.65);
+    --lift-2:0 3px 7px rgba(0,0,0,.5), 0 22px 46px -20px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --page:#131619;--fg:#F1F0EB;--fg-2:#ADB2B0;--line:#2E343A;
+  --panel:#1B1F23;--canvas:#1B1F23;--canvas-2:#22262B;--canvas-line:#313840;
+  --accent:var(--binding);--good:var(--good-lit);
+  --lift:0 1px 2px rgba(0,0,0,.45), 0 6px 14px -8px rgba(0,0,0,.65);
+  --lift-2:0 3px 7px rgba(0,0,0,.5), 0 22px 46px -20px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--fg);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.62;letter-spacing:0;-webkit-font-smoothing:antialiased}
+::selection{background:var(--binding);color:#14171A}
+:root{caret-color:var(--strap);scrollbar-color:var(--line) transparent}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--strap);outline-offset:3px;border-radius:2px}
+.pad :is(a,button,summary,input,select):focus-visible{outline-color:var(--binding)}
+img{max-width:100%}
+.pad{
+  background-color:var(--pad);color:var(--on-pad);
+  background-image:repeating-linear-gradient(45deg,transparent 0 44px,var(--quilt) 44px 45px),repeating-linear-gradient(-45deg,transparent 0 44px,var(--quilt) 44px 45px);
+  position:relative;
+}
+.pad::before,.pad::after{content:"";position:absolute;left:0;right:0;height:2px;z-index:2;background:repeating-linear-gradient(to right,var(--binding) 0 12px,transparent 12px 21px);opacity:.55}
+.pad::before{top:0}.pad::after{bottom:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 112,"wght" 800;letter-spacing:-.038em;line-height:1.0;margin:0;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(3rem,8vw,5.6rem);letter-spacing:-.046em;line-height:.97}
+h2{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.036em;line-height:1.0}
+h3{font-size:clamp(1.14rem,1.8vw,1.42rem);font-variation-settings:"wdth" 104,"wght" 700;letter-spacing:-.021em;line-height:1.16}
+h4{font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:1.02rem;margin:0 0 6px}
+/* Structure says h3, because these sit directly under the section's h2.
+   Appearance has to stay exactly as the h4 it replaced, so inherit back
+   everything the h1,h2,h3 rule would impose, then re-apply the h4
+   declarations. Do NOT collapse this into the plain h3 rule. */
+h3.sub{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;text-wrap:wrap;margin:0;font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:1.02rem;margin:0 0 6px}
+
+p{margin:0 0 1.05em}
+.lede{font-size:clamp(1.08rem,1.6vw,1.3rem);line-height:1.52;color:var(--fg-2);max-width:54ch}
+.pad .lede{color:var(--on-pad-2)}
+.n{font-variant-numeric:tabular-nums}
+.strap-btn{--tack:rgba(20,23,26,.4);display:inline-flex;align-items:center;justify-content:center;gap:.8em;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;font-size:1.02rem;background:var(--strap);color:#14171A;border:0;padding:1em 1.6em 1em 2.3em;border-radius:3px;text-decoration:none;cursor:pointer;position:relative;min-height:52px;box-shadow:inset 0 -3px 0 rgba(20,23,26,.24),var(--lift);transition:background-color .22s var(--ease),box-shadow .32s var(--ease),transform .32s var(--ease)}
+.strap-btn::before{content:"";position:absolute;left:.85em;top:.72em;bottom:.72em;width:4px;border-radius:2px;background:repeating-linear-gradient(to bottom,var(--tack) 0 4px,transparent 4px 8px);transition:top .32s var(--ease),bottom .32s var(--ease)}
+.strap-btn:hover{background:var(--strap-deep);transform:translateY(-2px);box-shadow:inset 0 -2px 0 rgba(20,23,26,.3),var(--lift-2)}
+.strap-btn:hover::before{top:.45em;bottom:.45em}
+.strap-btn:active{transform:translateY(1px)}
+.ghost-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;font-size:1.02rem;padding:1em 1.5em;border-radius:3px;text-decoration:none;cursor:pointer;color:var(--fg);background:transparent;border:1.5px solid var(--line);transition:border-color .22s,background-color .22s,transform .32s var(--ease)}
+.ghost-btn:hover{border-color:var(--accent);background:var(--canvas-2);transform:translateY(-2px)}
+.pad .ghost-btn,.hero .ghost-btn{color:var(--on-pad);border-color:rgba(255,255,255,.34)}
+.pad .ghost-btn:hover,.hero .ghost-btn:hover{border-color:var(--binding);background:rgba(255,255,255,.09)}
+.blank{display:inline-block;min-width:3.2ch;padding:0 .25em;border-bottom:2px dashed var(--accent);color:var(--accent);font-variant-numeric:tabular-nums;text-align:center}
+.pad .blank{border-bottom-color:var(--binding);color:var(--binding)}
+.topline{background:var(--pad-deep);color:var(--on-pad);font-size:.9rem}
+.topline .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:3px 30px;padding:10px 28px}
+.topline a{color:var(--binding);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:.45em}
+.topline a:hover{text-decoration:underline;text-underline-offset:4px}
+.topline span{color:var(--on-pad-2)}
+header.site{position:sticky;top:0;z-index:60;background:var(--page);transition:box-shadow .3s var(--ease)}
+header.site.lifted{box-shadow:0 1px 0 var(--line),0 8px 26px -18px rgba(0,0,0,.45)}
+header.site .wrap{display:flex;align-items:center;gap:20px;padding-top:15px;padding-bottom:15px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:none}
+.brand svg{width:44px;height:44px;flex:none}
+.brand .nm{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108,"wght" 800;font-size:1.3rem;letter-spacing:-.045em;line-height:.95;display:block}
+.brand .mi{font-size:.74rem;color:var(--fg-2);display:block;margin-top:2px}
+nav.main{margin-left:auto;display:flex;align-items:center;gap:2px}
+nav.main a{color:var(--fg);text-decoration:none;font-weight:500;font-size:.94rem;padding:11px 11px;border-radius:3px;position:relative}
+nav.main a::after{content:"";position:absolute;left:11px;right:11px;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav.main a:hover::after{transform:scaleX(1)}
+nav.main a.strap-btn{color:#14171A}
+nav.main a.strap-btn::after{display:none}
+.menu-btn{display:none;margin-left:auto;width:50px;height:50px;align-items:center;justify-content:center;background:transparent;border:1.5px solid var(--line);border-radius:3px;color:var(--fg);cursor:pointer}
+.hero{position:relative;background:var(--pad-deep);color:var(--on-pad);overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(44px,6vw,78px);padding-bottom:clamp(92px,9vw,122px);text-align:center}
+.hero h1{color:var(--on-pad);max-width:17ch;margin:0 auto}
+.hero .lede{margin:22px auto 0;max-width:58ch}
+.hero-strap{position:relative;margin:28px auto 0;max-width:420px;height:26px}
+.hero-strap .web{position:absolute;left:0;top:7px;height:12px;right:0;border-radius:2px;background:var(--strap);background-image:repeating-linear-gradient(to right,rgba(20,23,26,.22) 0 3px,transparent 3px 11px);transform-origin:left center;transform:scaleX(.22);animation:pull 1.25s var(--ease) .35s forwards;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+@keyframes pull{to{transform:scaleX(1)}}
+.hero-strap .buckle{position:absolute;right:0;top:0;width:26px;height:26px;border-radius:3px;background:var(--binding);box-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0;transform:scale(.4) rotate(-20deg);animation:setBuckle .5s var(--ease) 1.5s forwards}
+.hero-strap .buckle::after{content:"";position:absolute;inset:7px 5px;border:2px solid rgba(20,23,26,.55);border-radius:1px}
+@keyframes setBuckle{to{opacity:1;transform:scale(1) rotate(0)}}
+.hero .acts{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px;justify-content:center}
+.hero-note{margin:16px auto 0;font-size:.93rem;color:var(--on-pad-2);max-width:52ch}
+
+/* the truck leads the page: full frame, nothing cropped, no scrim over the livery */
+.hero-shot{position:relative;margin:clamp(34px,4.5vw,54px) 0 0;border-radius:7px;overflow:hidden;box-shadow:var(--lift-2);background:var(--pad-raise)}
+.hero-shot img{display:block;width:100%;height:auto;aspect-ratio:1800/982;object-fit:cover}
+.hero-shot .soft{position:absolute;inset:0;filter:blur(20px);transform:scale(1.05);opacity:1;animation:settleIn 1.15s var(--ease) .06s forwards}
+@keyframes settleIn{to{opacity:0;transform:scale(1)}}
+
+/* size picker rides the lower edge of the photograph as a floating material */
+.sizebar{
+  position:relative;z-index:2;margin:-58px auto 0;max-width:860px;
+  background:color-mix(in srgb, var(--pad-raise) 82%, transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:20px 22px;
+  box-shadow:var(--lift-2);text-align:left;
+}
+.sizebar h2{font-size:1.14rem;font-variation-settings:"wdth" 106,"wght" 700;color:var(--on-pad);letter-spacing:-.022em;margin-bottom:4px}
+.sizebar > p{margin:0 0 14px;font-size:.92rem;color:var(--on-pad-2)}
+.sizepick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sizepick button{font:inherit;font-size:.93rem;font-weight:600;padding:13px 6px;min-height:50px;cursor:pointer;background:rgba(255,255,255,.08);color:var(--on-pad);border:1.5px solid rgba(255,255,255,.2);border-radius:4px;transition:background-color .2s,border-color .2s,transform .22s var(--ease)}
+.sizepick button:hover{background:rgba(255,255,255,.16);border-color:var(--binding);transform:translateY(-2px)}
+.sizebar .after{margin:13px 0 0;font-size:.87rem;color:var(--on-pad-2)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-shot .soft{animation:fadeOnly .45s ease forwards}
+  @keyframes fadeOnly{to{opacity:0}}
+  .hero-strap .web{animation:none;transform:scaleX(1)}
+  .hero-strap .buckle{animation:none;opacity:1;transform:none}
+  *{transition-duration:.01ms !important}
+}
+.trust{background:var(--pad);color:var(--on-pad);border-top:1px solid var(--pad-line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));padding-top:0;padding-bottom:0}
+.trust div{padding:24px 24px 24px 0;border-right:1px solid var(--pad-line)}
+.trust div:last-child{border-right:0}
+.trust b{display:block;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112,"wght" 800;font-size:1.6rem;letter-spacing:-.035em;line-height:1;margin-bottom:7px}
+.trust span{font-size:.91rem;color:var(--on-pad-2);line-height:1.4;display:block}
+section{padding:clamp(56px,8vw,104px) 0}
+.sec-intro{margin-bottom:clamp(32px,4.5vw,52px)}
+.sec-intro h2{max-width:17ch}
+.sec-intro p{margin-top:18px;color:var(--fg-2);font-size:1.08rem;max-width:50ch}
+.pad .sec-intro p{color:var(--on-pad-2)}
+.est-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,52px);align-items:start}
+.est-form{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:clamp(22px,3vw,32px);box-shadow:var(--lift)}
+.q{padding:20px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:0}
+.q:last-of-type{border-bottom:0;padding-bottom:0}
+.q > h3{margin-bottom:12px}
+.q .why{font-size:.88rem;color:var(--fg-2);margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border:1.5px solid var(--line);border-radius:3px;font-size:.95rem;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.opts input:hover + span{border-color:var(--fg-2)}
+.opts input:focus-visible + span{outline:3px solid var(--strap);outline-offset:2px}
+.opts input:checked + span{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+:root[data-theme="dark"] .opts input:checked + span{background:var(--binding);color:#14171A;border-color:var(--binding)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opts input:checked + span{background:var(--binding);color:#14171A;border-color:var(--binding)}}
+.est-out{position:sticky;top:94px;background:var(--pad);color:var(--on-pad);border-radius:5px;padding:clamp(24px,3vw,32px);box-shadow:var(--lift-2)}
+.est-out .label{font-size:.95rem;color:var(--on-pad-2);margin:0 0 10px}
+.est-range{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 118,"wght" 800;font-size:clamp(2.2rem,4.4vw,3.2rem);letter-spacing:-.05em;line-height:.92;font-variant-numeric:tabular-nums;display:block}
+.est-sub{margin:14px 0 0;font-size:.97rem;color:var(--on-pad-2)}
+.est-break{margin-top:22px;padding-top:20px;border-top:1px solid var(--pad-line)}
+.est-break dl{display:grid;grid-template-columns:1fr auto;gap:11px 16px;margin:0;font-size:.95rem}
+.est-break dt{color:var(--on-pad-2)}
+.est-break dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--on-pad)}
+.est-out .strap-btn{width:100%;margin-top:24px}
+.est-caveat{margin-top:18px;padding:14px 16px;border:1px dashed var(--binding);border-radius:3px;font-size:.87rem;color:var(--on-pad-2);line-height:1.5}
+.est-caveat b{color:var(--binding);display:block;margin-bottom:4px;font-weight:600}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));border-top:2px solid var(--fg)}
+.rate{padding:26px 26px 26px 0;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.rate:last-child{border-right:0}
+.rate h3{color:var(--fg-2);margin-bottom:14px}
+.rate .amount{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 118,"wght" 800;font-size:clamp(1.9rem,3.6vw,2.6rem);letter-spacing:-.05em;line-height:.9;display:block;font-variant-numeric:tabular-nums}
+.rate .amount .per{font-size:.35em;font-variation-settings:"wdth" 100,"wght" 600;letter-spacing:0;margin-left:.2em}
+.rate p{margin:13px 0 0;font-size:.92rem;color:var(--fg-2);line-height:1.5}
+.included{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 32px;padding-top:26px;border-top:1px solid var(--line);list-style:none;padding-left:0}
+.included li{display:grid;grid-template-columns:20px 1fr;gap:11px;font-size:.96rem;align-items:start}
+.included svg{margin-top:4px;color:var(--good)}
+.day{border-top:2px solid var(--pad-line);margin-top:8px}
+.day-row{display:grid;grid-template-columns:minmax(0,9ch) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--pad-line)}
+.day-row .t{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108,"wght" 700;font-size:1.05rem;color:var(--binding);font-variant-numeric:tabular-nums;padding-top:2px}
+.day-row h3{color:var(--on-pad);margin-bottom:8px}
+.day-row p{color:var(--on-pad-2);margin:0;max-width:62ch}
+.day-row .you{margin-top:12px;font-size:.93rem;color:var(--on-pad);padding-left:14px;border-left:2px solid var(--binding)}
+.vs{width:100%;border-collapse:collapse;margin-top:6px}
+.vs caption{text-align:left;padding:0 0 20px;color:var(--fg-2);max-width:64ch;font-size:1.02rem}
+.vs th,.vs td{padding:17px 18px 17px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.96rem}
+.vs thead th{border-bottom:2px solid var(--fg);font-weight:600;font-size:.95rem;padding-bottom:12px}
+.vs thead th.us{color:var(--accent)}
+.vs tbody th{font-weight:600;color:var(--fg);padding-right:26px}
+.vs td{color:var(--fg-2)}
+.vs td.us{color:var(--fg);font-weight:500;background:var(--canvas-2)}
+.vs tr:last-child :is(th,td){border-bottom:0}
+.svc{border-top:2px solid var(--fg)}
+.svc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(20px,4vw,54px);align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.svc-row--text{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.svc-row h3{margin-bottom:10px}
+.svc-row p{color:var(--fg-2);margin:0;max-width:48ch}
+.svc-row figure{margin:0;border-radius:4px;overflow:hidden;background:var(--canvas-2);box-shadow:var(--lift)}
+.svc-row figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;filter:saturate(.76) contrast(1.05);transition:transform .4s var(--ease),filter .6s var(--ease)}
+.svc-row:hover figure img{transform:scale(1.035);filter:saturate(.92) contrast(1.05)}
+.svc-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 34px}
+.svc-mini div h4{margin-bottom:5px}
+.svc-mini div p{font-size:.93rem;color:var(--fg-2);margin:0}
+.protect-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,5vw,64px);align-items:center}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--pad-line)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li::before{counter-increment:step;content:counter(step);font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100,"wght" 700;font-size:.95rem;color:var(--binding);padding-top:.2em;font-variant-numeric:tabular-nums}
+.steps h3{margin-bottom:6px;color:var(--on-pad)}
+.steps p{margin:0;color:var(--on-pad-2);font-size:.96rem;max-width:44ch}
+#protect figure{margin:0;border-radius:4px;overflow:hidden;box-shadow:var(--lift-2)}
+#protect figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.74) contrast(1.06)}
+#protect figcaption{font-size:.9rem;color:var(--on-pad-2);padding:14px 2px 0}
+.cover{width:100%;border-collapse:collapse;margin-top:46px}
+.cover caption{text-align:left;padding:0 0 18px;color:var(--on-pad-2);max-width:64ch;font-size:1.01rem}
+.cover th,.cover td{padding:18px 20px 18px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--pad-line);font-size:.96rem}
+.cover thead th{border-bottom:2px solid var(--on-pad-2);color:var(--on-pad);font-weight:600;font-size:.94rem}
+.cover tbody th{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;font-size:1.05rem;color:var(--on-pad);white-space:nowrap;padding-right:28px}
+.cover td{color:var(--on-pad-2)}
+.cover tr:last-child :is(th,td){border-bottom:0}
+.guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));border-top:2px solid var(--fg)}
+.guard{padding:28px 28px 28px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.guard:last-child{border-right:0}
+.guard h3{margin-bottom:10px}
+.guard p{margin:0;color:var(--fg-2);font-size:.95rem}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:26px}
+.crew-card{border-top:2px solid var(--fg);padding-top:20px}
+.slot{border:1.5px dashed var(--accent);border-radius:4px;background:var(--canvas-2);display:grid;place-items:center;text-align:center;padding:18px}
+.slot span{font-size:.84rem;color:var(--fg-2);line-height:1.45;max-width:24ch}
+.crew-card .slot{aspect-ratio:1/1;margin-bottom:16px}
+.crew-card h3{margin-bottom:4px}
+.crew-card .role{color:var(--accent);font-weight:600;font-size:.92rem;margin:0 0 9px}
+.crew-card p{margin:0;color:var(--fg-2);font-size:.94rem}
+.area{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(26px,4.5vw,56px);align-items:start}
+.area svg{width:100%;height:auto;display:block;border-radius:4px;box-shadow:var(--lift)}
+.area table{width:100%;border-collapse:collapse;font-size:1rem}
+.area td{padding:11px 0;border-bottom:1px solid var(--line)}
+.area td:last-child{text-align:right;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.area tr:first-child td{font-weight:600}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.rev{margin:0;border-top:2px solid var(--fg);padding-top:20px;display:flex;flex-direction:column}
+.stars{display:flex;gap:2px;margin-bottom:14px;color:var(--binding-ink)}
+:root[data-theme="dark"] .stars{color:var(--binding)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars{color:var(--binding)}}
+.rev p{font-size:1.06rem;line-height:1.48;margin:0 0 20px;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 96,"wght" 500;letter-spacing:-.014em;flex:1}
+.rev footer{display:flex;align-items:center;gap:13px;font-size:.92rem;color:var(--fg-2)}
+.rev footer .av{width:46px;height:46px;border-radius:50%;flex:none;background:var(--canvas-2);border:1.5px dashed var(--accent);display:grid;place-items:center;font-size:.62rem;color:var(--fg-2);text-align:center;line-height:1.15;padding:3px}
+.rev footer b{display:block;color:var(--fg);font-weight:600;font-size:1rem}
+.rev--slot{opacity:.95}
+.rev--slot p{color:var(--fg-2);font-family:"IBM Plex Sans",sans-serif;font-size:.97rem;font-weight:400;letter-spacing:0;border:1.5px dashed var(--accent);border-radius:4px;padding:18px}
+.caveat{margin-top:36px;padding:22px 24px;background:var(--canvas-2);border-radius:4px;max-width:70ch;color:var(--fg-2);font-size:.97rem}
+.caveat b{display:block;color:var(--fg);font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;margin-bottom:6px;font-size:1.04rem}
+.faq{border-top:2px solid var(--fg);max-width:880px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;gap:18px;padding:22px 0;cursor:pointer;list-style:none;min-height:52px;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;font-size:1.1rem;letter-spacing:-.018em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:1}
+.faq summary svg{flex:none;color:var(--fg-2);transition:transform .35s var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq .a{padding:0 0 24px;color:var(--fg-2);max-width:68ch}
+.faq .a p:last-child{margin-bottom:0}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));border-top:2px solid var(--pad-line)}
+.check div{padding:24px 26px 24px 0;border-right:1px solid var(--pad-line);border-bottom:1px solid var(--pad-line)}
+.check div:last-child{border-right:0}
+.check h3{color:var(--binding);margin-bottom:12px}
+.check ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.check li{font-size:.94rem;color:var(--on-pad-2);display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start}
+.check li::before{content:"";width:11px;height:11px;border:1.5px solid var(--on-pad-2);border-radius:2px;margin-top:6px}
+.quote-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.promise{list-style:none;margin:26px 0 0;padding:0}
+.promise li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);font-size:.97rem;align-items:start}
+.promise svg{margin-top:4px;color:var(--accent)}
+form.qf{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:clamp(24px,3.2vw,36px);box-shadow:var(--lift-2)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f--full{grid-column:1/-1}
+.f label{font-weight:600;font-size:.96rem}
+.f label .opt{font-weight:400;color:var(--fg-2);font-size:.88rem;margin-left:.4em}
+.f .hint{font-size:.86rem;color:var(--fg-2)}
+.f :is(input,select,textarea){font:inherit;font-size:1.02rem;padding:13px 14px;min-height:50px;width:100%;background:var(--page);color:var(--fg);border:1.5px solid var(--line);border-radius:3px;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:100px;resize:vertical}
+.f :is(input,select,textarea):hover{border-color:var(--fg-2)}
+.f :is(input,select,textarea):focus{border-color:var(--strap);box-shadow:0 0 0 3px rgba(224,90,26,.16)}
+.f .err{display:none;font-size:.88rem;color:#B5301F;font-weight:500}
+:root[data-theme="dark"] .f .err{color:#FF9B8A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .f .err{color:#FF9B8A}}
+.f.invalid :is(input,select,textarea){border-color:#B5301F;box-shadow:0 0 0 3px rgba(181,48,31,.14)}
+.f.invalid .err{display:block}
+form.qf .strap-btn{width:100%;margin-top:26px;font-size:1.08rem}
+.sent{display:none;background:var(--panel);border:1px solid var(--accent);border-radius:5px;padding:34px;box-shadow:var(--lift-2)}
+.sent.show{display:block}
+.sent p{color:var(--fg-2);margin:10px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer.site{background:var(--pad-deep);color:var(--on-pad);padding:clamp(52px,7vw,80px) 0 120px}
+footer.site a{color:var(--binding);text-decoration:none}
+footer.site a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:38px}
+.foot h3{font-size:1rem;font-variation-settings:"wdth" 104,"wght" 700;margin-bottom:16px;color:var(--on-pad)}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.95rem}
+address{font-style:normal;color:var(--on-pad-2);font-size:.95rem;line-height:1.75}
+.legal{margin-top:44px;padding-top:24px;border-top:1px solid var(--pad-line);display:flex;flex-wrap:wrap;gap:10px 32px;font-size:.88rem;color:var(--on-pad-2)}
+
+/* places + date row in the estimator */
+.where{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.where .f2{display:flex;flex-direction:column;gap:7px}
+.where label{font-weight:600;font-size:.96rem}
+.where input{font:inherit;font-size:1.02rem;padding:13px 14px;min-height:50px;width:100%;background:var(--page);color:var(--fg);border:1.5px solid var(--line);border-radius:3px;transition:border-color .2s,box-shadow .2s}
+.where input:hover{border-color:var(--fg-2)}
+.where input:focus{border-color:var(--strap);box-shadow:0 0 0 3px rgba(224,90,26,.16)}
+.where .ok{font-size:.85rem;color:var(--good);font-weight:500;min-height:1.2em}
+.where .no{font-size:.85rem;color:#B5301F;font-weight:500;min-height:1.2em}
+:root[data-theme="dark"] .where .no{color:#FF9B8A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .where .no{color:#FF9B8A}}
+.triprow{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px;font-size:.95rem;color:var(--fg-2)}
+.triprow b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.est-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--pad-line)}
+.est-meta div span{display:block;font-size:.85rem;color:var(--on-pad-2);margin-bottom:3px}
+.est-meta div b{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 106,"wght" 700;font-size:1.04rem;color:var(--on-pad);font-variant-numeric:tabular-nums}
+.peak{margin-top:14px;padding:11px 14px;border-radius:3px;background:rgba(216,166,43,.14);color:var(--binding);font-size:.88rem;display:none}
+.peak.on{display:block}
+/* social */
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.social a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:9px 14px;border:1.5px solid var(--pad-line);border-radius:3px;color:var(--on-pad);text-decoration:none;font-size:.9rem;font-weight:500;transition:border-color .2s,background-color .2s}
+.social a:hover{border-color:var(--binding);background:rgba(255,255,255,.06);text-decoration:none}
+.social a[aria-disabled="true"]{opacity:.62;cursor:default}
+.social svg{flex:none}
+.social-note{margin-top:12px;font-size:.86rem;color:var(--on-pad-2);max-width:40ch}
+
+
+/* ---- Apple pass -------------------------------------------------
+   Materials over opaque bars, size-specific tracking, press feedback
+   on pointer-down, springs that start from the live on-screen value. */
+
+/* small text wants a touch of positive tracking to stay legible */
+.hint,.why,.est-sub,.est-caveat,.social-note,figcaption,.trust span,.crew-card p,
+.rate p,.guard p,.svc-mini div p,.rev footer,.say footer,.area td,.triprow{
+  letter-spacing:.006em;line-height:1.5;
+}
+.est-range,.rate .amount,.trust b{letter-spacing:-.05em}
+
+/* the header is a material the page scrolls under, not an opaque strip */
+header.site{
+  background:color-mix(in srgb, var(--page) 70%, transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:none;
+}
+header.site::after{
+  content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;
+  background:linear-gradient(to bottom, color-mix(in srgb, var(--page) 62%, transparent), transparent);
+  opacity:0;transition:opacity .34s var(--ease);
+}
+header.site.lifted{box-shadow:none}
+header.site.lifted::after{opacity:1}
+
+/* press feedback lands on pointer-down and is fast */
+.strap-btn:active,.ghost-btn:active,.sizepick button:active,.menu-btn:active,.bar a:active{
+  scale:0.96;transition:transform 100ms ease-out;
+}
+.strap-btn,.ghost-btn,.sizepick button,.menu-btn,.bar a{touch-action:manipulation}
+.opts span{transition:border-color .18s,background-color .18s,color .18s,transform .22s var(--ease)}
+.opts input:active + span{transform:scale(.97);transition:transform 100ms ease-out}
+.opts input:checked + span{transform:none}
+
+/* the hero image arrives by crossfading a pre-blurred copy out over the sharp
+   one. Only opacity animates, so it stays on the compositor. */
+
+
+/* menus emerge from the control that opened them and leave the same way */
+nav.main.open{transform-origin:top center;animation:menuIn .34s var(--ease) both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+
+/* FAQ rows animate height from wherever they currently are */
+.faq .a{overflow:hidden}
+.faq details[data-anim] .a{will-change:height}
+
+/* materials degrade for people who asked for less of them */
+@media (prefers-reduced-transparency:reduce){
+  header.site{background:var(--page);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line)}
+  .hero-card{background:var(--pad-raise);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  header.site{background:var(--page);backdrop-filter:none;border-bottom:2px solid var(--fg)}
+  .opts span,.f :is(input,select,textarea),.ghost-btn{border-width:2px}
+  .blank{border-bottom-width:3px}
+}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:none;grid-template-columns:1fr 1fr 1.25fr;background:var(--pad-deep);border-top:1px solid var(--pad-line);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;color:var(--on-pad);text-decoration:none;font-size:.8rem;font-weight:600;border-right:1px solid var(--pad-line)}
+.bar a:last-child{border-right:0;background:var(--strap);color:#14171A;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700}
+.bar a:focus-visible{outline-offset:-4px}
+@media (max-width:1000px){
+  .hero .wrap,.protect-grid,.area,.quote-grid,.est-grid{grid-template-columns:1fr}
+  .svc-row,.svc-row--text{grid-template-columns:1fr;gap:18px}
+  .svc-row figure{order:-1}
+  #protect figure img{height:auto;aspect-ratio:16/10}
+  .est-out{position:static}
+  nav.main{display:none}
+  nav.main.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--page);border-bottom:1px solid var(--line);padding:10px 28px 20px;gap:0;box-shadow:var(--lift-2)}
+  nav.main.open a{padding:15px 10px;min-height:50px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  nav.main.open a::after{display:none}
+  .menu-btn{display:flex}
+  header.site .wrap{position:relative;flex-wrap:wrap}
+  .bar{display:grid}
+  body{padding-bottom:62px}
+  footer.site{padding-bottom:44px}
+  .hero h1{max-width:none}
+  .sizebar{margin-top:18px}
+  .sizepick{grid-template-columns:repeat(3,1fr)}
+  .day-row{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:640px){
+  .fields{grid-template-columns:1fr}
+  .rate,.guard,.check div,.trust div{border-right:0;padding-right:0}
+  .topline .hide-s{display:none}
+  .wrap{padding:0 20px}
+  .sizepick{grid-template-columns:1fr 1fr}
+  .hero .wrap{padding-bottom:clamp(40px,6vw,60px)}
+}
+
+.day-shot{margin:clamp(26px,3.5vw,40px) 0 0;border-radius:6px;overflow:hidden;box-shadow:0 3px 7px rgba(0,0,0,.18), 0 22px 46px -20px rgba(0,0,0,.4)}
+.day-shot img{display:block;width:100%;height:auto;aspect-ratio:1600/868;object-fit:cover}
+.day-shot figcaption{padding:12px 2px 0;font-size:.9rem;opacity:.75}
+
+/* ---- craft pass --------------------------------------------------
+   Skip link, hover gated to real pointers, press feedback on anything
+   pressable, and orphan control on running text. */
+
+.skip{
+  position:fixed;left:14px;top:-120px;z-index:999;
+  display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;
+  border-radius:4px;font-weight:600;font-size:.97rem;text-decoration:none;
+  background:#16181A;color:#FFFFFF;border:2px solid #FFFFFF;
+  box-shadow:0 8px 28px rgba(0,0,0,.45);
+  transition:top 180ms cubic-bezier(.23,1,.32,1);
+}
+/* a skip link is keyboard-only by construction, so it reveals on any focus */
+.skip:focus{top:14px}
+.skip:focus-visible{top:14px;outline:3px solid #E05A1A;outline-offset:3px}
+
+
+/* hover effects belong to devices that can actually hover. On a phone
+   :hover latches after a tap and the element stays in its hover state. */
+@media (hover:none),(pointer:coarse){
+  .svc-row:hover figure img,
+  .svc-item:hover figure img,
+  .strap-btn:hover,.ghost-btn:hover,.btn:hover,.btn--out:hover,
+  .sizepick button:hover,.opts input:hover + span,
+  .route:hover,.rate:hover,.guard:hover{
+    transform:none;
+  }
+}
+
+/* anything pressable answers the press, not the release */
+@media (hover:hover) and (pointer:fine){
+  a[class*="btn"]:active,button:active,summary:active,
+  .sizepick button:active,.opts span:active,.bar a:active{
+    scale:0.96;
+    transition:transform 110ms cubic-bezier(.23,1,.32,1);
+  }
+}
+
+/* running text should not strand a single word on its own line */
+p,li,dd,figcaption,.lede,.hint,.why{text-wrap:pretty}
+
+/* the estimator lifts while someone is working inside it */
+.est-form:focus-within,form.q:focus-within,form.qf:focus-within,form.req:focus-within{
+  box-shadow:0 3px 7px rgba(0,0,0,.09), 0 22px 46px -20px rgba(0,0,0,.3);
+}
+
+/* guarantee headings carry a drawn mark */
+.guard h3,.g-head{display:flex;align-items:center;gap:11px}
+.guard h3 svg,.g-head svg{flex:none;opacity:.85}
+
+/* ---- section polish ----------------------------------------------- */
+
+/* rate card: crew size readable at a glance, price as the hero, label in ink */
+.rate h3,.tariff tbody th{color:var(--fg,inherit);font-weight:600}
+.rate .crew,.tariff .crew{display:block;margin-bottom:12px;opacity:.55}
+.rate .amount .per,.tariff .amt .per{margin-left:.38em;opacity:.72}
+.rate p,.tariff td.note{max-width:34ch}
+.included-head{
+  margin:34px 0 0;padding-top:26px;border-top:1px solid var(--line,currentColor);
+  font-weight:600;font-size:1.02rem;
+}
+.included{margin-top:16px !important;padding-top:0 !important;border-top:0 !important}
+
+/* comparison: the middle column is a panel, the others step back */
+.vs{border-collapse:separate;border-spacing:0}
+.vs thead th.us{
+  color:var(--fg,inherit);font-weight:700;
+  border-bottom:3px solid var(--accent,currentColor);
+}
+.vs td.us{
+  background:var(--canvas-2,rgba(128,128,128,.09));
+  color:var(--fg,inherit);font-weight:500;
+  box-shadow:inset 1px 0 0 var(--line,transparent), inset -1px 0 0 var(--line,transparent);
+}
+.vs tbody tr:first-child td.us{box-shadow:inset 1px 0 0 var(--line,transparent), inset -1px 0 0 var(--line,transparent)}
+.vs tbody tr:last-child td.us{
+  box-shadow:inset 1px 0 0 var(--line,transparent), inset -1px 0 0 var(--line,transparent), inset 0 -1px 0 var(--line,transparent);
+}
+.vs td:not(.us){opacity:.82}
+
+/* the checklist is a checklist: tickable, keyboard reachable, with feedback */
+.check li::before{display:none !important}
+.check ul li{grid-template-columns:1fr !important;display:block !important}
+.check label{
+  display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;
+  cursor:pointer;padding:3px 0;
+}
+.check input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;margin:3px 0 0;
+  width:19px;height:19px;flex:none;border-radius:4px;cursor:pointer;
+  border:1.7px solid currentColor;opacity:.55;
+  display:grid;place-content:center;
+  transition:background-color 140ms cubic-bezier(.23,1,.32,1),
+             border-color 140ms cubic-bezier(.23,1,.32,1),
+             opacity 140ms ease;
+}
+.check input[type=checkbox]:hover{opacity:.9}
+.check input[type=checkbox]::after{
+  content:"";width:11px;height:11px;background:currentColor;
+  clip-path:polygon(14% 52%, 6% 61%, 38% 92%, 94% 24%, 85% 16%, 37% 73%);
+  transform:scale(.3);opacity:0;
+  transition:transform 160ms cubic-bezier(.23,1,.32,1), opacity 120ms ease;
+}
+.check input[type=checkbox]:checked{opacity:1}
+.check input[type=checkbox]:checked::after{transform:scale(1);opacity:1}
+.check label span{transition:opacity 180ms ease}
+.check label:has(input:checked) span,
+.check input[type=checkbox]:checked ~ span{
+  text-decoration:line-through;text-decoration-thickness:1.5px;
+  text-decoration-color:currentColor;
+  filter:saturate(.4);
+}
+/* a ticked item stays readable: struck through, not faded out of contrast */
+/* A ticked item fades, but only as far as it can while the text stays
+   readable. At .68 it blended to 3.7:1 against the background, and a
+   ticked line is still a label people click to untick. The line-through
+   is what actually signals done; the fade only supports it. Measured:
+   .68 gave 3.7:1, .85 gave 4.47:1 on the lightest of the three designs,
+   .9 clears it everywhere. */
+.check label:has(input:checked){opacity:.9}
+.check input[type=checkbox]:focus-visible{outline:3px solid currentColor;outline-offset:3px;opacity:1}
+.check h3{font-size:1.06rem;margin-bottom:14px}
+.check-note{margin-top:22px;font-size:.92rem;opacity:.7}
+
+/* the quilt reads as scan lines at this size, so quiet it down here */
+#checklist.pad,.pad.checklist{--quilt:rgba(255,255,255,.014)}
+
+@media (prefers-reduced-motion:reduce){
+  .check input[type=checkbox],.check input[type=checkbox]::after,.check label span{transition:none}
+}
+
+/* the figure slot says what to do instead of sitting blank */
+.est-range.empty,.est-range:empty{
+  font-size:1.12rem !important;letter-spacing:0 !important;line-height:1.4 !important;
+  opacity:.62;font-variation-settings:"wdth" 100,"wght" 600;
+}
+
+/* ---- protection: the column earns its height ---------------------- */
+.steps li{padding:26px 0}
+.steps h3{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+.steps .step-ico{flex:none;opacity:.7}
+.steps p{max-width:48ch}
+.stops{
+  margin-top:11px !important;font-size:.92rem;line-height:1.5;
+  padding-left:13px;border-left:2px solid currentColor;
+  opacity:.72;
+}
+.stops b{font-weight:600;opacity:.92;margin-right:.45em}
+
+/* ---- polish values ------------------------------------------------ */
+/* press settles at 0.96 over 150ms, and a disabled control never moves */
+@media (hover:hover) and (pointer:fine){
+  a[class*="btn"]:not([aria-disabled="true"]):active,
+  button:not(:disabled):active,
+  summary:active,
+  .sizepick button:not(:disabled):active,
+  .opts span:active,
+  .bar a:active{
+    scale:0.96;
+    transition:scale 150ms ease-out;
+  }
+}
+a,button,summary,label,input,select{-webkit-tap-highlight-color:transparent}
+
+/* an overlay that scrolls never scrolls the page behind it */
+nav.main.open{overscroll-behavior:contain}
+
+/* content images get a hairline edge that is never tinted */
+.svc-row figure img,.svc-item figure img,#protect figure img,.proc figure img,
+.hero-shot img,.day-shot img,.route .shot img{
+  outline:1px solid oklch(0 0 0 / 0.1);
+  outline-offset:-1px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .svc-row figure img,
+  :root:not([data-theme="light"]) .svc-item figure img,
+  :root:not([data-theme="light"]) #protect figure img,
+  :root:not([data-theme="light"]) .proc figure img,
+  :root:not([data-theme="light"]) .hero-shot img,
+  :root:not([data-theme="light"]) .day-shot img{
+    outline-color:oklch(1 0 0 / 0.1);
+  }
+}
+:root[data-theme="dark"] .svc-row figure img,
+:root[data-theme="dark"] .svc-item figure img,
+:root[data-theme="dark"] #protect figure img,
+:root[data-theme="dark"] .proc figure img,
+:root[data-theme="dark"] .hero-shot img,
+:root[data-theme="dark"] .day-shot img{outline-color:oklch(1 0 0 / 0.1)}
+
+@media (prefers-reduced-motion:reduce){
+  a[class*="btn"]:active,button:active,summary:active{scale:1;transition:none}
+}
+
+#protect figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;max-height:620px}
+#protect figure{align-self:start}
+
+/* A profile that does not exist yet must not be clickable. aria-disabled
+   tells a screen reader but does nothing to a mouse, so an <a href="#">
+   still jumped the visitor back to the top of the page. */
+.social a[aria-disabled="true"]{opacity:.5;pointer-events:none;cursor:default}
+.social a:not([aria-disabled]){opacity:1}
+.foot .social a[aria-disabled="true"]{opacity:.5;pointer-events:none;cursor:default}
+.foot .social a:not([aria-disabled]){opacity:1}
+</style>
+
+<a class="skip" href="#top"><span>Skip to the main content</span></a>
+<div class="topline">
+  <div class="wrap">
+    <a href="tel:{{phone_e164}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>{{phone_display}}</a>
+    <span>Call or text, any hour</span>
+    <span class="hide-s">Clinton Township, Michigan</span>
+  </div>
+</div>
+
+<header class="site" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="6" fill="#15181C"/>
+        <rect x="16" y="16" width="32" height="32" rx="2" fill="none" stroke="#F1F0EB" stroke-width="2.6"/>
+        <rect x="8" y="21" width="48" height="7" rx="1" fill="#E05A1A"/>
+        <rect x="8" y="38" width="48" height="7" rx="1" fill="#E05A1A"/>
+        <rect x="41" y="18" width="13" height="13" rx="1.5" fill="#D8A62B"/>
+        <rect x="41" y="35" width="13" height="13" rx="1.5" fill="#D8A62B"/>
+      </svg>
+      <span><span class="nm">Nice Moves</span><span class="mi">Michigan</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <a href="#estimate">Pricing</a>
+      <a href="#services">What we move</a>
+      <a href="#day">Moving day</a>
+      <a href="#protect">Protection</a>
+      <a href="#faq">Questions</a>
+      <a class="strap-btn" href="#estimate" style="margin-left:8px;min-height:46px;padding:.72em 1.25em .72em 1.9em;font-size:.95rem">Get my price</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>{{headline|Padded, strapped, and signed for.}}</h1>
+    <p class="lede">{{intro|Movers in Clinton Township. We wrap every piece, strap every load to the wall, and tell you the price before we lift anything.}}</p>
+    <div class="acts">
+      <a class="strap-btn" href="#estimate">Get my price</a>
+      <a class="ghost-btn" href="tel:{{phone_e164}}">Call or text {{phone_display}}</a>
+    </div>
+    <figure class="hero-shot">
+      <img src="{{photo_hero}}" width="1800" height="982" fetchpriority="high"
+           alt="{{photo_hero_alt}}">
+      <img class="soft" src="{{photo_hero}}" width="1800" height="982" alt="" aria-hidden="true">
+    </figure>
+  </div>
+
+  <div class="wrap" style="padding-top:0;padding-bottom:clamp(30px,4vw,48px)">
+    <div class="sizebar">
+      <h2>What size is the move?</h2>
+      <p>Pick one and we will show you a price range further down this page, before you tell us anything about yourself.</p>
+      <div class="sizepick">
+        <button type="button" data-size="studio">Studio</button>
+        <button type="button" data-size="1bed">1 bed</button>
+        <button type="button" data-size="2bed">2 bed</button>
+        <button type="button" data-size="3bed">3 bed</button>
+        <button type="button" data-size="4bed">4 bed +</button>
+        <button type="button" data-size="office">Office</button>
+      </div>
+      <p class="after">About twenty seconds. Nothing is sent and nobody calls you.</p>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div><b class="n">{{~moves_completed}}</b><span>Moves completed in Macomb County</span></div>
+    <div><b class="n">{{~years_running}}</b><span>Years running, family owned</span></div>
+    <div><b>USDOT {{~usdot}}</b><span>Licensed for interstate work</span></div>
+    <div><b>24 hours</b><span>Phone and text answered, every day</span></div>
+  </div>
+</div>
+
+<section id="estimate">
+  <div class="wrap">
+    <div class="sec-intro">
+      <h2>Price your move in twenty seconds</h2>
+      <p>Nobody else in Macomb County shows you a number before you hand over your phone number. Tell us where it is going and watch the figure settle.</p>
+    </div>
+    <div class="est-grid">
+      <div class="est-form">
+        <div class="q">
+          <h3 class="sub">Where is it going?</h3>
+          <p class="why">Start typing a city or a ZIP. We work out the distance as you type.</p>
+          <div class="where">
+            <div class="f2">
+              <label for="inFrom">Moving from</label>
+              <input id="inFrom" list="placeList" autocomplete="off" placeholder="Clinton Township, MI 48038" value="Clinton Township, MI 48038">
+              <p class="ok" id="okFrom"></p>
+            </div>
+            <div class="f2">
+              <label for="inTo">Moving to</label>
+              <input id="inTo" list="placeList" autocomplete="off" placeholder="City or ZIP">
+              <p class="ok" id="okTo"></p>
+            </div>
+          </div>
+          <datalist id="placeList"></datalist>
+          <p class="triprow" id="tripRow" hidden><span>Distance <b id="tripMiles"></b></span><span>Driving time <b id="tripTime"></b></span><span id="tripKind"></span></p>
+        </div>
+        <div class="q"><h3 class="sub" id="q1">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labeledby="q1" id="optSize"></div></div>
+        <div class="q"><h3 class="sub" id="q3">Stairs or an elevator at either end?</h3><p class="why">This is the single biggest thing that moves a moving bill.</p><div class="opts" role="radiogroup" aria-labeledby="q3" id="optAccess"></div></div>
+        <div class="q"><h3 class="sub" id="q4">Do you want us to pack as well?</h3><div class="opts" role="radiogroup" aria-labeledby="q4" id="optPack"></div></div>
+        <div class="q"><h3 class="sub" id="q5">Anything heavy? <span style="font-weight:400;color:var(--fg-2)">Tick all that apply</span></h3><div class="opts" id="optHeavy"></div></div>
+        <div class="q">
+          <h3 class="sub">When are you moving? <span style="font-weight:400;color:var(--fg-2)">Optional</span></h3>
+          <p class="why">Late May through September and the last days of any month are the busiest, and cost more everywhere.</p>
+          <div class="where" style="grid-template-columns:1fr"><div class="f2"><label for="inDate" class="visually-hidden" style="position:absolute;left:-9999px">Move date</label><input id="inDate" type="date"></div></div>
+        </div>
+      </div>
+
+      <div class="est-out" aria-live="polite">
+        <p class="label">Estimated total for this move</p>
+        <span class="est-range n empty" id="estRange">Pick a size to see your price</span>
+        <p class="est-sub" id="estSub">Tell us where it is going and how big it is.</p>
+        <div class="est-meta" hidden>
+          <div><span>Crew</span><b id="mCrew">-</b></div>
+          <div><span>Truck</span><b id="mTruck">-</b></div>
+          <div><span>Volume</span><b id="mVol">-</b></div>
+          <div><span>Deposit</span><b id="mDep">-</b></div>
+        </div>
+        <p class="peak" id="peakNote">That date falls in peak season, so the figure above carries the busy-period uplift every mover charges.</p>
+        <div class="est-break"><dl id="estLines"></dl></div>
+        <a class="strap-btn" href="#quote">Book a firm quote</a>
+        <p class="est-caveat"><b>How this figure is built</b>Local moves are priced on crew and hours. Moves over 120 miles switch to the industry model of distance plus volume. The rates behind it are Metro Detroit market figures for 2026, not Nice Moves' published prices, and they sit in one object at the top of the page script.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--canvas-2)">
+  <div class="wrap">
+    <div class="sec-intro">
+      <h2>The rate card behind that number</h2>
+      <p>Most movers make you call to find this out. Dashed figures are the ones the owner fills in.</p>
+    </div>
+    <div class="rates">
+      <div class="rate"><h3 class="sub"><svg class="crew" width="30" height="26" viewBox="-1 -1 23 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5.6" r="3.1"/><path d="M0 17.4v-1.6a5 5 0 0 1 10 0v1.6"/><circle cx="16" cy="5.6" r="3.1"/><path d="M11 17.4v-1.6a5 5 0 0 1 10 0v1.6"/></svg>Two movers and a truck</h3><span class="amount">${{rate_2}}<span class="per">an hour</span></span><p>A studio up to two bedrooms.</p></div>
+      <div class="rate"><h3 class="sub"><svg class="crew" width="45" height="26" viewBox="-1 -1 34 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5.6" r="3.1"/><path d="M0 17.4v-1.6a5 5 0 0 1 10 0v1.6"/><circle cx="16" cy="5.6" r="3.1"/><path d="M11 17.4v-1.6a5 5 0 0 1 10 0v1.6"/><circle cx="27" cy="5.6" r="3.1"/><path d="M22 17.4v-1.6a5 5 0 0 1 10 0v1.6"/></svg>Three movers and a truck</h3><span class="amount">${{rate_3}}<span class="per">an hour</span></span><p>Three bedrooms, or two with stairs.</p></div>
+      <div class="rate"><h3 class="sub"><svg class="crew" width="59" height="26" viewBox="-1 -1 45 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5.6" r="3.1"/><path d="M0 17.4v-1.6a5 5 0 0 1 10 0v1.6"/><circle cx="16" cy="5.6" r="3.1"/><path d="M11 17.4v-1.6a5 5 0 0 1 10 0v1.6"/><circle cx="27" cy="5.6" r="3.1"/><path d="M22 17.4v-1.6a5 5 0 0 1 10 0v1.6"/><circle cx="38" cy="5.6" r="3.1"/><path d="M33 17.4v-1.6a5 5 0 0 1 10 0v1.6"/></svg>Four movers and a truck</h3><span class="amount">${{rate_4}}<span class="per">an hour</span></span><p>Four bedrooms and up, pianos, safes.</p></div>
+      <div class="rate"><h3 class="sub">Minimum charge</h3><span class="amount">{{min_hours}}<span class="per">hours</span></span><p>Driving to you sits inside this, not on top.</p></div>
+    </div>
+    <ul class="included">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The truck and the fuel</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Quilted pads on every piece</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Shrink wrap, straps and dollies</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Floor and door-frame protection</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Beds taken apart and rebuilt</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A written inventory you sign at both ends</span></li>
+    </ul>
+    <p style="margin-top:14px;color:var(--fg-2);max-width:62ch;font-size:.92rem">These are Metro Detroit market rates for 2026, shown so the calculator above has something real to work from. Replace them with your own and the calculator follows.</p>
+    <p style="margin-top:18px;color:var(--fg-2);max-width:62ch">No equipment fee, no fuel surcharge, no stairs fee, no charge for the paperwork. If another mover quotes a lower hourly rate, ask which of the six things above they add back on.</p>
+  </div>
+</section>
+
+<section class="pad" id="day">
+  <div class="wrap">
+    <div class="sec-intro">
+      <h2>What moving day actually looks like</h2>
+      <p>The thing people most want to know, and the thing almost no mover writes down. This is a two-bedroom local move, start to finish.</p>
+      <figure class="day-shot"><img src="{{photo_moving_day}}" width="1600" height="868" loading="lazy" alt="{{photo_moving_day_alt}}"><figcaption>At 8:30 on a Tuesday in Shelby Township.</figcaption></figure>
+
+    </div>
+    <div class="day">
+      <div class="day-row"><span class="t">7:45am</span><div><h3>We call from the truck</h3><p>You get a call when we leave the yard, with the names of the people who will be at your door and roughly how long we will be.</p><p class="you">You: nothing. If the time no longer works, say so on that call and we move it.</p></div></div>
+      <div class="day-row"><span class="t">8:15am</span><div><h3>Walkthrough and inventory</h3><p>We walk every room with you, write down what is going, and note anything already damaged. Floors get covered and door frames get padded. It takes about twenty minutes, and it is where most of the arguing on other people's moving days gets prevented.</p><p class="you">You: walk with us and say what stays. Point out anything fragile or sentimental now.</p></div></div>
+      <div class="day-row"><span class="t">8:35am</span><div><h3>Pad, wrap, carry, load</h3><p>Furniture is padded in the room it stands in, wrapped, carried out, and strapped to the truck wall in tiers. Boxes go last so they ride on top rather than under your dresser.</p><p class="you">You: keep a box of what you need tonight with you, not on the truck. Coffee maker, chargers, medication, bedding.</p></div></div>
+      <div class="day-row"><span class="t">11:30am</span><div><h3>You sign the sheet and we drive</h3><p>You check the inventory against the empty rooms and sign it. We drive, and the clock runs at the same rate with no separate mileage line.</p><p class="you">You: last sweep of closets, the garage and the attic. That is where things get left.</p></div></div>
+      <div class="day-row"><span class="t">12:15pm</span><div><h3>Unload, place, rebuild</h3><p>Everything goes where you want it rather than inside the front door. Beds go back together. We take the pads and the wrap away with us.</p><p class="you">You: stand where you can see the door and call the room for each piece. Labelling the doors helps.</p></div></div>
+      <div class="day-row"><span class="t">2:45pm</span><div><h3>Final walkthrough and payment</h3><p>We walk the empty truck with you, you sign the inventory a second time, and the bill is the hours worked at the rate you were quoted. Anything damaged is written down right there.</p><p class="you">You: check the truck with us. It takes a minute and it is the last chance to catch something left behind.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-intro">
+      <h2>Three ways to move, honestly compared</h2>
+      <p>We are not the cheapest option on this page and we are not going to pretend otherwise. Here is what the money buys.</p>
+    </div>
+    <table class="vs">
+      <caption>If you are moving a studio across town on a tight budget, the first column is a reasonable choice, and we will say so on the phone rather than talk you out of it.</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Rent a truck yourself</th><th scope="col" class="us">Nice Moves</th><th scope="col">A national van line</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Typical cost, two bedrooms local</th><td>Lowest</td><td class="us">Middle</td><td>Highest</td></tr>
+        <tr><th scope="row">Who carries your things</th><td>You and whoever you can persuade</td><td class="us">The same two or three people, start to finish</td><td>A crew you meet on the day, often subcontracted</td></tr>
+        <tr><th scope="row">If something is damaged</th><td>It is yours</td><td class="us">Written down that day, settled or explained inside a fixed window</td><td>A claims department and a form</td></tr>
+        <tr><th scope="row">Who you call when it goes wrong</th><td>Nobody</td><td class="us">The owner, on the number at the top of this page</td><td>A call center</td></tr>
+        <tr><th scope="row">Insurance on your things</th><td>None beyond the truck</td><td class="us">Released value included, full value available</td><td class="">Released value included, full value available</td></tr>
+        <tr><th scope="row">Your back on Monday</th><td>A problem</td><td class="us">Fine</td><td>Fine</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="services" style="background:var(--canvas-2)">
+  <div class="wrap">
+    <div class="sec-intro"><h2>What we move</h2><p>One crew does all of it. Nothing here goes to a subcontractor.</p></div>
+    <div class="svc">
+      <article class="svc-row">
+        <div><h3>Out-of-state moves</h3><p>Regular runs to Ohio, Florida, Texas, Colorado, Arizona and New Jersey. The crew that loads your truck unloads it, so your things are never transferred at a warehouse along the way. You get a delivery window in writing rather than a two-week range.</p></div>
+        <figure><img src="{{photo_long_distance}}" width="1200" height="1600" loading="lazy" alt="{{photo_long_distance_alt}}"></figure>
+      </article>
+      <article class="svc-row">
+        <div><h3>Packing and unpacking</h3><p>We bring the cartons, paper and tape. Every box is labeled by room and by what is in it, and that label goes on the inventory, so you can find the coffee maker on the first night instead of opening nine boxes.</p></div>
+        <figure><img src="{{photo_packing}}" width="1400" height="876" loading="lazy" alt="{{photo_packing_alt}}"></figure>
+      </article>
+      <article class="svc-row">
+        <div><h3>Safes, pianos and the things other movers decline</h3><p>Stair-climbing dollies, four-man lifts, plywood over finished floors. Tell us the weight and the staircase and we will say honestly whether we can take it, before you book rather than on the day.</p></div>
+        <figure><img src="{{photo_heavy_item}}" width="900" height="900" loading="lazy" alt="{{photo_heavy_item_alt}}"></figure>
+      </article>
+      <article class="svc-row">
+        <div><h3>Local moves inside Michigan</h3><p>Houses, apartments and condos across Macomb, Oakland and Wayne, charged by the hour with the clock starting when we arrive at your door and stopping when the last box is where you want it.</p></div>
+        <figure><img src="{{photo_local_move}}" width="1500" height="794" loading="lazy" alt="{{photo_local_move_alt}}"></figure>
+      </article>
+      <article class="svc-row svc-row--text">
+        <div><h3>And the rest of it</h3><p>The jobs that do not need a whole crew day, and the ones that come either side of the move itself.</p></div>
+        <div class="svc-mini">
+          <div><h4>Moving within one house</h4><p>Clearing a room for building work, or getting a basement upstairs.</p></div>
+          <div><h4>Furniture assembly</h4><p>Beds and flat-pack furniture taken apart and rebuilt at the other end.</p></div>
+          <div><h4>Car hauling</h4><p>A vehicle hauled alongside a long-distance load rather than driven separately.</p></div>
+          <div><h4>Storage between closings</h4><p>Short-term storage when the dates do not line up.</p></div>
+          <div><h4>Move-out cleaning</h4><p>The empty place cleaned so the deposit comes back.</p></div>
+          <div><h4>One heavy item</h4><p>A single appliance, safe or piano, without booking a whole crew day.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="protect">
+  <div class="wrap">
+    <div class="sec-intro"><h2>What stands between your dresser and the truck wall</h2><p>Most movers describe this with adjectives. Here is the procedure, then the coverage, then what happens when it still goes wrong.</p></div>
+    <div class="protect-grid">
+      <ol class="steps">
+        <li><div><h3><svg class="step-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="11" rx="2"/><path d="M6 9.5V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2.5"/><path d="M8.5 6V3.6M15.5 6V3.6"/></svg>Pad</h3><p>A quilted pad goes round every piece of furniture before it leaves the room. Corners, legs and glass get a second one.</p><p class="stops"><b>Stops</b>corner chips, edge dents, and the rub marks a narrow doorway leaves</p></div></li>
+        <li><div><h3><svg class="step-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 14.5h16"/><path d="M9.5 4v16M14.5 4v16" opacity=".45"/></svg>Wrap</h3><p>Stretch wrap holds the pad on. Tape never touches a finished surface, because tape on a finish is how finishes come off.</p><p class="stops"><b>Stops</b>the finish lifting off with the tape, and pads working loose in transit</p></div></li>
+        <li><div><h3><svg class="step-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10.5h19v3h-19z"/><rect x="14.5" y="7.6" width="6.4" height="8.8" rx="1.4"/><path d="M5.5 10.5v3M8.5 10.5v3M11.5 10.5v3"/></svg>Strap</h3><p>Loads are strapped to the truck wall in tiers so nothing shifts on the freeway. That is the photograph beside this.</p><p class="stops"><b>Stops</b>the load shifting on the freeway and a stack toppling at a hard stop</p></div></li>
+        <li><div><h3><svg class="step-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19.5h17"/><path d="M6 16.2 15.6 6.6a2 2 0 0 1 2.8 2.8L8.8 19H6z"/></svg>Sign</h3><p>You sign the inventory before we pull away and again at the other end, so there is a record rather than a memory.</p><p class="stops"><b>Stops</b>an argument three weeks later about what was already scratched</p></div></li>
+      </ol>
+      <figure>
+        <img src="{{photo_protection}}" width="900" height="1666" loading="lazy" alt="{{photo_protection_alt}}">
+        <figcaption>Step three, on a real job in April.</figcaption>
+      </figure>
+    </div>
+    <table class="cover">
+      <caption>Two coverage levels exist on every interstate move in the United States. These are the federal names rather than ours, so you can hold them against any other mover's quote.</caption>
+      <thead><tr><th scope="col">Coverage</th><th scope="col">What you get back</th><th scope="col">Deductible</th><th scope="col">Cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Released value</th><td>Sixty cents per pound, per item. A forty-pound television pays $24 no matter what it cost you. This is the legal default every mover gives you unless you ask for more.</td><td>None</td><td>Included</td></tr>
+        <tr><th scope="row">Full value protection</th><td>We repair it, replace it, or pay what it is worth today. You declare the value of the load before we load it.</td><td>${{~fv_deductible}}</td><td>${{~fv_per_1000}} per $1,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-intro"><h2>What happens when it goes wrong</h2><p>Every mover has a good day. These are the promises that matter on a bad one, and they are printed on your paperwork rather than only here.</p></div>
+    <div class="guards">
+      <div class="guard"><h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>If we are late</span></h3><p>You get a call before the window closes, not after. More than {{~late_minutes}} minutes past the agreed arrival and {{~late_credit}} comes off the bill automatically. You should not have to ask for it.</p></div>
+      <div class="guard"><h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.2v5.3c0 4.5 3.3 8.4 8 9.5 4.7-1.1 8-5 8-9.5V6.2z"/><path d="M12 8.5v3.2M12 15.2h.01"/></svg><span>If we break something</span></h3><p>It goes on the inventory the same day, in front of you. We acknowledge the claim within {{~claim_ack_days}} business days and either settle it or explain why within {{~claim_settle}}.</p></div>
+      <div class="guard"><h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7-7V4h9.6l7.4 7.4a2 2 0 0 1 0 2z"/><circle cx="7.8" cy="7.8" r="1.3"/></svg><span>If the price changes</span></h3><p>It cannot, unless the job changes. If you add a room, or we find a staircase nobody mentioned, we stop and tell you the new number before carrying anything else.</p></div>
+      <div class="guard"><h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M10 15l4 3M14 15l-4 3"/></svg><span>If you need to cancel</span></h3><p>The deposit comes back in full up to 48 hours before. Inside 48 hours we will move your date once at no charge rather than keep the money.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--canvas-2)">
+  <div class="wrap">
+    <div class="sec-intro"><h2>Who turns up at your door</h2><p>You are letting strangers carry everything you own. You should know their names before they arrive, not on the day.</p></div>
+    <div class="crew">
+      <div class="crew-card"><div class="slot"><span>Photograph to take: head and shoulders, outdoors, daylight, no backdrop</span></div><h3>{{~crew_1_name}}</h3><p class="role">Owner, and on most jobs</p><p>Started the company with his family. Answers the number at the top of this page, including at night.</p></div>
+      <div class="crew-card"><div class="slot"><span>Photograph to take: same light, same framing, same distance</span></div><h3>{{~crew_2_name}}</h3><p class="role">Crew lead</p><p>Runs the walkthrough and writes the inventory. The person to tell about the glass cabinet.</p></div>
+      <div class="crew-card"><div class="slot"><span>Photograph to take: same light, same framing, same distance</span></div><h3>{{~crew_3_name}}</h3><p class="role">Mover and driver</p><p>Takes the heavy end of the piano and the awkward end of the staircase.</p></div>
+      <div class="crew-card"><figure style="margin:0 0 16px;border-radius:4px;overflow:hidden;box-shadow:var(--lift)"><img src="{{photo_truck}}" width="1000" height="880" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover" alt="{{photo_truck_alt}}"></figure><h3>The truck</h3><p class="role">Where your things ride</p><p>Walled in wood, padded, with strap rails at three heights. You are welcome to look inside before we load.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="area">
+  <div class="wrap">
+    <div class="sec-intro"><h2>Where we work</h2><p>Based on Hall Road. Most jobs are inside Macomb County, which is where we are quickest and cheapest.</p></div>
+    <div class="area">
+      <svg viewBox="0 0 520 400" role="img" aria-labeledby="mapT mapD">
+        <title id="mapT">Nice Moves Michigan service area</title>
+        <desc id="mapD">Macomb County is the dominant shape with Lake St Clair as open water to the south east. Clinton Township is marked as the base. Sterling Heights, Shelby Township, Macomb Township, Utica, Mount Clemens, Chesterfield, Warren and St Clair Shores are marked around it. Oakland and Wayne counties form a secondary area to the west.</desc>
+        <rect width="520" height="400" fill="var(--panel)"/>
+        <path d="M18 92 C70 60, 120 74, 150 102 L160 300 C110 322, 56 310, 24 282 Z" fill="var(--canvas-2)"/>
+        <text x="52" y="198" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--fg-2)">Oakland and</text>
+        <text x="52" y="216" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--fg-2)">Wayne counties</text>
+        <path d="M150 0 L470 0 C486 54, 470 120, 436 168 C404 214, 392 262, 398 400 L160 400 C150 300, 152 150, 150 0 Z" fill="var(--binding)" opacity=".22"/>
+        <path d="M150 0 L470 0 C486 54, 470 120, 436 168 C404 214, 392 262, 398 400" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+        <path d="M436 168 C404 214, 392 262, 398 400 L520 400 L520 150 Z" fill="var(--canvas-2)"/>
+        <text x="448" y="332" font-family="IBM Plex Sans, sans-serif" font-size="13" font-style="italic" fill="var(--fg-2)">Lake</text>
+        <text x="448" y="350" font-family="IBM Plex Sans, sans-serif" font-size="13" font-style="italic" fill="var(--fg-2)">St Clair</text>
+        <text x="186" y="46" font-family="Archivo, sans-serif" font-size="30" font-weight="800" letter-spacing="-1.4" fill="var(--fg)">Macomb</text>
+        <circle cx="258" cy="200" r="9" fill="var(--strap)"/>
+        <circle cx="258" cy="200" r="17" fill="none" stroke="var(--strap)" stroke-width="1.6" opacity=".45"/>
+        <text x="278" y="197" font-family="IBM Plex Sans, sans-serif" font-size="14.5" font-weight="600" fill="var(--fg)">Clinton Township</text>
+        <text x="278" y="215" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="var(--fg-2)">our yard, Hall Road</text>
+        <g fill="var(--fg)" font-family="IBM Plex Sans, sans-serif" font-size="12.5">
+          <circle cx="222" cy="118" r="3.6" fill="var(--accent)"/><text x="233" y="122">Utica</text>
+          <circle cx="204" cy="154" r="3.6" fill="var(--accent)"/><text x="215" y="158">Sterling Heights</text>
+          <circle cx="318" cy="104" r="3.6" fill="var(--accent)"/><text x="329" y="108">Macomb Township</text>
+          <circle cx="276" cy="78" r="3.6" fill="var(--accent)"/><text x="287" y="82">Shelby Township</text>
+          <circle cx="196" cy="302" r="3.6" fill="var(--accent)"/><text x="207" y="306">Warren</text>
+          <circle cx="330" cy="248" r="3.6" fill="var(--accent)"/><text x="341" y="252">Mount Clemens</text>
+          <circle cx="368" cy="160" r="3.6" fill="var(--accent)"/><text x="379" y="164">Chesterfield</text>
+          <circle cx="300" cy="346" r="3.6" fill="var(--accent)"/><text x="311" y="350">St Clair Shores</text>
+        </g>
+      </svg>
+      <div>
+        <table>
+          <tr><td>Clinton Township</td><td>our yard</td></tr>
+          <tr><td>Mount Clemens</td><td>5 miles</td></tr>
+          <tr><td>Sterling Heights</td><td>6 miles</td></tr>
+          <tr><td>Shelby Township</td><td>7 miles</td></tr>
+          <tr><td>Harrison Township</td><td>7 miles</td></tr>
+          <tr><td>Macomb Township</td><td>8 miles</td></tr>
+          <tr><td>Utica</td><td>8 miles</td></tr>
+          <tr><td>Roseville</td><td>9 miles</td></tr>
+          <tr><td>St Clair Shores</td><td>10 miles</td></tr>
+          <tr><td>Warren</td><td>11 miles</td></tr>
+          <tr><td>Chesterfield</td><td>12 miles</td></tr>
+          <tr><td>Washington Township</td><td>13 miles</td></tr>
+        </table>
+        <p style="margin-top:22px;color:var(--fg-2);font-size:.95rem">Beyond Macomb we cover Oakland and Wayne, and run long-distance lanes to six states. The mileages are here so you can see what is close to us, not as a boundary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--canvas-2)">
+  <div class="wrap">
+    <div class="sec-intro"><h2>What customers said</h2><p>Three of these came to us directly. The empty cards show what we are asking the next three people to give us, because a review you can check is worth more than one you cannot.</p></div>
+    <div class="revs">
+      <blockquote class="rev">
+        <div class="stars" aria-label="Five out of five"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg></div>
+        <p>“{{rev1_quote}}”</p>
+        <footer><span class="av" aria-hidden="true"></span><span><b>{{rev1_name}}</b>{{rev1_detail}}</span></footer>
+      </blockquote>
+      <blockquote class="rev">
+        <div class="stars" aria-label="Five out of five"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg></div>
+        <p>“{{rev2_quote}}”</p>
+        <footer><span class="av" aria-hidden="true"></span><span><b>{{rev2_name}}</b>{{rev2_detail}}</span></footer>
+      </blockquote>
+      <blockquote class="rev">
+        <div class="stars" aria-label="Five out of five"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg></div>
+        <p>“They treated our belongings as if they were their own. Fantastic service from start to finish.”</p>
+        <footer><span class="av" aria-hidden="true"></span><span><b>Michael D.</b>Interstate relocation</span></footer>
+      </blockquote>
+      <blockquote class="rev rev--slot">
+        <p>Ask a long-distance customer for a sentence about <b>the delivery window</b>, whether it was met, and what the other end was like.</p>
+        <footer><span class="av" aria-hidden="true"></span><span><b>Name, city</b>Move type and month</span></footer>
+      </blockquote>
+      <blockquote class="rev rev--slot">
+        <p>Ask someone whose move went <b>wrong</b> and was put right. A five-star review that mentions a problem is worth three that do not.</p>
+        <footer><span class="av" aria-hidden="true"></span><span><b>Name, city</b>Move type and month</span></footer>
+      </blockquote>
+    </div>
+    <p class="caveat"><b>Worth saying plainly</b>None of these is posted anywhere independent yet, so they are words a customer sent us rather than reviews you can verify. A Google Business Profile is being set up. Once reviews are there, these cards link straight to them, the star ratings become real, and this note comes down.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-intro"><h2>Questions people actually ask</h2><p>If yours is not here, text it to the number at the top and we will answer it and add it.</p></div>
+    <div class="faq">
+      <details open><summary><span>How much does a two-bedroom move cost in Macomb County?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>A two-bedroom local move usually takes a two-person crew four to six hours, which comes to roughly {{~faq_2bed_low}} to {{~faq_2bed_high}} including the truck, pads and wrap. Stairs at either end add about an hour. The calculator near the top of this page gives you a figure for your own job.</p></div></details>
+      <details><summary><span>Do you charge for travel time or mileage?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>No separate line for either. Driving from our yard to you and back sits inside the minimum charge. On a local move the clock runs from when we arrive at your door to when the last item is placed.</p></div></details>
+      <details><summary><span>How far in advance should I book?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>Two to three weeks for a weekday, longer for the last weekend of the month and the end of August, which are the busiest days in this county. We do take same-week jobs when a crew is free, so it is always worth texting.</p></div></details>
+      <details><summary><span>What will you not move?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>Anything flammable or explosive, including propane tanks, gas cans, paint and aerosols. Ammunition. Live plants on long-distance moves, because they will not survive the trailer. Anything perishable on an interstate run. We tell you before the day rather than leaving it on your driveway.</p></div></details>
+      <details><summary><span>Do I need to empty my dresser drawers?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>Clothes can usually stay in a solid wood dresser and we wrap it shut. Empty anything with glass, anything heavy like books or tools, and anything ready-to-assemble, because those come apart under their own weight when they are tilted.</p></div></details>
+      <details><summary><span>Are you licensed and insured?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>Yes. Our federal motor carrier number is USDOT {{~usdot}} and our docket number is MC {{~mc}}, both of which you can check for free on the federal carrier database rather than taking our word for it. We carry cargo and liability insurance, and the certificate is available before you book rather than after.</p></div></details>
+      <details><summary><span>What happens if it rains?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>We still come. Floors get runners, upholstered pieces get plastic over the pad, and the ramp gets a mat. Rain is a Michigan fact rather than a reason to reschedule, and it does not change the price.</p></div></details>
+      <details><summary><span>How do I pay, and when?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>A deposit of {{~deposit_amount}} holds the date and comes off the final bill. The balance is due when the truck is empty and you have signed the inventory, by card, bank transfer or cash. We never ask for the full amount up front, and no honest mover should.</p></div></details>
+      <details><summary><span>Should I tip the crew?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>Never expected, and the crew is paid properly either way. If you want to, the going rate locally is around $20 to $40 per person for a half day. Cold drinks are honestly just as welcome in August.</p></div></details>
+      <details><summary><span>Can you store my things between closings?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a"><p>Yes, from a night to a few months. Your things stay padded and inventoried, and you get the same sheet back when they come out. Ask for the monthly figure when you get your quote.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap">
+    <div class="sec-intro"><h2>The four weeks before</h2><p>None of this needs us. It is the list we give customers anyway, because a move that goes badly usually went wrong two weeks earlier.</p></div>
+    <div class="check">
+      <div><h3 class="sub">Four weeks out</h3><ul><li><label><input type="checkbox"><span>Book the mover and the elevator, if there is one</span></label></li><li><label><input type="checkbox"><span>Start eating the freezer</span></label></li><li><label><input type="checkbox"><span>Tell your landlord in writing</span></label></li><li><label><input type="checkbox"><span>Photograph anything already damaged</span></label></li></ul></div>
+      <div><h3 class="sub">Two weeks out</h3><ul><li><label><input type="checkbox"><span>Redirect post and update the bank</span></label></li><li><label><input type="checkbox"><span>Book cleaners for the day after</span></label></li><li><label><input type="checkbox"><span>Sort the attic and the garage first</span></label></li><li><label><input type="checkbox"><span>Arrange somewhere for pets and small children</span></label></li></ul></div>
+      <div><h3 class="sub">The week before</h3><ul><li><label><input type="checkbox"><span>Pack everything except the kitchen and the beds</span></label></li><li><label><input type="checkbox"><span>Label by room, not by contents</span></label></li><li><label><input type="checkbox"><span>Set aside documents and jewellery to carry yourself</span></label></li><li><label><input type="checkbox"><span>Confirm parking at both ends</span></label></li></ul></div>
+      <div><h3 class="sub">The night before</h3><ul><li><label><input type="checkbox"><span>Pack one box for the first night and keep it with you</span></label></li><li><label><input type="checkbox"><span>Charge your phone and a power bank</span></label></li><li><label><input type="checkbox"><span>Defrost the fridge</span></label></li><li><label><input type="checkbox"><span>Put the coffee maker and the mugs in that box</span></label></li></ul></div>
+    </div>
+      <p class="check-note">Tick these off as you go. Nothing here is saved or sent anywhere.</p>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap">
+    <div class="quote-grid">
+      <div>
+        <div class="sec-intro" style="margin-bottom:0"><h2>Get a real price</h2><p>Six questions. You get a number back, not a request to call us.</p></div>
+        <ul class="promise">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply within {{~reply_hours}} hours, evenings and weekends included.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The number we quote is the number you pay, unless the job changes and we tell you before it does.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>No deposit until you have seen the written quote and chosen your coverage.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Rather talk? Call or text <a href="tel:{{phone_e164}}" style="color:var(--accent);font-weight:600">{{phone_display}}</a>, any hour.</span></li>
+        </ul>
+      </div>
+      <form class="qf" id="quoteForm" novalidate>
+        <div class="fields">
+          <div class="f f--full"><label for="qname">Your name</label><input id="qname" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name">Tell us your name so we know who we are quoting.</p></div>
+          <div class="f"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="586 555 0199" required aria-describedby="h-phone e-phone"><p class="hint" id="h-phone">We text first unless you say otherwise.</p><p class="err" id="e-phone">We need a number to send your price to.</p></div>
+          <div class="f"><label for="qemail">Email <span class="opt">optional</span></label><input id="qemail" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email">That address looks incomplete. Check for a missing @ or domain.</p></div>
+          <div class="f"><label for="qfrom">Moving from</label><input id="qfrom" name="from" type="text" autocomplete="address-level2" placeholder="City or ZIP" required aria-describedby="e-from"><p class="err" id="e-from">Tell us the city or ZIP you are leaving.</p></div>
+          <div class="f"><label for="qto">Moving to</label><input id="qto" name="to" type="text" autocomplete="address-level2" placeholder="City or ZIP" required aria-describedby="e-to"><p class="err" id="e-to">Tell us the city or ZIP you are moving to.</p></div>
+          <div class="f"><label for="qsize">Home size</label><select id="qsize" name="size" required aria-describedby="e-size"><option value="">Choose one</option><option>Studio or one room</option><option>One bedroom</option><option>Two bedroom</option><option>Three bedroom</option><option>Four bedroom or larger</option><option>Office or commercial</option></select><p class="err" id="e-size">Pick the closest size so we can work out the crew.</p></div>
+          <div class="f"><label for="qdate">Move date <span class="opt">optional</span></label><input id="qdate" name="date" type="date" autocomplete="off" aria-describedby="h-date"><p class="hint" id="h-date">Not fixed yet? Leave it blank.</p></div>
+          <div class="f f--full"><label for="qheavy">Anything heavy, fragile or awkward <span class="opt">optional</span></label><textarea id="qheavy" name="heavy" placeholder="A piano, a safe, a narrow staircase, a third-floor walk-up, glass cabinets" aria-describedby="h-heavy"></textarea><p class="hint" id="h-heavy">This moves a price more than anything else. The more you tell us now, the less the number changes later.</p></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="qcap">Leave this empty</label><input id="qcap" name="captcha" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="strap-btn" type="submit">Send my details</button>
+        <p class="hint" style="margin-top:16px;text-align:center">We use this to quote your move. We do not sell it on or add you to a list.</p>
+      </form>
+      <div class="sent" id="sentMsg" role="status" aria-live="polite" tabindex="-1">
+        <h3>That is everything we need.</h3>
+        <p>This is a design demonstration, so nothing was actually sent. On the live site you would get a text back inside the hours promised beside this form.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div><h3>Nice Moves Michigan</h3><address>{{addr_street}}<br>{{addr_city}}<br><br><a href="tel:{{phone_e164}}">{{phone_display}}</a><br><a href="mailto:{{email}}">{{email}}</a></address></div>
+      <div><h3>What we move</h3><ul><li><a href="#services">Local moves in Michigan</a></li><li><a href="#services">Out of state</a></li><li><a href="#services">Packing and unpacking</a></li><li><a href="#services">Safes and pianos</a></li><li><a href="#services">Storage and cleaning</a></li></ul></div>
+      <div><h3>Before you book</h3><ul><li><a href="#estimate">Pricing</a></li><li><a href="#day">What moving day looks like</a></li><li><a href="#protect">How we protect things</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div>
+        <h3>Find us</h3>
+        <div class="social">
+          <a {{social:google}}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11v2.9h4.1a3.6 3.6 0 0 1-1.5 2.3l2.4 1.9c1.4-1.3 2.2-3.2 2.2-5.5 0-.5 0-1-.1-1.5z"/><path d="M12 20c2 0 3.7-.7 4.9-1.8l-2.4-1.9c-.7.5-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1l-2.5 1.9A8 8 0 0 0 12 20z"/><path d="M7.8 13.9a4.8 4.8 0 0 1 0-3.1L5.3 8.9a8 8 0 0 0 0 7.2z"/><path d="M12 7.6c1.1 0 2 .4 2.8 1.1l2.1-2.1A8 8 0 0 0 5.3 8.9l2.5 1.9c.6-1.8 2.3-3.2 4.2-3.2z"/></svg>Google</a>
+          <a {{social:yelp}}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3v8.3l-3.6-6A10 10 0 0 1 11 3zM5.7 7.2 9.9 13 4.2 11A10 10 0 0 1 5.7 7.2zM4.1 13.6l5.6-1-3.4 5.2a10 10 0 0 1-2.2-4.2zM8.4 19.3l3.2-5.1V21a10 10 0 0 1-3.2-1.7zM13.3 21v-7.6l4.4 4.8A10 10 0 0 1 13.3 21zM19 16.8l-4.5-3.9 6 .6a10 10 0 0 1-1.5 3.3z"/></svg>Yelp</a>
+          <a {{social:facebook}}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>Facebook</a>
+          <a {{social:instagram}}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a {{social:bbb}}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.5v5c0 4.6 3.3 8.5 8 9.5 4.7-1 8-4.9 8-9.5v-5z"/><path d="M9 12l2 2 4-4"/></svg>Better Business Bureau</a>
+        </div>
+        <p class="social-note">{{social_note}}</p>
+      </div>
+      <div><h3>Hours</h3><ul><li>Phone answered any hour</li><li>Crews load {{hours_line}}</li><li>Text whenever suits you</li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 Nice Moves Michigan</span><span>USDOT {{~usdot}}</span><span>MC {{~mc}}</span><span>Michigan registration {{~state_reg}}</span></div>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick contact">
+  <a href="tel:{{phone_e164}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a href="sms:{{phone_e164}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>Text</a>
+  <a href="#estimate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6"/></svg>Get my price</a>
+</nav>
+
+<script>
+(function(){
+/* ============================================================
+   NICE MOVES   instant estimator
+   Pricing follows the two standard industry models:
+     local        hourly rate x crew x hours, 3 hour minimum
+     long distance distance x per-mile + volume x per-cubic-foot
+   Distance comes from a built-in coordinate table rather than a
+   maps API, so it answers instantly, needs no key, and works
+   offline. To move to Google on the live site, replace miles()
+   with a Distance Matrix call; nothing else changes.
+   ============================================================ */
+var NM = (function () {
+
+  /* ---- THE RATE CARD. The only place numbers live. -------------
+     Defaults are Metro Detroit market rates for 2026 (two movers
+     and a truck typically run $140-200/hr with a 2-3 hour minimum).
+     They are market estimates, not Nice Moves' published prices. */
+  var RATES = {
+    hourly:        { 2: {{rate_2}}, 3: {{rate_3}}, 4: {{rate_4}} },
+    minimumHours:  {{min_hours}},
+    travelHours:   0.75,
+    perMile:       1.60,
+    perCubicFoot:  2.80,
+    packPartial:   0.15,
+    packFull:      0.35,
+    peakUplift:    0.12,
+    depositPct:    {{deposit_pct}},
+    roadFactor:    1.22,
+    avgMph:        55
+  };
+
+  var SIZES = [
+    { id:'studio', label:'Studio',        crew:2, hours:3.0, cuft:450,  truck:'16 ft' },
+    { id:'1bed',   label:'1 bedroom',     crew:2, hours:4.0, cuft:700,  truck:'16 ft' },
+    { id:'2bed',   label:'2 bedroom',     crew:2, hours:5.5, cuft:1150, truck:'20 ft' },
+    { id:'3bed',   label:'3 bedroom',     crew:3, hours:6.5, cuft:1750, truck:'26 ft' },
+    { id:'4bed',   label:'4 bedroom +',   crew:4, hours:8.0, cuft:2600, truck:'26 ft' },
+    { id:'office', label:'Office',        crew:3, hours:6.0, cuft:1400, truck:'26 ft' }
+  ];
+  var ACCESS = [
+    { id:'ground',  label:'Ground floor both ends', add:0 },
+    { id:'lift',    label:'Elevator at one end',        add:0.5 },
+    { id:'stairs1', label:'One flight of stairs',   add:1.0 },
+    { id:'stairs2', label:'Two or more flights',    add:1.75 }
+  ];
+  var PACK = [
+    { id:'none', label:'No, we will pack',  pct:0 },
+    { id:'part', label:'Just the kitchen',  pct:RATES.packPartial },
+    { id:'all',  label:'Yes, pack it all',  pct:RATES.packFull }
+  ];
+  var HEAVY = [
+    { id:'piano', label:'Piano',          hours:1.0 },
+    { id:'safe',  label:'Safe',           hours:1.0 },
+    { id:'gym',   label:'Gym equipment',  hours:0.5 },
+    { id:'art',   label:'Art or antiques',hours:0.5 }
+  ];
+
+  /* ---- places: name -> [lat, lng]. Macomb first, then the rest of
+     metro Detroit, then the lanes they actually run. ------------- */
+  var PLACES = {
+    'Clinton Township, MI 48038':[42.5870,-82.9199],
+    'Sterling Heights, MI 48310':[42.5803,-83.0302],
+    'Warren, MI 48089':[42.4775,-83.0277],
+    'Shelby Township, MI 48315':[42.6708,-83.0343],
+    'Macomb Township, MI 48042':[42.6675,-82.9208],
+    'Utica, MI 48317':[42.6264,-83.0335],
+    'Mount Clemens, MI 48043':[42.5975,-82.8780],
+    'Chesterfield, MI 48047':[42.6639,-82.8324],
+    'St Clair Shores, MI 48080':[42.4970,-82.8891],
+    'Roseville, MI 48066':[42.4973,-82.9371],
+    'Harrison Township, MI 48045':[42.5881,-82.8213],
+    'Washington Township, MI 48094':[42.7281,-83.0313],
+    'Eastpointe, MI 48021':[42.4684,-82.9555],
+    'Fraser, MI 48026':[42.5392,-82.9493],
+    'New Baltimore, MI 48047':[42.6811,-82.7369],
+    'Richmond, MI 48062':[42.8089,-82.7549],
+    'Romeo, MI 48065':[42.8028,-83.0127],
+    'Troy, MI 48084':[42.6064,-83.1498],
+    'Royal Oak, MI 48067':[42.4895,-83.1446],
+    'Birmingham, MI 48009':[42.5467,-83.2113],
+    'Rochester Hills, MI 48307':[42.6584,-83.1499],
+    'Auburn Hills, MI 48326':[42.6875,-83.2341],
+    'Pontiac, MI 48342':[42.6389,-83.2910],
+    'Southfield, MI 48075':[42.4734,-83.2219],
+    'Farmington Hills, MI 48334':[42.4989,-83.3677],
+    'Novi, MI 48375':[42.4806,-83.4755],
+    'West Bloomfield, MI 48322':[42.5392,-83.3833],
+    'Ferndale, MI 48220':[42.4603,-83.1346],
+    'Madison Heights, MI 48071':[42.4859,-83.1052],
+    'Detroit, MI 48226':[42.3314,-83.0458],
+    'Grosse Pointe, MI 48230':[42.3862,-82.9119],
+    'Dearborn, MI 48124':[42.3223,-83.1763],
+    'Livonia, MI 48150':[42.3684,-83.3527],
+    'Canton, MI 48187':[42.3086,-83.4821],
+    'Westland, MI 48185':[42.3242,-83.4002],
+    'Taylor, MI 48180':[42.2409,-83.2696],
+    'Wyandotte, MI 48192':[42.2042,-83.1499],
+    'Plymouth, MI 48170':[42.3714,-83.4702],
+    'Northville, MI 48167':[42.4311,-83.4833],
+    'Ann Arbor, MI 48104':[42.2808,-83.7430],
+    'Port Huron, MI 48060':[42.9709,-82.4249],
+    'Flint, MI 48502':[43.0125,-83.6875],
+    'Lansing, MI 48933':[42.7325,-84.5555],
+    'Grand Rapids, MI 49503':[42.9634,-85.6681],
+    'Traverse City, MI 49684':[44.7631,-85.6206],
+    'Toledo, OH':[41.6528,-83.5379],
+    'Cleveland, OH':[41.4993,-81.6944],
+    'Columbus, OH':[39.9612,-82.9988],
+    'Cincinnati, OH':[39.1031,-84.5120],
+    'Chicago, IL':[41.8781,-87.6298],
+    'Indianapolis, IN':[39.7684,-86.1581],
+    'Pittsburgh, PA':[40.4406,-79.9959],
+    'Philadelphia, PA':[39.9526,-75.1652],
+    'Newark, NJ':[40.7357,-74.1724],
+    'Jersey City, NJ':[40.7178,-74.0431],
+    'New York, NY':[40.7128,-74.0060],
+    'Washington, DC':[38.9072,-77.0369],
+    'Raleigh, NC':[35.7796,-78.6382],
+    'Charlotte, NC':[35.2271,-80.8431],
+    'Atlanta, GA':[33.7490,-84.3880],
+    'Nashville, TN':[36.1627,-86.7816],
+    'Jacksonville, FL':[30.3322,-81.6557],
+    'Orlando, FL':[28.5383,-81.3792],
+    'Tampa, FL':[27.9506,-82.4572],
+    'Naples, FL':[26.1420,-81.7948],
+    'Miami, FL':[25.7617,-80.1918],
+    'Dallas, TX':[32.7767,-96.7970],
+    'Houston, TX':[29.7604,-95.3698],
+    'Austin, TX':[30.2672,-97.7431],
+    'San Antonio, TX':[29.4241,-98.4936],
+    'Denver, CO':[39.7392,-104.9903],
+    'Colorado Springs, CO':[38.8339,-104.8214],
+    'Phoenix, AZ':[33.4484,-112.0740],
+    'Scottsdale, AZ':[33.4942,-111.9261],
+    'Tucson, AZ':[32.2226,-110.9747],
+    'Las Vegas, NV':[36.1699,-115.1398],
+    'Seattle, WA':[47.6062,-122.3321],
+    'Los Angeles, CA':[34.0522,-118.2437]
+  };
+
+  var state = { from:'Clinton Township, MI 48038', to:'', size:null, access:'ground', pack:'none', heavy:[], date:'' };
+
+  function find(q){
+    if(!q) return null;
+    var keys = Object.keys(PLACES);
+
+    /* People write the same town five ways. Normalise before matching, or
+       "Clinton Twp" and "St. Clair Shores" miss and the caller falls back
+       to a local price for a cross-country move. */
+    function norm(v){
+      return String(v).toLowerCase()
+        .replace(/[.,]/g, ' ')
+        .replace(/\btwp\b|\btownship\b/g, 'township')
+        .replace(/\bmt\b|\bmount\b/g, 'mount')
+        .replace(/\bst\b|\bsaint\b/g, 'st')
+        .replace(/\bhts\b|\bheights\b/g, 'heights')
+        .replace(/\s+/g, ' ').trim();
+    }
+    var k = norm(q);
+    if(!k) return null;
+
+    var exact = keys.filter(function(n){ return norm(n) === k; })[0];
+    if(exact) return exact;
+
+    /* A ZIP identifies a town, but the table carries only one ZIP each.
+       Match the first three digits, which are the sectional centre, so
+       48035 finds the Clinton Township entry stored as 48038. */
+    var zip = k.match(/\b(\d{5})\b/);
+    if(zip){
+      var whole = keys.filter(function(n){ return n.indexOf(zip[1]) > -1; })[0];
+      if(whole) return whole;
+      var sector = zip[1].slice(0,3);
+      var near = keys.filter(function(n){ return (n.match(/\b(\d{5})\b/)||[])[1] &&
+                                                 n.match(/\b(\d{5})\b/)[1].slice(0,3) === sector; })[0];
+      if(near) return near;
+    }
+
+    /* Match on the town alone, ignoring any state or ZIP the visitor typed. */
+    var town = k.replace(/\b[a-z]{2}\b\s*\d{0,5}\s*$/, '').trim();
+    if(town){
+      var byTown = keys.filter(function(n){ return norm(n).indexOf(town) === 0; })[0];
+      if(byTown) return byTown;
+    }
+    return keys.filter(function(n){ return norm(n).indexOf(k) === 0; })[0] ||
+           keys.filter(function(n){ return norm(n).indexOf(k) > -1; })[0] || null;
+  }
+
+  function miles(a, b){
+    var A = PLACES[a], B = PLACES[b];
+    if(!A || !B) return null;
+    var R = 3958.8, rad = Math.PI/180;
+    var dLat = (B[0]-A[0])*rad, dLng = (B[1]-A[1])*rad;
+    var s = Math.sin(dLat/2)*Math.sin(dLat/2) +
+            Math.cos(A[0]*rad)*Math.cos(B[0]*rad)*Math.sin(dLng/2)*Math.sin(dLng/2);
+    return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1-s)) * RATES.roadFactor;
+  }
+
+  function isPeak(iso){
+    if(!iso) return false;
+    var d = new Date(iso + 'T12:00:00');
+    if(isNaN(d)) return false;
+    var m = d.getMonth();                     // May to September
+    var day = d.getDate();
+    var last = new Date(d.getFullYear(), m+1, 0).getDate();
+    var endOfMonth = day >= last-2 || day <= 2;
+    return (m >= 4 && m <= 8) || endOfMonth;
+  }
+
+  function money(n){ return '$' + (Math.round(n/10)*10).toLocaleString('en-US'); }
+
+  function quote(){
+    var size = SIZES.filter(function(s){ return s.id === state.size; })[0];
+    if(!size) return null;
+
+    var from = find(state.from), to = find(state.to);
+
+    /* If the visitor named a destination we cannot place, we do not know
+       whether this is a ten mile move or a thousand mile one. Refuse to
+       price it rather than fall through to the local hourly branch and
+       quote a cross-country move as an afternoon's work. */
+    if(state.to && state.to.trim() && !to) return { unpriceable:'to' };
+    if(state.from && state.from.trim() && !from) return { unpriceable:'from' };
+
+    var dist = (from && to) ? miles(from, to) : null;
+    var longHaul = dist !== null && dist > 120;
+
+    var access = ACCESS.filter(function(a){ return a.id === state.access; })[0];
+    var pack   = PACK.filter(function(p){ return p.id === state.pack; })[0];
+    var heavyHours = state.heavy.reduce(function(t,id){
+      var h = HEAVY.filter(function(x){ return x.id === id; })[0];
+      return t + (h ? h.hours : 0);
+    }, 0);
+
+    var peak = isPeak(state.date);
+    var out = {
+      from:from, to:to, dist:dist, longHaul:longHaul, peak:peak,
+      crew:size.crew, truck:size.truck, cuft:size.cuft,
+      driveMin: dist !== null ? Math.round(dist / RATES.avgMph * 60) : null
+    };
+
+    if(longHaul){
+      var transport = dist * RATES.perMile;
+      var handling  = size.cuft * RATES.perCubicFoot;
+      var base = transport + handling;
+      out.lines = [
+        ['Transport, ' + Math.round(dist).toLocaleString('en-US') + ' miles', money(transport)],
+        ['Loading and unloading, ' + size.cuft.toLocaleString('en-US') + ' cu ft', money(handling)]
+      ];
+      /* Stairs and a piano cost the same labour whether the truck then
+         drives ten miles or a thousand. Leaving them out of this branch
+         meant ticking them changed the figure by nothing at all. */
+      var extraHours = access.add + heavyHours;
+      if(extraHours > 0){
+        var extra = extraHours * RATES.hourly[size.crew];
+        out.lines.push(['Stairs and heavy items, ' + (Math.round(extraHours*2)/2) + ' hours', money(extra)]);
+        base += extra;
+      }
+      if(pack.pct){ var pk = base * pack.pct; out.lines.push([pack.label === 'Just the kitchen' ? 'Partial packing' : 'Full packing', money(pk)]); base += pk; }
+      if(peak){ var up = base * RATES.peakUplift; out.lines.push(['Peak season', money(up)]); base += up; }
+      out.mid = base;
+    } else {
+      var hours = Math.max(size.hours + access.add + heavyHours, RATES.minimumHours);
+      if(dist !== null) hours += Math.min(dist / RATES.avgMph, 2);
+      /* Round first, then multiply. The other way round printed "5.5 hours"
+         beside a figure that was 5.74 x the rate, which reads as bad maths. */
+      out.hours = Math.round(hours * 2) / 2;
+      var rate = RATES.hourly[size.crew];
+      var labour = out.hours * rate;
+      var base2 = labour;
+      out.rate = rate;
+      out.lines = [
+        [out.hours + ' hours with ' + size.crew + ' movers', money(labour)],
+        ['Truck, fuel, pads, straps and wrap', 'included']
+      ];
+      if(access.add){ out.lines.push([access.label, 'in the hours above']); }
+      if(pack.pct){ var pk2 = labour * pack.pct; out.lines.push([pack.label === 'Just the kitchen' ? 'Partial packing' : 'Full packing', money(pk2)]); base2 += pk2; }
+      if(peak){ var up2 = base2 * RATES.peakUplift; out.lines.push(['Peak season', money(up2)]); base2 += up2; }
+      out.mid = base2;
+    }
+
+    out.low  = out.mid * 0.88;
+    out.high = out.mid * 1.18;
+    out.deposit = out.mid * RATES.depositPct;
+    return out;
+  }
+
+  /* One place to say "we cannot price this", because the four designs each
+     render the estimate differently but all carry these two ids. */
+  function sayUnpriceable(which){
+    var fig = document.getElementById('estRange');
+    var sub = document.getElementById('estSub');
+    if(fig){
+      fig.textContent = 'We need a town we recognize';
+      fig.classList.add('empty');
+    }
+    if(sub){
+      sub.textContent = which === 'from'
+        ? 'We could not place where you are moving from. Try the town name, or a ZIP code.'
+        : 'We could not place where you are moving to. Try the town name, or a ZIP code. If it is out of state, call us and we will price it by hand.';
+    }
+  }
+
+  return { RATES:RATES, sayUnpriceable:sayUnpriceable, SIZES:SIZES, ACCESS:ACCESS, PACK:PACK, HEAVY:HEAVY,
+           PLACES:PLACES, state:state, find:find, miles:miles, quote:quote, money:money };
+})();
+
+
+  /* ---- a tiny critically-damped spring ---------------------------
+     Re-targeting keeps the current value AND the current velocity, so
+     an interrupted animation never jumps and never hits a brick wall.
+     damping 1.0, response ~0.4s, matching Apple's default UI spring. */
+  function Spring(value, onFrame, response, damping){
+    var v = value, vel = 0, target = value, raf = null;
+    var w = (2 * Math.PI) / (response || 0.4), z = damping == null ? 1 : damping;
+    var last = 0;
+    function step(now){
+      var dt = Math.min((now - last) / 1000, 1/30); last = now;
+      var a = -w*w*(v - target) - 2*z*w*vel;
+      vel += a * dt; v += vel * dt;
+      if(Math.abs(v - target) < 0.4 && Math.abs(vel) < 0.4){
+        v = target; vel = 0; onFrame(v); raf = null; return;
+      }
+      onFrame(v);
+      raf = requestAnimationFrame(step);
+    }
+    return {
+      to:function(t){
+        target = t;
+        if(raf === null){ last = performance.now(); raf = requestAnimationFrame(step); }
+      },
+      set:function(t){ if(raf){cancelAnimationFrame(raf); raf=null;} v = vel = 0; v = target = t; onFrame(v); },
+      get:function(){ return v; }
+    };
+  }
+  var REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* the headline figure settles rather than snapping, and a new answer
+     re-targets from wherever the number currently is */
+  var rangeEl = document.getElementById('estRange');
+  var lowS, highS, lastShown = null;
+  function paintRange(){
+    if(lowS === undefined) return;
+    rangeEl.textContent = NM.money(lowS.get()) + ' to ' + NM.money(highS.get());
+  }
+  lowS  = Spring(0, paintRange, 0.42, 1);
+  highS = Spring(0, paintRange, 0.42, 1);
+
+  /* FAQ rows open and close on a spring, grabbable mid-flight */
+  document.querySelectorAll('.faq details').forEach(function(d){
+    var body = d.querySelector('.a'), sum = d.querySelector('summary');
+    d.setAttribute('data-anim','');
+    var open = d.hasAttribute('open');
+    body.style.height = open ? 'auto' : '0px';
+    var sp = Spring(open ? 0 : 0, function(h){ body.style.height = Math.max(h,0) + 'px'; }, 0.36, 1);
+    sum.addEventListener('click', function(e){
+      e.preventDefault();
+      if(REDUCED.matches){ d.toggleAttribute('open'); body.style.height = d.hasAttribute('open') ? 'auto' : '0px'; return; }
+      var full = body.scrollHeight;
+      if(d.hasAttribute('open')){
+        sp.set(body.getBoundingClientRect().height); sp.to(0);
+        setTimeout(function(){ if(!d.hasAttribute('open')) body.style.height = '0px'; }, 420);
+        d.removeAttribute('open');
+      } else {
+        d.setAttribute('open','');
+        sp.set(body.getBoundingClientRect().height); sp.to(full);
+        setTimeout(function(){ if(d.hasAttribute('open')) body.style.height = 'auto'; }, 440);
+      }
+    });
+  });
+
+  /* ---- UI wiring ------------------------------------------------ */
+  var S = NM.state;
+
+  var dl = document.getElementById('placeList');
+  dl.innerHTML = Object.keys(NM.PLACES).map(function(n){ return '<option value="' + n + '">'; }).join('');
+
+  function build(holder, items, name, type){
+    var el = document.getElementById(holder);
+    el.innerHTML = items.map(function(o){
+      var c = (type === 'radio' && S[name] === o.id) ? ' checked' : '';
+      return '<label><input type="' + type + '" name="' + name + '" value="' + o.id + '"' + c + '><span>' + o.label + '</span></label>';
+    }).join('');
+    el.onchange = function(e){
+      if(type === 'radio'){ S[name] = e.target.value; }
+      else { var on = []; el.querySelectorAll('input:checked').forEach(function(i){ on.push(i.value); }); S.heavy = on; }
+      render();
+    };
+  }
+
+  function echo(inputId, noteId, key){
+    var input = document.getElementById(inputId), note = document.getElementById(noteId);
+    function sync(){
+      S[key] = input.value;
+      var hit = NM.find(input.value);
+      if(!input.value){ note.textContent = ''; note.className = 'ok'; }
+      else if(hit){ note.textContent = hit; note.className = 'ok'; }
+      else { note.textContent = 'We do not have that one on file. Try a nearby city or a ZIP.'; note.className = 'no'; }
+      render();
+    }
+    input.addEventListener('input', sync);
+    input.addEventListener('change', sync);
+    sync();
+  }
+
+  function render(){
+    var q = NM.quote();
+    if (q && q.unpriceable){ NM.sayUnpriceable(q.unpriceable); return; }
+    var range = document.getElementById('estRange'), sub = document.getElementById('estSub');
+    var lines = document.getElementById('estLines'), trip = document.getElementById('tripRow');
+    var peak = document.getElementById('peakNote');
+
+    if(q && q.dist !== null){
+      trip.hidden = false;
+      document.getElementById('tripMiles').textContent = Math.round(q.dist).toLocaleString('en-US') + ' miles';
+      var m = q.driveMin;
+      document.getElementById('tripTime').textContent = m >= 60 ? (Math.floor(m/60) + ' hr ' + (m%60) + ' min') : (m + ' min');
+      document.getElementById('tripKind').textContent = q.longHaul ? 'Priced as a long-distance move' : 'Priced by the hour';
+    } else { trip.hidden = true; }
+
+    if(!q){
+      lastShown = null;
+      range.textContent = 'Pick a size to see your price';
+      range.classList.add('empty');
+      sub.textContent = 'Four questions and a ZIP code is all it takes.';
+      lines.innerHTML = '';
+      var metaRow = document.querySelector('.est-meta'); if(metaRow) metaRow.hidden = true;
+      peak.classList.remove('on');
+      return;
+    }
+
+    if(REDUCED.matches || lastShown === null){ lowS.set(q.low); highS.set(q.high); }
+    else { lowS.to(q.low); highS.to(q.high); }
+    lastShown = q.mid;
+    sub.textContent = q.longHaul
+      ? 'A ' + Math.round(q.dist).toLocaleString('en-US') + ' mile move of about ' + q.cuft.toLocaleString('en-US') + ' cubic feet. Most jobs this size land near ' + NM.money(q.mid) + '.'
+      : 'About ' + q.hours + ' hours with ' + q.crew + ' movers at $' + q.rate + ' an hour, drive included. Most land near ' + NM.money(q.mid) + '.';
+
+    var metaRow2 = document.querySelector('.est-meta'); if(metaRow2) metaRow2.hidden = false;
+    range.classList.remove('empty');
+    document.getElementById('mCrew').textContent  = q.crew + ' movers';
+    document.getElementById('mTruck').textContent = q.truck;
+    document.getElementById('mVol').textContent   = q.cuft.toLocaleString('en-US') + ' cu ft';
+    document.getElementById('mDep').textContent   = NM.money(q.deposit);
+    peak.classList.toggle('on', !!q.peak);
+
+    lines.innerHTML = q.lines.map(function(l){
+      return '<dt>' + l[0] + '</dt><dd>' + l[1] + '</dd>';
+    }).join('');
+  }
+
+  build('optSize',   NM.SIZES,  'size',   'radio');
+  build('optAccess', NM.ACCESS, 'access', 'radio');
+  build('optPack',   NM.PACK,   'pack',   'radio');
+  build('optHeavy',  NM.HEAVY,  'heavy',  'checkbox');
+  echo('inFrom', 'okFrom', 'from');
+  echo('inTo',   'okTo',   'to');
+  document.getElementById('inDate').addEventListener('change', function(e){ S.date = e.target.value; render(); });
+  render();
+
+  document.querySelectorAll('.sizepick button').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.size = b.dataset.size;
+      build('optSize', NM.SIZES, 'size', 'radio');
+      render();
+      document.getElementById('estimate').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(function(){ document.getElementById('inTo').focus({preventScroll:true}); }, 420);
+    });
+  });
+
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('mainnav'),hdr=document.getElementById('hdr');
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',String(open));
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  });
+  var tick=false;
+  addEventListener('scroll',function(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){hdr.classList.toggle('lifted',scrollY>8);tick=false;});
+  },{passive:true});
+
+  var form=document.getElementById('quoteForm'),sent=document.getElementById('sentMsg');
+  function wrapOf(el){return el.closest('.f');}
+  function check(el){
+    var w=wrapOf(el);if(!w)return true;
+    var bad=!el.checkValidity();
+    w.classList.toggle('invalid',bad);
+    el.setAttribute('aria-invalid',bad?'true':'false');
+    return !bad;
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'),function(el){
+    el.addEventListener('blur',function(){if(el.value!==''||el.required)check(el);});
+    el.addEventListener('input',function(){var w=wrapOf(el);if(w&&w.classList.contains('invalid'))check(el);});
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null,ok=true;
+    Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'),function(el){
+      if(el.name==='captcha')return;
+      if(!check(el)){ok=false;if(!first)first=el;}
+    });
+    if(!ok){first.focus();return;}
+    form.style.display='none';sent.classList.add('show');sent.focus();
+  });
+})();
+</script>

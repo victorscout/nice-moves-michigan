@@ -1,0 +1,220 @@
+# The editor. Open pagescms.org, sign in with GitHub, pick this repository,
+# and these are the boxes you get. Saving writes to content/site.json and
+# Cloudflare rebuilds the site on its own.
+#
+# Anything left empty shows on the page as a ruled blank, which reads as
+# "not filled in yet" rather than breaking the layout.
+
+# The photo library. Upload here, then pick a photo in the Photographs
+# section below. If a picture the page needs is deleted or renamed, the
+# build stops and says which one, rather than publishing a broken page.
+media:
+  input: img
+  output: img
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: site
+    label: Website content
+    path: content/site.json
+    type: file
+    fields:
+      - name: design
+        label: Which design is live
+        type: select
+        description: Changing this swaps the whole look of the site. The words and numbers stay the same.
+        options:
+          values:
+            - { value: build-sheet,  label: "The Build Sheet (dark, six stations)" }
+            - { value: pad-strap,    label: "Pad & Strap (dark, industrial)" }
+            - { value: inventory,    label: "The Inventory (paper, serif)" }
+            - { value: soft-landing, label: "Soft Landing (light, rounded)" }
+
+      - name: site
+        label: Address of the website
+        type: object
+        fields:
+          - { name: url, label: Website address, type: string, required: true, pattern: "^https://[^/ ]+$", description: "With https:// and no slash at the end. Changing this also updates the sitemap Google reads." }
+          - { name: business_name, label: Business name, type: string }
+          - { name: headline, label: Headline on the front page, type: string, description: "Leave empty to keep the wording that comes with the design you picked. Type something here and it replaces it on every design. Aim for under 50 characters." }
+          - { name: intro, label: The line under the headline, type: text, description: "Leave empty to keep the design's own wording. Two sentences at most." }
+          - { name: title, label: Browser tab and Google headline, type: string, description: "Around 60 characters. Put the town in it." }
+          - { name: description, label: Google description, type: text, description: "Around 155 characters. This is the gray text under your name in search results." }
+
+      - name: business
+        label: Contact details
+        type: object
+        fields:
+          - { name: phone_display, label: Phone, as written on the page, type: string, required: true, description: "Exactly how you want it to read, for example 586.335.6990" }
+          - { name: phone_e164, label: Phone, for the tap-to-call button, type: string, required: true, pattern: "^\\+1[0-9]{10}$", description: "Same number as +1 then ten digits, no spaces or dots. For example +15863356990" }
+          - { name: email, label: Email, type: string, required: true }
+          - { name: address_street, label: Street address, type: string, required: true }
+          - { name: address_city, label: Town, state and ZIP, type: string, required: true }
+          - { name: address_locality, label: Town on its own, type: string, required: true, description: "Google reads this one. Just the town, for example Clinton Township." }
+          - { name: address_region, label: State, two letters, type: string, required: true }
+          - { name: address_postal_code, label: ZIP code, type: string, required: true }
+          - { name: areas_served, label: Towns you cover, type: string, list: true, description: "Google uses this list to decide which searches to show you in." }
+          - { name: opens, label: Crews start, type: string, description: "24-hour clock, for example 07:00" }
+          - { name: closes, label: Crews finish, type: string, description: "24-hour clock, for example 20:00" }
+
+      - name: rates
+        label: Your rates
+        type: object
+        description: These appear on the rate card AND inside the price calculator, so the two can never disagree.
+        fields:
+          - { name: two_movers_hourly, label: Two movers and a truck, per hour, type: number, required: true, options: { min: 1, max: 2000 } }
+          - { name: three_movers_hourly, label: Three movers and a truck, per hour, type: number, required: true, options: { min: 1, max: 2000 } }
+          - { name: four_movers_hourly, label: Four movers and a truck, per hour, type: number, required: true, options: { min: 1, max: 2000 } }
+          - { name: minimum_hours, label: Minimum hours charged, type: number, required: true, options: { min: 1, max: 24 } }
+          - name: deposit_type
+            label: How the deposit is worked out
+            type: select
+            required: true
+            description: A percentage of the job, or the same flat figure every time.
+            options:
+              values:
+                - { value: percent, label: "A percentage of the estimate" }
+                - { value: flat, label: "A flat amount, the same every time" }
+          - { name: deposit_percent, label: "Deposit, as a percentage", type: number, options: { min: 1, max: 100 }, description: "Used when the deposit is a percentage. Enter 15 for fifteen percent." }
+          - { name: deposit_flat, label: "Deposit, flat amount", type: string, description: "Used when the deposit is a flat amount. Write it how it should read, for example $150." }
+          - { name: are_estimates, label: These are market estimates, not our own rates, type: boolean, description: "Leave ticked while the figures above are borrowed market rates. Untick it once they are yours and the disclaimer disappears from the page." }
+
+      - name: social
+        label: Your profiles
+        type: object
+        description: Tick "live" only once the profile actually exists. Until then the page shows it grayed out instead of linking nowhere.
+        fields:
+          - name: google
+            label: Google Business Profile
+            type: object
+            fields:
+              - { name: live, label: Live, type: boolean }
+              - { name: url, label: Link, type: string }
+          - name: yelp
+            label: Yelp
+            type: object
+            fields:
+              - { name: live, label: Live, type: boolean }
+              - { name: url, label: Link, type: string }
+          - name: facebook
+            label: Facebook
+            type: object
+            fields:
+              - { name: live, label: Live, type: boolean }
+              - { name: url, label: Link, type: string }
+          - name: instagram
+            label: Instagram
+            type: object
+            fields:
+              - { name: live, label: Live, type: boolean }
+              - { name: url, label: Link, type: string }
+          - name: bbb
+            label: Better Business Bureau
+            type: object
+            fields:
+              - { name: live, label: Live, type: boolean }
+              - { name: url, label: Link, type: string }
+
+      - name: forms
+        label: Where quote requests go
+        type: object
+        description: Until this has an address, the form on the site sends nowhere and says so. See the README.
+        fields:
+          - { name: endpoint, label: Form endpoint, type: string, description: "Your Formspree address, like https://formspree.io/f/abcdwxyz" }
+          - { name: subject, label: Subject line on the email you receive, type: string }
+
+      - name: photos
+        label: Photographs
+        type: object
+        description: >-
+          Swap any of these for a photo of your own crew and trucks. Upload it
+          first, then pick it here. Always update the description underneath:
+          it is what a blind visitor hears and what Google reads.
+        fields:
+          - name: hero
+            label: The big photo at the top
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: moving_day
+            label: Moving day section
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: protection
+            label: How we protect your things
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: long_distance
+            label: Out-of-state moves
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: packing
+            label: Packing and unpacking
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: heavy_item
+            label: Safes, pianos and heavy items
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: local_move
+            label: Local moves
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: truck
+            label: The truck
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+
+      - name: fields
+        label: Reviews and the figures on the page
+        type: object
+        description: >-
+          The two reviews are required: the page has nowhere to put an empty one.
+          Everything below them may be left empty until you have the real number,
+          and an empty one shows on the page as a ruled blank line.
+        fields:
+          - { name: rev1_quote, label: "Review 1: what they said", type: text, required: true }
+          - { name: rev1_name, label: "Review 1: name", type: string, required: true }
+          - { name: rev1_detail, label: "Review 1: town and type of move, optional", type: string }
+          - { name: rev2_quote, label: "Review 2: what they said", type: text, required: true }
+          - { name: rev2_name, label: "Review 2: name", type: string, required: true }
+          - { name: rev2_detail, label: "Review 2: town and type of move, optional", type: string }
+          - { name: usdot, label: USDOT number, type: string, description: "Digits only. The page writes the word USDOT in front of it, and Google reads the same box." }
+          - { name: mc, label: MC docket number, type: string, description: "Digits only. The page writes MC in front of it." }
+          - { name: state_reg, label: Michigan registration number, type: string }
+
+          - { name: fv_deductible, label: "Full value protection: the deductible", type: string, description: "Just the figure, no dollar sign. The page prints the sign." }
+          - { name: fv_per_1000, label: "Full value protection: cost per $1,000 covered", type: string, description: "Just the figure, no dollar sign." }
+
+          - { name: late_minutes, label: "If we are late: minutes before a credit applies", type: string, description: "The number on its own. The page writes the word minutes after it." }
+          - { name: late_credit, label: "If we are late: what comes off the bill", type: string, description: "Write it how you want it to read, for example $50." }
+          - { name: claim_ack_days, label: "If we break something: business days to acknowledge", type: string }
+          - { name: claim_settle, label: "If we break something: time to settle or explain", type: string, description: "For example: 30 days" }
+
+          - { name: faq_2bed_low, label: "Two-bedroom move: lower end", type: string, description: "For example $850. This is in the questions section." }
+          - { name: faq_2bed_high, label: "Two-bedroom move: upper end", type: string }
+          - { name: reply_hours, label: Hours you promise to reply in, type: string }
+
+          - { name: moves_completed, label: Moves completed, type: string, description: "Only on some designs. For example 1,200." }
+          - { name: years_running, label: Years in business, type: string, description: "Only on some designs." }
+
+          - { name: crew_1_name, label: "Crew photo 1: name", type: string, description: "Only on some designs. The owner." }
+          - { name: crew_2_name, label: "Crew photo 2: name", type: string }
+          - { name: crew_3_name, label: "Crew photo 3: name", type: string }
+
+

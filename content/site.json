@@ -1,0 +1,132 @@
+{
+  "design": "build-sheet",
+  "site": {
+    "url": "https://nicemovesmi.com",
+    "business_name": "Nice Moves Michigan",
+    "title": "Nice Moves Michigan, movers in Clinton Township",
+    "description": "Movers in Clinton Township, Michigan. Local and long-distance moving, packing and heavy items. See your price before you call: 586.335.6990.",
+    "headline": "",
+    "intro": ""
+  },
+  "business": {
+    "phone_display": "586.335.6990",
+    "phone_e164": "+15863356990",
+    "email": "hello@nicemovesmi.com",
+    "address_street": "21366 Hall Rd, Unit 4166",
+    "address_city": "Clinton Township, MI 48038",
+    "address_locality": "Clinton Township",
+    "address_region": "MI",
+    "address_postal_code": "48038",
+    "areas_served": [
+      "Clinton Township",
+      "Sterling Heights",
+      "Shelby Township",
+      "Macomb Township",
+      "Mount Clemens",
+      "Utica",
+      "Warren",
+      "Roseville",
+      "St Clair Shores",
+      "Chesterfield",
+      "Harrison Township",
+      "Washington Township"
+    ],
+    "opens": "07:00",
+    "closes": "20:00"
+  },
+  "rates": {
+    "two_movers_hourly": 169,
+    "three_movers_hourly": 219,
+    "four_movers_hourly": 269,
+    "minimum_hours": 3,
+    "deposit_percent": 15,
+    "are_estimates": true,
+    "deposit_type": "percent",
+    "deposit_flat": ""
+  },
+  "social": {
+    "google": {
+      "live": false,
+      "url": ""
+    },
+    "yelp": {
+      "live": false,
+      "url": ""
+    },
+    "facebook": {
+      "live": false,
+      "url": ""
+    },
+    "instagram": {
+      "live": false,
+      "url": ""
+    },
+    "bbb": {
+      "live": false,
+      "url": ""
+    }
+  },
+  "forms": {
+    "endpoint": "",
+    "subject": "New quote request from the website"
+  },
+  "fields": {
+    "usdot": "",
+    "mc": "",
+    "state_reg": "",
+    "fv_deductible": "",
+    "fv_per_1000": "",
+    "late_minutes": "",
+    "late_credit": "",
+    "claim_ack_days": "",
+    "claim_settle": "",
+    "faq_2bed_low": "",
+    "faq_2bed_high": "",
+    "reply_hours": "",
+    "moves_completed": "",
+    "years_running": "",
+    "crew_1_name": "",
+    "crew_2_name": "",
+    "crew_3_name": "",
+    "rev1_quote": "Nice Moves made my state-to-state relocation effortless. The team was professional and handled everything with care.",
+    "rev1_name": "Sarah M.",
+    "rev1_detail": "Shelby Township, moved out of state",
+    "rev2_quote": "After a terrible experience with another company I was hesitant. They were professional, honest, and handled everything with care.",
+    "rev2_name": "Sarah P.",
+    "rev2_detail": ""
+  },
+  "photos": {
+    "hero": {
+      "file": "img/hero-truck.jpg",
+      "alt": "A Nice Moves Michigan truck with its ramp down, two movers carrying labeled cartons down the driveway and a third guiding a blanket-wrapped sofa up the ramp."
+    },
+    "moving_day": {
+      "file": "img/loading-band.jpg",
+      "alt": "Three Nice Moves movers loading a blanket-wrapped sofa up the truck ramp, with labeled cartons stacked on the driveway and a New Home banner on the porch."
+    },
+    "protection": {
+      "file": "img/strapped-tall.jpg",
+      "alt": "A wrapped item standing inside a Nice Moves truck, held against the wall by two orange ratchet straps."
+    },
+    "long_distance": {
+      "file": "img/loaded-truck.jpg",
+      "alt": "Inside a loaded Nice Moves truck: furniture wrapped in pads and plastic, strapped across in tiers."
+    },
+    "packing": {
+      "file": "img/packing-lamp.jpg",
+      "alt": "A Nice Moves packer wrapping a ceramic lamp base in packing paper, with folded moving blankets and open cartons on the table."
+    },
+    "heavy_item": {
+      "file": "img/heavy-item.jpg",
+      "alt": "A large floor safe moved by Nice Moves, standing upright on a protected floor."
+    },
+    "local_move": {
+      "file": "img/carry-box.jpg",
+      "alt": "Two Nice Moves movers carrying a large carton up the driveway to an open truck."
+    },
+    "truck": {
+      "file": "img/truck-livery.jpg",
+      "alt": "The Nice Moves Michigan truck with its ramp down and the rear door open on a residential street."
+    }
+  }
+}

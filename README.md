@@ -26,8 +26,9 @@ dist/                 what gets served. Generated — never edit, never commit.
 | Quote form | Netlify Forms, form name `quote`. Each request emails Nicemoves25@gmail.com. |
 | Editor | pagescms.org, reading `.pages.yml`. |
 
-Netlify injects a small comment and a script into the served page on the
-free plan; that is why the live HTML never matches `dist/` byte for byte.
+The team is on Netlify's Personal plan ($9/month, started Dec 23 2026). That is what keeps the
+"Powered by Netlify" badge off the page: on the free plan it sits on top of the phone bar's
+"Get my price" button. Don't drop to Free without moving that bar first.
 
 ## Quote requests and the spam folder
 

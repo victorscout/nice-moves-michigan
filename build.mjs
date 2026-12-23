@@ -611,6 +611,7 @@ const jsonld = {
   /* Follows whichever photograph is set as the hero, so swapping it also
      changes the picture Google and every chat app show. */
   image: `${url}/${photos.hero.file}`,
+  logo: `${url}/apple-touch-icon.png`,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
@@ -676,7 +677,10 @@ const doc = `<!doctype html>
   <meta name="robots" content="noindex, nofollow">` : ""}
   <meta name="theme-color" content="${esc(themeColor)}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="${esc(site.business_name)}">
   <meta property="og:title" content="${esc(site.title)}">
   <meta property="og:description" content="${esc(site.description)}">
@@ -715,6 +719,8 @@ for (const f of readdirSync(join(ROOT, "img"), { withFileTypes: true })) {
 }
 
 copyFileSync(join(ROOT, "favicons", `${design}.svg`), join(DIST, "favicon.svg"));
+copyFileSync(join(ROOT, "favicons", `${design}-48.png`), join(DIST, "favicon-48.png"));
+copyFileSync(join(ROOT, "favicons", `${design}-180.png`), join(DIST, "apple-touch-icon.png"));
 
 /* While the site is parked somewhere that is not its real address, or is
    still missing its carrier numbers, keeping it out of search is the point.
@@ -784,7 +790,7 @@ console.log(`
   Built "${DESIGNS[design]}"  ->  dist/
     index.html    ${kb(doc)}
     images        ${readdirSync(join(DIST, "img")).length} files
-    extras        favicon.svg, robots.txt, sitemap.xml, llms.txt
+    extras        favicon.svg + PNG icons, robots.txt, sitemap.xml, llms.txt
     live at       ${url}/
 `);
 

@@ -276,18 +276,37 @@ added" alongside the blank. It disappears the moment a real name is entered.
 
 ## Still to fill in
 
-Every one of these shows as a ruled blank line on the live page until it has
-a value. The page is honest about it, but a visitor can see them.
+Empty fields behave in one of two ways, and which one is deliberate.
 
-- USDOT, MC and Michigan registration numbers (you have the USDOT; type the
-  digits only, the page writes the word in front)
-- Full value protection: deductible, and cost per $1,000
+**The block disappears.** Anything that states a licence or makes a promise is
+removed from the page entirely while its field is empty, because a half-written
+claim is worse than no claim: "USDOT ____  Licensed for interstate work" reads
+as a licence the business does not hold. Fill the field in the editor and the
+block comes back by itself, in the right place. These are:
+
+- USDOT and MC numbers — the trust bar at the top, the footer line, and one
+  sentence inside "Are you licensed and insured?". Type digits only; the page
+  writes the word in front. Until they are filled, that answer talks about the
+  Michigan permit alone, which is the one that covers moves inside the state.
 - If we are late: the threshold in minutes, and what comes off the bill
 - If we break something: days to acknowledge, time to settle
+- The hours you promise to reply in
+
+**A ruled blank shows.** A figure a reader can see is pending, sitting in a
+table or a sentence that still makes sense around it:
+
+- Full value protection: deductible, and cost per $1,000
 - The two-bedroom estimate range in the questions section
-- Hours you promise to reply in
 - Moves completed, years in business (two designs)
-- Three crew names (three designs)
+- Three crew names, with the photograph brief beside each (three designs)
+
+Michigan MPSC permit 333629337 is already in. Worth one check with Carlos before
+launch: that number is nine digits, which is an EIN's shape rather than a
+USDOT's, so confirm it is the permit and not the tax ID before it stays public.
+
+The FAQ structured data is built from the questions on the page, and an answer
+still holding a blank is left out of it. Filling the two-bedroom range adds that
+question to what assistants can quote. Nothing to do by hand.
 
 The two reviews are real but are not posted anywhere independent yet, and the
 page says so in as many words. Claim the Google Business Profile first — for a

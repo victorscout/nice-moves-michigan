@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="">
+  <defs>
+    <clipPath id="c"><rect width="400" height="400"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <!-- the two straps the business is named for, running off both edges -->
+    <g opacity=".13">
+      <rect x="-20" y="96"  width="440" height="20" rx="3" fill="#E05A1A"/>
+      <rect x="-20" y="284" width="440" height="20" rx="3" fill="#E05A1A"/>
+    </g>
+    <!-- buckles -->
+    <g opacity=".16">
+      <rect x="296" y="88"  width="34" height="36" rx="4" fill="#D8A62B"/>
+      <rect x="296" y="276" width="34" height="36" rx="4" fill="#D8A62B"/>
+    </g>
+    <!-- the padded crate, centred -->
+    <g opacity=".17">
+      <rect x="150" y="150" width="100" height="100" rx="6" fill="none" stroke="#15181C" stroke-width="7"/>
+      <path d="M150 186h100M150 214h100" stroke="#15181C" stroke-width="5" opacity=".55"/>
+    </g>
+  </g>
+</svg>

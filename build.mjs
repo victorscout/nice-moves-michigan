@@ -203,11 +203,52 @@ const values = {
   ...fields,
 };
 
+/* A block marked data-needs="usdot" is removed outright when that field is
+   empty, instead of printing a ruled blank. A blank is right for a figure the
+   reader can see is pending ("$____ per $1,000"); it is wrong for a claim,
+   because "USDOT ____  Licensed for interstate work" reads as a licence the
+   business does not have. Fill the field in the editor and the block returns
+   by itself. Several names means every one has to be filled. */
+function dropUnfilled(src) {
+  const empty = (n) => {
+    const v = values[n];
+    return v === "" || v === null || v === undefined;
+  };
+  let out = src;
+  for (let guard = 0; ; guard++) {
+    if (guard > 400) die("data-needs: ran away, most likely an unclosed tag");
+    const m = /<([a-z]+)\b[^>]*?\sdata-needs="([^"]*)"[^>]*>/i.exec(out);
+    if (!m) return out;
+    const [full, tag, list] = m;
+    const names = list.trim().split(/\s+/).filter(Boolean);
+    const bad = names.filter((n) => !(n in values));
+    if (bad.length) die(`data-needs asks for fields site.json does not have: ${bad.join(", ")}`);
+    if (full.endsWith("/>")) die(`data-needs on a self-closing <${tag}> has nothing to remove`);
+
+    if (names.some(empty)) {
+      const token = new RegExp(`<${tag}\\b|</${tag}>`, "gi");
+      token.lastIndex = m.index;
+      let depth = 0, end = -1, hit;
+      while ((hit = token.exec(out))) {
+        if (hit[0][1] === "/") { if (--depth === 0) { end = hit.index + hit[0].length; break; } }
+        else depth++;
+      }
+      if (end < 0) die(`data-needs on <${tag}> never closes`);
+      out = out.slice(0, m.index) + out.slice(end);
+    } else {
+      out = out.slice(0, m.index) +
+            full.replace(/\s*data-needs="[^"]*"/, "") +
+            out.slice(m.index + full.length);
+    }
+  }
+}
+const tplReady = dropUnfilled(tpl);
+
 // ------------------------------------------------------------ substitution
 const missing = [];
 const unknown = [];
 
-let page = tpl
+let page = tplReady
   .replace(/\{\{social:(\w+)\}\}/g, (_, key) => {
     const entry = social[key];
     if (!entry) { missing.push(`social.${key}`); return ""; }

@@ -210,6 +210,18 @@ def check(design):
         ok(not any("\xa0" in q["acceptedAnswer"]["text"] or "  " in q["acceptedAnswer"]["text"]
                    for q in qs), "no FAQ answer carries a ruled blank")
 
+    # A ruled blank is fine for a pending figure. It is not fine next to a
+    # claim: "USDOT ____ Licensed for interstate work" reads as a licence the
+    # business does not hold. Those blocks carry data-needs and should have
+    # been dropped at build time.
+    claim_blanks = re.findall(
+        r'(USDOT|MC|MPSC|comes off the bill|settle it or explain)[^<]{0,40}<span class="blank">',
+        html)
+    ok(not claim_blanks,
+       f"no licence or guarantee claim is left with an empty blank ({claim_blanks[:3]})")
+    ok("data-needs" not in html,
+       "no data-needs markers survive into the published page")
+
     # the one that loses money if it is missed
     form = re.search(r'<form[^>]*id="(?:rqForm|quoteForm)"[^>]*>', html)
     ok(bool(form), "quote form present")

@@ -128,6 +128,18 @@
     "truck": {
       "file": "img/truck-livery.jpg",
       "alt": "The Nice Moves Michigan truck with its ramp down and the rear door open on a residential street."
+    },
+    "crew_packing": {
+      "file": "img/crew-packing.jpg",
+      "alt": "A Nice Moves mover in work gloves wrapping a stack of plates in packing paper at a kitchen counter, next to a branded moving box"
+    },
+    "crew_carry": {
+      "file": "img/crew-carry.jpg",
+      "alt": "Two Nice Moves movers carrying a sofa wrapped in blue moving pads and strapped, out through the front door of a brick house"
+    },
+    "crew_kitchen": {
+      "file": "img/crew-kitchen.jpg",
+      "alt": "A mover in a Nice Moves shirt wrapping plates in paper before they go into a box in a kitchen"
     }
   }
 }

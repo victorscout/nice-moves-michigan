@@ -138,6 +138,24 @@ content:
             fields:
               - { name: file, label: Photo, type: image, required: true }
               - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: crew_packing
+            label: Crew section, first photo (packing)
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: crew_carry
+            label: Crew section, second photo (carrying)
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
+          - name: crew_kitchen
+            label: Crew section, third photo (kitchen)
+            type: object
+            fields:
+              - { name: file, label: Photo, type: image, required: true }
+              - { name: alt, label: What the photo shows, type: text, required: true, description: "A sentence describing it, for someone who cannot see it." }
           - name: moving_day
             label: Moving day section
             type: object

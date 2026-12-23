@@ -758,6 +758,16 @@ nav.main.open{overscroll-behavior:contain}
 .combo-empty{padding:12px;font-size:.92rem;color:var(--fg-2)}
 @media (hover:hover){ .combo-list li:hover{background:var(--canvas-2)} }
 @media (prefers-reduced-motion:reduce){ .combo-list li{transition:none} }
+
+/* ---- crew photos ------------------------------------------------------ */
+/* 3:2 because the supplied photos are 3:2 and carry the logo at their edges:
+   on the sleeve and on the box. A square crop cuts both off. */
+.crew-shot{margin:0 0 16px;border-radius:5px;overflow:hidden;background:var(--canvas-2);box-shadow:var(--lift)}
+.crew-shot img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .crew-shot img{outline-color:oklch(1 0 0 / 0.1)}}
+:root[data-theme="dark"] .crew-shot img{outline-color:oklch(1 0 0 / 0.1)}
+.crew{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 </style>
 
 <a class="skip" href="#top"><span>Skip to the main content</span></a>
@@ -1050,12 +1060,12 @@ nav.main.open{overscroll-behavior:contain}
 
 <section style="background:var(--canvas-2)">
   <div class="wrap">
-    <div class="sec-intro"><h2>Who turns up at your door</h2><p>You are letting strangers carry everything you own. You should know their names before they arrive, not on the day.</p></div>
+    <div class="sec-intro"><h2>Who turns up at your door</h2><p>The same small crew packs, carries and drives. Nothing on your move is handed to a subcontractor, and nobody you meet on the day is a stranger to the job.</p></div>
     <div class="crew">
-      <div class="crew-card"><div class="slot"><span>Photograph to take: head and shoulders, outdoors, daylight, no backdrop</span></div><h3>{{~crew_1_name}}</h3><p class="role">Owner, and on most jobs</p><p>Started the company with his family. Answers the number at the top of this page, including at night.</p></div>
-      <div class="crew-card"><div class="slot"><span>Photograph to take: same light, same framing, same distance</span></div><h3>{{~crew_2_name}}</h3><p class="role">Crew lead</p><p>Runs the walkthrough and writes the inventory. The person to tell about the glass cabinet.</p></div>
-      <div class="crew-card"><div class="slot"><span>Photograph to take: same light, same framing, same distance</span></div><h3>{{~crew_3_name}}</h3><p class="role">Mover and driver</p><p>Takes the heavy end of the piano and the awkward end of the staircase.</p></div>
-      <div class="crew-card"><figure style="margin:0 0 16px;border-radius:4px;overflow:hidden;box-shadow:var(--lift)"><img src="{{photo_truck}}" width="1000" height="880" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover" alt="{{photo_truck_alt}}"></figure><h3>The truck</h3><p class="role">Where your things ride</p><p>Walled in wood, padded, with strap rails at three heights. You are welcome to look inside before we load.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="{{photo_crew_packing}}" width="1248" height="832" loading="lazy" decoding="async" alt="{{photo_crew_packing_alt}}"></figure><h3>Packing</h3><p class="role">Paper, pads and boxes, brought by us</p><p>Plates are wrapped one at a time and every box is labeled by room before it is taped shut, so unpacking starts in the right place.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="{{photo_crew_carry}}" width="1248" height="832" loading="lazy" decoding="async" alt="{{photo_crew_carry_alt}}"></figure><h3>The carry</h3><p class="role">Two people on anything awkward</p><p>Pads and straps go on inside the room, before a piece goes near a doorframe. Your walls and railings get the same care as the sofa.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="{{photo_crew_kitchen}}" width="1248" height="832" loading="lazy" decoding="async" alt="{{photo_crew_kitchen_alt}}"></figure><h3>The kitchen</h3><p class="role">Where most breakage happens</p><p>It takes longest and breaks most, so it gets heavier boxes, double paper on glass, and the same hands from first cupboard to last.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="{{photo_truck}}" width="1000" height="852" loading="lazy" decoding="async" alt="{{photo_truck_alt}}"></figure><h3>The truck</h3><p class="role">Where your things ride</p><p>Walled in wood, padded, with strap rails at three heights. You are welcome to look inside before we load.</p></div>
     </div>
   </div>
 </section>

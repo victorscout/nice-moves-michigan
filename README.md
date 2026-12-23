@@ -22,10 +22,10 @@ In `content/site.json`:
 
 ```json
 "url":   "https://nicemovesmi.com",
-"email": "hello@nicemovesmi.com",
+"email": "Nicemoves25@gmail.com",
 ```
 
-Both are placeholders for a domain nobody owns yet. The URL feeds the
+The URL is a placeholder for a domain nobody owns yet; the email is Carlos's real one. The URL feeds the
 sitemap, the canonical tag and the Google listing data, so a wrong one
 quietly costs search ranking. Set the email in step 2 below, once the
 mailbox actually exists.
@@ -153,11 +153,14 @@ It needs a GitHub OAuth app, which is about twenty minutes of setup.
 ### What he can change
 
 **The facts.** Phone, email, address, the three hourly rates, minimum hours,
-the deposit (a percentage or a flat amount, his choice), USDOT and MC
+the long-distance rates (per mile and per cubic foot), the packing and busy-season
+percentages, the deposit (a percentage or a flat amount, his choice; the calculator
+uses whichever he picks), USDOT and MC
 numbers, the guarantee figures, the two-bedroom estimate, crew names,
-reviews, and which social profiles are live.
+the three reviews, and which social profiles are live. Ticking Google live
+also removes the note saying the reviews are not on Google yet.
 
-**The photographs.** All eight, through an upload tab. Swapping a stock
+**The photographs.** All eleven, through an upload tab. Swapping a stock
 frame for a picture of his own crew and trucks is the most valuable change
 he can make to this site, so it is not locked away. Each photo has a
 description beside it, which is what a blind visitor hears and what Google
@@ -298,7 +301,7 @@ table or a sentence that still makes sense around it:
 - Full value protection: deductible, and cost per $1,000
 - The two-bedroom estimate range in the questions section
 - Moves completed, years in business (two designs)
-- Three crew names, with the photograph brief beside each (three designs)
+- Three crew names (the other three designs only; Pad & Strap shows the crew photos without names)
 
 Michigan MPSC permit 333629337 is already in. Worth one check with Carlos before
 launch: that number is nine digits, which is an EIN's shape rather than a
@@ -308,7 +311,7 @@ The FAQ structured data is built from the questions on the page, and an answer
 still holding a blank is left out of it. Filling the two-bedroom range adds that
 question to what assistants can quote. Nothing to do by hand.
 
-The two reviews are real but are not posted anywhere independent yet, and the
+The three reviews came from the old site and are not posted anywhere independent yet, and the
 page says so in as many words. Claim the Google Business Profile first — for a
 local mover that matters more than this website does.
 
@@ -316,8 +319,9 @@ local mover that matters more than this website does.
 
 ## One upgrade worth doing later
 
-The price calculator works out distance from a built-in table of about eighty
-Michigan towns and the interstate lanes you run. It needs no API key and costs
+The price calculator works out distance from a built-in table of about 210
+Michigan towns and US cities. A typed state is respected (Warren, OH is not
+Warren, MI), and a town it does not know asks the customer to call rather than guess. It needs no API key and costs
 nothing, which is why it is built that way.
 
 On a real domain you can swap in Google's Distance Matrix API for exact road

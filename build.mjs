@@ -25,13 +25,14 @@ const DESIGNS = {
 
 /* Tokens that land inside the calculator's JavaScript. They must be numbers,
    or the page would ship with a syntax error that no test would catch. */
-const NUMERIC = new Set(["rate_2", "rate_3", "rate_4", "min_hours", "deposit_pct"]);
+const NUMERIC = new Set(["rate_2", "rate_3", "rate_4", "min_hours", "deposit_pct", "deposit_flat_num",
+  "per_mile", "per_cuft", "pack_partial", "pack_full", "peak_uplift"]);
 
 /* Fields the business may legitimately not have yet. Left empty they render
    as the ruled blank the design draws, which reads as "to be filled in"
    rather than as a broken page. Everything else is required. */
 const OPTIONAL = new Set([
-  "rate_caveat", "social_note", "rev1_detail", "rev2_detail",
+  "rate_caveat", "social_note", "rev1_detail", "rev2_detail", "rev3_detail", "rates_are_estimates",
   "usdot", "mc", "state_reg", "fv_deductible", "fv_per_1000",
   "late_minutes", "late_credit", "claim_ack_days", "claim_settle",
   "faq_2bed_low", "faq_2bed_high", "deposit_amount", "reply_hours",
@@ -41,10 +42,10 @@ const OPTIONAL = new Set([
 
 /* Fields where the surrounding sentence already supplies the label or unit. */
 /* Empty means "leave nothing behind", not "draw a ruled blank". */
-const SILENT = new Set(["rate_caveat", "social_note", "rev1_detail", "rev2_detail"]);
+const SILENT = new Set(["rate_caveat", "social_note", "rev1_detail", "rev2_detail", "rev3_detail"]);
 
 const STRIP = new Set([
-  "usdot", "mc", "fv_deductible", "fv_per_1000",
+  "usdot", "mc", "state_reg", "fv_deductible", "fv_per_1000",
   "late_minutes", "claim_ack_days", "reply_hours",
 ]);
 
@@ -121,11 +122,28 @@ num(rates.two_movers_hourly,   "Two movers and a truck, per hour");
 num(rates.three_movers_hourly, "Three movers and a truck, per hour");
 num(rates.four_movers_hourly,  "Four movers and a truck, per hour");
 num(rates.minimum_hours,       "Minimum hours charged", { max: 24 });
+for (const [key, label] of [["title", "Browser tab and Google headline"],
+                            ["description", "Google description"],
+                            ["business_name", "Business name"]])
+  if (!String(site[key] || "").trim())
+    die(`"${label}" is empty. Google shows it, so the page cannot go out without it.`);
+
+num(rates.long_distance_per_mile,       "Long distance: per mile");
+num(rates.long_distance_per_cubic_foot, "Long distance: per cubic foot of furniture");
+num(rates.packing_kitchen_percent,      "Packing just the kitchen, percent added", { max: 100 });
+num(rates.packing_full_percent,         "Packing everything, percent added", { max: 200 });
+if (typeof rates.peak_season_percent !== "number" || rates.peak_season_percent < 0 || rates.peak_season_percent > 100)
+  die(`"Busy season, percent added" has to be a number from 0 to 100. Got ${JSON.stringify(rates.peak_season_percent)}.`);
+
 if (!["percent", "flat"].includes(rates.deposit_type))
   die(`"How the deposit is worked out" must be either percent or flat. Got "${rates.deposit_type}".`);
 if (rates.deposit_type === "flat") {
-  if (!String(rates.deposit_flat || "").trim())
-    die(`The deposit is set to a flat amount, so "Deposit, flat amount" cannot be empty.`);
+  /* The calculator multiplies, so it needs the number, not the words. "$150"
+     used to reach it as a 0 percent deposit and every quote said "Deposit $0"
+     under an FAQ promising $150. */
+  const flat = Number(String(rates.deposit_flat || "").replace(/[$,\s]/g, ""));
+  if (!Number.isFinite(flat) || flat <= 0)
+    die(`The deposit is set to a flat amount, so "Deposit, flat amount" has to be a dollar figure like $150. Got "${rates.deposit_flat}".`);
 } else {
   num(rates.deposit_percent, "Deposit, as a percentage", { max: 100 });
 }
@@ -159,6 +177,21 @@ let tpl;
 try { tpl = readFileSync(tmplPath, "utf8"); }
 catch { die(`no template at templates/${design}.html`); }
 
+const depositFlat = rates.deposit_type === "flat"
+  ? Number(String(rates.deposit_flat).replace(/[$,\s]/g, "")) : 0;
+const depositWords = rates.deposit_type === "flat"
+  ? `$${depositFlat.toLocaleString("en-US")}` : `${rates.deposit_percent} percent`;
+
+const SOCIAL_NAMES = { google: "Google", yelp: "Yelp", facebook: "Facebook", instagram: "Instagram", bbb: "BBB" };
+const notLive = Object.keys(social).filter((k) => !(social[k].live && social[k].url));
+const andList = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
+
+/* Digits only, whatever the owner typed: the page prints "USDOT" itself, and
+   Google's copy of the number has to match the page's. */
+const cleanId = (v) => String(v || "").trim().replace(/^(usdot|mc|dot|mpsc)\s*[#:]?\s*/i, "");
+for (const k of ["usdot", "mc", "state_reg"]) if (k in fields) fields[k] = cleanId(fields[k]);
+for (const n of [1, 2, 3]) fields[`rev${n}_initial`] = String(fields[`rev${n}_name`] || "").trim().charAt(0).toUpperCase();
+
 /* One flat lookup for every {{token}} in the templates. */
 const values = {
   phone_display: business.phone_display,
@@ -174,9 +207,7 @@ const values = {
   /* Written once, read by the questions section and the calculator, so a
      flat deposit and a percentage can never end up contradicting each other
      on the same page. */
-  deposit_amount: rates.deposit_type === "flat"
-                    ? String(rates.deposit_flat)
-                    : `${rates.deposit_percent} percent`,
+  deposit_amount: depositWords,
   /* Shown only while the business is still running on market estimates.
      Tick "these are my own rates" in the editor and it disappears, instead
      of a disclaimer that contradicts the price forever. */
@@ -192,14 +223,23 @@ const values = {
   rate_caveat:   rates.are_estimates
                    ? "The figures here are Metro Detroit market rates, not a quote for your move. "
                    : "",
+  rates_are_estimates: rates.are_estimates ? "yes" : "",
   /* Replaces a sentence that told the customer which profile the owner
      ought to claim first. It disappears on its own once any profile is up. */
-  social_note:   Object.values(social).some((p) => p.live) ? "" : "We are setting these up now.",
+  social_note:   notLive.length === Object.keys(social).length ? "We are setting these up now."
+                 : notLive.length ? `${andList(notLive.map((k) => SOCIAL_NAMES[k] || k))} ${notLive.length > 1 ? "are" : "is"} not set up yet.`
+                 : "",
   rate_2:        rates.two_movers_hourly,
   rate_3:        rates.three_movers_hourly,
   rate_4:        rates.four_movers_hourly,
   min_hours:     rates.minimum_hours,
   deposit_pct:   rates.deposit_type === "flat" ? 0 : rates.deposit_percent / 100,
+  deposit_flat_num: depositFlat,
+  per_mile:      rates.long_distance_per_mile,
+  per_cuft:      rates.long_distance_per_cubic_foot,
+  pack_partial:  rates.packing_kitchen_percent / 100,
+  pack_full:     rates.packing_full_percent / 100,
+  peak_uplift:   rates.peak_season_percent / 100,
   ...fields,
 };
 
@@ -254,12 +294,14 @@ const tplReady = dropUnfilled(
   "data-social",
   (key) => !(social[key] && social[key].live && social[key].url),
 );
+const tplFinal = dropUnfilled(tplReady, "data-social-off",
+  (key) => !!(social[key] && social[key].live && social[key].url));
 
 // ------------------------------------------------------------ substitution
 const missing = [];
 const unknown = [];
 
-let page = tplReady
+let page = tplFinal
   .replace(/\{\{social:(\w+)\}\}/g, (_, key) => {
     const entry = social[key];
     if (!entry) { missing.push(`social.${key}`); return ""; }
@@ -267,7 +309,9 @@ let page = tplReady
     // becoming a link to nowhere.
     return entry.live && entry.url
       ? `href="${esc(entry.url)}" target="_blank" rel="noopener"`
-      : 'href="#" aria-disabled="true"';
+      /* No href: an anchor without one is skipped by Tab, so a keyboard user
+         is never sent to "#" (the top of the page) by a profile not set up. */
+      : 'aria-disabled="true"';
   })
   /* {{name|the design's own wording}} lets a field be optional WITHOUT
      leaving a hole: empty falls back to what the template already said.
@@ -364,6 +408,7 @@ if (forms.endpoint) {
   if (!SUCCESS_LINE.test(page)) die(`could not find the form's success step in ${design}`);
   page = page.replace(SUCCESS_LINE, "NM_send(form, sent);");
 
+  const FAIL_HTML = '<h3>That did not send.</h3><p>Something went wrong at our end, and we would rather tell you than lose your details. Call or text <a href="tel:' + esc(business.phone_e164) + '">' + esc(business.phone_display) + '</a>, or go back and try again. Everything you typed is still there.</p><p><button type="button" class="ghost-btn" data-retry>Back to the form</button></p>';
   page = page.replace("</script>", `
 function NM_send(form, sent){
   var restore = sent.innerHTML;
@@ -379,19 +424,24 @@ function NM_send(form, sent){
     if (!r.ok) throw new Error('HTTP ' + r.status);
     sent.innerHTML = restore;
   }).catch(function(){
-    sent.innerHTML = '<h3>That did not send.</h3><p>Something went wrong at our end, ' +
-      'and we would rather tell you than lose your details. Please call or text ' +
-      '<a href="tel:${esc(business.phone_e164)}">${esc(business.phone_display)}</a>.</p>';
+    sent.innerHTML = ${JSON.stringify(FAIL_HTML).replace(/</g, "\\u003c")};
+    sent.querySelector('[data-retry]').addEventListener('click', function(){
+      sent.classList.remove('show');
+      sent.innerHTML = restore;
+      form.style.display = '';
+      var first = form.querySelector('input:not([type=hidden]):not([tabindex="-1"])');
+      if (first) first.focus();
+    });
   });
 }
 </script>`);
 
   page = page.replace(
-    "This is a design demonstration, so nothing was actually sent. On the live site you would get a text back inside the hours promised beside this form.",
-    "We have it. You will get a reply on the number you gave us, inside the hours promised beside this form.");
+    "This is a design demonstration, so nothing was actually sent. On the live site you would get a text back with your price.",
+    "We have it. You will get a text or call back on the number you gave us, with your price.");
   page = page.replace(
     "This is a design demonstration, so nothing was sent anywhere. On the live site this is where the confirmation would appear.",
-    "We have it. You will get a reply on the number you gave us, inside the hours promised beside this form.");
+    "We have it. You will get a text or call back on the number you gave us, with your price.");
 } else {
   console.warn(
     "\n  WARNING: forms.endpoint is empty, so the quote form sends nowhere.\n" +
@@ -421,15 +471,23 @@ page = page.replace("</script>", `
     return '';
   }
 
+  /* Don't go back to "fill only empty fields". The calculator updates on
+     every keystroke, so the first letter of "Sterling Heights" landed in the
+     form and froze there as "S", and a changed origin or size never reached
+     it. Each field follows the calculator for as long as it still holds what
+     was last put there; once the visitor types over it, it is theirs. */
+  var auto = {};
+  function follow(el, value){
+    if (!el || !value) return;
+    var mine = auto[el.id];
+    if (el.value === '' || el.value === mine){ el.value = value; auto[el.id] = value; }
+  }
+
   function fill(){
     var S = NM.state;
-
-    // Never overwrite something the visitor has already typed.
-    var pairs = [['qfrom', S.from], ['qto', S.to], ['qdate', S.date]];
-    for (var i = 0; i < pairs.length; i++){
-      var el = document.getElementById(pairs[i][0]);
-      if (el && !el.value && pairs[i][1]) el.value = pairs[i][1];
-    }
+    follow(document.getElementById('qfrom'), NM.find(S.from) || S.from);
+    follow(document.getElementById('qto'), NM.find(S.to) || S.to);
+    follow(document.getElementById('qdate'), S.date);
 
     /* The calculator says "3 bedroom", the dropdown says "Three bedroom".
        Matched on plain text, not a regex: a regex here lives inside a
@@ -441,15 +499,17 @@ page = page.replace("</script>", `
       '3bed': 'three bedroom', '4bed': 'four bedroom', office: 'office'
     };
     var sel = document.getElementById('qsize');
-    if (sel && !sel.value && S.size && SIZE_MATCH[S.size]){
+    if (sel && S.size && SIZE_MATCH[S.size]){
       for (var j = 0; j < sel.options.length; j++){
         if (sel.options[j].text.toLowerCase().indexOf(SIZE_MATCH[S.size]) === 0){
-          sel.selectedIndex = j; break;
+          follow(sel, sel.options[j].value); break;
         }
       }
     }
 
     var bits = [];
+    var q = NM.quote();
+    if (q && q.from && q.to) bits.push('Route: ' + q.from + ' to ' + q.to + ' (' + Math.round(q.dist) + ' miles)');
     if (S.size)   bits.push('Size: ' + labelOf(NM.SIZES, S.size));
     if (S.access) bits.push('Access: ' + labelOf(NM.ACCESS, S.access));
     /* The radio labels answer "do you want us to pack?" in the customer's
@@ -463,7 +523,6 @@ page = page.replace("</script>", `
     if (S.pack)   bits.push('Packing: ' + (PACK_FOR_OFFICE[S.pack] || labelOf(NM.PACK, S.pack)));
     if (S.heavy && S.heavy.length)
       bits.push('Heavy: ' + S.heavy.map(function(h){ return labelOf(NM.HEAVY, h); }).join(', '));
-    var q = NM.quote();
     if (q && q.mid) bits.push('Estimate shown: ' + NM.money(q.low) + ' to ' + NM.money(q.high));
     summary.value = bits.join(' | ');
   }
@@ -472,9 +531,13 @@ page = page.replace("</script>", `
      touched. fill() never overwrites something already typed, so this is
      safe to call often, and it means the answers are waiting however the
      visitor reaches the form: clicking the button, scrolling, or tabbing. */
+  /* nm:change fires after every recalculation, including the ones a click
+     causes (a suggestion picked from the list, a size button in the hero),
+     which raise no input event. The submit listener is on document in the
+     capture phase so it runs before the form's own handler reads the form. */
+  document.addEventListener('nm:change', fill);
   document.addEventListener('change', fill);
-  document.addEventListener('input', fill);
-  form.addEventListener('submit', fill);
+  document.addEventListener('submit', fill, true);
   fill();
 })();
 </script>`);
@@ -663,7 +726,8 @@ Local moves charged by the hour; long-distance priced on distance and volume.
 - Three movers and a truck: $${r.three_movers_hourly} per hour
 - Four movers and a truck: $${r.four_movers_hourly} per hour
 - Minimum ${r.minimum_hours} hours, travel to you included
-- Deposit ${r.deposit_percent} percent, taken off the final bill
+- Deposit ${depositWords}, taken off the final bill
+- Long distance: $${r.long_distance_per_mile} a mile plus $${r.long_distance_per_cubic_foot} a cubic foot; between 100 and 200 miles the price blends from hourly to long distance
 - Included: truck, fuel, quilted pads, shrink wrap, straps, dollies, floor
   protection, beds dismantled and rebuilt, a written inventory signed at both ends
 
@@ -676,9 +740,7 @@ single heavy items, furniture assembly, storage between closings, car hauling,
 move-out cleaning.
 
 ## Notes
-- Prices shown are market estimates for Metro Detroit unless the business has
-  replaced them with its own.
-- ${url}/
+${r.are_estimates ? "- Prices shown are market estimates for Metro Detroit, not yet the business's own.\n" : ""}- ${url}/
 `);
 
 

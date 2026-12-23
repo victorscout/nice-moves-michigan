@@ -135,8 +135,11 @@ def check(design):
         p = os.path.join(DIST, i["src"])
         if not os.path.exists(p):
             ok(False, f"image referenced but not shipped: {i['src']}")
+    # The hero is whichever photo the editor names, so read it from there:
+    # a literal file name here failed the check the day the owner swapped it.
+    hero_file = json.load(open(os.path.join(ROOT, "content", "site.json")))["photos"]["hero"]["file"]
     eager = [i["src"] for i in content_imgs if i.get("loading") != "lazy"]
-    ok(all("hero-truck" in s_ for s_ in eager),
+    ok(eager and all(s_ == hero_file for s_ in eager),
        f"only the hero loads eagerly; everything else is lazy ({eager})")
 
     # ---------- links and contact ---------------------------------------
@@ -178,7 +181,7 @@ def check(design):
     page = os.path.getsize(os.path.join(DIST, "index.html"))
     imgs = sum(os.path.getsize(os.path.join(DIST, "img", f))
                for f in os.listdir(os.path.join(DIST, "img")))
-    hero = os.path.getsize(os.path.join(DIST, "img", "hero-truck.jpg"))
+    hero = os.path.getsize(os.path.join(DIST, hero_file))
     # Every host this page will sit behind (GitHub Pages, Cloudflare) serves
     # it compressed, so the raw byte count is not what anyone downloads. The
     # page is one request with its CSS, JS and the place table inlined; the
@@ -205,9 +208,16 @@ def check(design):
                               "aria-checked-by", "role=\"radiogroup\" aria-label=\"\"")
                   if a in html]
     ok(not misspelled, f"no misspelled ARIA attributes ({misspelled})")
+    ids = set(re.findall(r'\sid="([^"]+)"', html))
     for group in re.findall(r'<[^>]*role="radiogroup"[^>]*>', html):
-        named = 'aria-labelledby="' in group or 'aria-label="' in group
-        ok(named, f"every radiogroup has an accessible name ({group[:60]})")
+        lb = re.search(r'aria-labelledby="([^"]+)"', group)
+        named = bool(re.search(r'aria-label="[^"]+"', group)) or bool(lb and all(x in ids for x in lb.group(1).split()))
+        ok(named, f"every radiogroup has an accessible name that exists ({group[:60]})")
+    # Every id an ARIA attribute points at has to exist, or the reference
+    # silently does nothing.
+    dangling = sorted({x for attr in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"]+)"', html)
+                       for x in attr.split() if x not in ids})
+    ok(not dangling, f"every ARIA reference points at an element that exists ({dangling})")
 
     # Without this the browser scrolls an anchor target flush to the viewport
     # top, which on mobile puts the heading behind the sticky header.
@@ -225,6 +235,8 @@ def check(design):
             ok(False, "every ld+json block parses")
     ok(len(faq_blocks) == len(faq), "every ld+json block parses")
     fp = [b for b in faq_blocks if b.get("@type") == "FAQPage"]
+    ok(bool(fp) == bool(re.search(r'<details', html)),
+       "the FAQ on the page is published as FAQPage structured data")
     if fp:
         qs = fp[0].get("mainEntity", [])
         ok(all(q.get("name") and q.get("acceptedAnswer", {}).get("text") for q in qs),

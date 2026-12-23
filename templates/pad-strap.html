@@ -14,7 +14,8 @@
   --canvas:#E7E6E1; --canvas-2:#DBDAD3; --canvas-line:#C4C3BA;
   --ink:#14171A; --ink-2:#4A4F54;
   --binding:#D8A62B; --binding-ink:#6A5107;
-  --strap:#E05A1A; --strap-deep:#B4440F;
+  color-scheme:light;
+  --strap:#E05A1A; --strap-deep:#B4440F; --strap-hi:#F2722F;
   --on-pad:#F1F0EB; --on-pad-2:#ADB2B0;
   --good:#2E6B40; --good-lit:#86C79A;
   --page:var(--canvas); --fg:var(--ink); --fg-2:var(--ink-2);
@@ -26,6 +27,7 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
+    color-scheme:dark;
     --page:#131619;--fg:#F1F0EB;--fg-2:#ADB2B0;--line:#2E343A;
     --panel:#1B1F23;--canvas:#1B1F23;--canvas-2:#22262B;--canvas-line:#313840;
     --accent:var(--binding);--good:var(--good-lit);
@@ -34,6 +36,7 @@
   }
 }
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --page:#131619;--fg:#F1F0EB;--fg-2:#ADB2B0;--line:#2E343A;
   --panel:#1B1F23;--canvas:#1B1F23;--canvas-2:#22262B;--canvas-line:#313840;
   --accent:var(--binding);--good:var(--good-lit);
@@ -76,7 +79,7 @@ p{margin:0 0 1.05em}
 /* Hover styling is gated on a hover-capable pointer. On a touch screen a
    :hover rule latches after the tap and the button stays lifted, reading as
    a selected state that the reader cannot clear. Don't unwrap these. */
-@media (hover:hover){.strap-btn:hover{background:var(--strap-deep);transform:translateY(-2px);box-shadow:inset 0 -2px 0 rgba(20,23,26,.3),var(--lift-2)}}
+@media (hover:hover){.strap-btn:hover{background:var(--strap-hi);transform:translateY(-2px);box-shadow:inset 0 -2px 0 rgba(20,23,26,.3),var(--lift-2)}}
 @media (hover:hover){.strap-btn:hover::before{top:.45em;bottom:.45em}}
 .strap-btn:active{transform:translateY(1px)}
 .ghost-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;font-size:1.02rem;padding:1em 1.5em;border-radius:3px;text-decoration:none;cursor:pointer;color:var(--fg);background:transparent;border:1.5px solid var(--line);transition:border-color .22s,background-color .22s,transform .32s var(--ease)}
@@ -286,7 +289,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars{color:var(--binding)}}
 .rev p{font-size:1.06rem;line-height:1.48;margin:0 0 20px;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 96,"wght" 500;letter-spacing:-.014em;flex:1}
 .rev footer{display:flex;align-items:center;gap:13px;font-size:.92rem;color:var(--fg-2)}
-.rev footer .av{width:46px;height:46px;border-radius:50%;flex:none;background:var(--canvas-2);border:1.5px dashed var(--accent);display:grid;place-items:center;font-size:.62rem;color:var(--fg-2);text-align:center;line-height:1.15;padding:3px}
+.rev footer .av{width:46px;height:46px;border-radius:50%;flex:none;background:var(--canvas-2);border:1.5px solid var(--line);display:grid;place-items:center;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;font-size:1.05rem;color:var(--fg)}
 .rev footer b{display:block;color:var(--fg);font-weight:600;font-size:1rem}
 .rev--slot{opacity:.95}
 .rev--slot p{color:var(--fg-2);font-family:"IBM Plex Sans",sans-serif;font-size:.97rem;font-weight:400;letter-spacing:0;border:1.5px dashed var(--accent);border-radius:4px;padding:18px}
@@ -336,7 +339,9 @@ form.qf .strap-btn{width:100%;margin-top:26px;font-size:1.08rem}
 footer.site{background:var(--pad-deep);color:var(--on-pad);padding:clamp(52px,7vw,80px) 0 120px}
 footer.site a{color:var(--binding);text-decoration:none}
 @media (hover:hover){footer.site a:hover{text-decoration:underline;text-underline-offset:4px}}
-.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:38px}
+.foot{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:34px}
+@media (max-width:1060px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
+@media (max-width:560px){.foot{grid-template-columns:minmax(0,1fr)}}
 .foot h3{font-size:1rem;font-variation-settings:"wdth" 104,"wght" 700;margin-bottom:16px;color:var(--on-pad)}
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.95rem}
 address{font-style:normal;color:var(--on-pad-2);font-size:.95rem;line-height:1.75}
@@ -415,6 +420,10 @@ nav.main.open{transform-origin:top center;animation:menuIn .34s var(--ease) both
 /* FAQ rows animate height from wherever they currently are */
 .faq .a{overflow:hidden}
 .faq details[data-anim] .a{will-change:height}
+/* The bottom space is a block inside the answer, not padding: a box cannot
+   animate below its own padding, so the row stopped 24px short and snapped. */
+.faq details[data-anim] .a{padding-bottom:0}
+.faq details[data-anim] .a::after{content:"";display:block;height:24px}
 
 /* materials degrade for people who asked for less of them */
 @media (prefers-reduced-transparency:reduce){
@@ -444,8 +453,7 @@ nav.main.open{transform-origin:top center;animation:menuIn .34s var(--ease) both
   .menu-btn{display:flex}
   header.site .wrap{position:relative;flex-wrap:wrap}
   .bar{display:grid}
-  body{padding-bottom:62px}
-  footer.site{padding-bottom:44px}
+  footer.site{padding-bottom:calc(44px + 62px + env(safe-area-inset-bottom))}
   .hero h1{max-width:none}
   .sizebar{margin-top:18px}
   .sizepick{grid-template-columns:repeat(3,1fr)}
@@ -453,6 +461,8 @@ nav.main.open{transform-origin:top center;animation:menuIn .34s var(--ease) both
 }
 @media (max-width:640px){
   .fields{grid-template-columns:1fr}
+  .where{grid-template-columns:1fr}
+  .trust .wrap{column-gap:20px}
   .rate,.guard,.check div,.trust div{border-right:0;padding-right:0}
   .topline .hide-s{display:none}
   .wrap{padding:0 20px}
@@ -552,6 +562,7 @@ p,li,dd,figcaption,.lede,.hint,.why{text-wrap:pretty}
   cursor:pointer;padding:3px 0;
 }
 .check input[type=checkbox]{
+  color:inherit;
   appearance:none;-webkit-appearance:none;margin:3px 0 0;
   width:19px;height:19px;flex:none;border-radius:4px;cursor:pointer;
   border:1.7px solid currentColor;opacity:.55;
@@ -707,6 +718,26 @@ nav.main.open{overscroll-behavior:contain}
 @media (max-width:720px){
   .vs{table-layout:auto;max-width:none}
 }
+/* Four columns do not fit a phone: they pushed the page 120px wider than the
+   screen and took the bottom bar's price button off the edge with them.
+   Under 640px each row becomes a block, and every cell carries its column
+   name, so nothing is lost. The roles keep it a table for screen readers,
+   which drop table semantics from elements set to display:block. */
+@media (max-width:640px){
+  .vs,.cover{display:block;table-layout:auto;width:100%}
+  .vs caption,.cover caption{display:block}
+  .vs thead,.cover thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .vs tbody,.vs tr,.vs th,.vs td,.cover tbody,.cover tr,.cover th,.cover td{display:block;width:auto}
+  .vs tr,.cover tr{padding:18px 0;border-bottom:1px solid var(--line)}
+  .cover tr{border-bottom-color:var(--pad-line)}
+  .vs tr:last-child,.cover tr:last-child{border-bottom:0}
+  .vs th,.vs td,.cover th,.cover td{border:0;padding:0;white-space:normal}
+  .vs tbody th,.cover tbody th{font-size:1.05rem;margin-bottom:10px}
+  .vs td,.cover td{padding:7px 0 7px 12px;border-left:2px solid var(--line);margin-top:6px;box-shadow:none}
+  .cover td{border-left-color:var(--pad-line)}
+  .vs td.us{border-left-color:var(--accent);padding:9px 12px}
+  .vs td::before,.cover td::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:600;letter-spacing:.01em;opacity:.8;margin-bottom:2px}
+}
 
 /* ---- target size on touch ------------------------------------------- */
 
@@ -756,7 +787,7 @@ nav.main.open{overscroll-behavior:contain}
 .combo-list .pin{flex:0 0 auto;opacity:.5}
 .combo-list li[aria-selected="true"] .pin{opacity:.9}
 .combo-empty{padding:12px;font-size:.92rem;color:var(--fg-2)}
-@media (hover:hover){ .combo-list li:hover{background:var(--canvas-2)} }
+@media (hover:hover){ .combo-list li:not([aria-selected="true"]):hover{background:var(--canvas-2)} }
 @media (prefers-reduced-motion:reduce){ .combo-list li{transition:none} }
 
 /* ---- crew photos ------------------------------------------------------ */
@@ -906,7 +937,7 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
         </div>
       </div>
 
-      <div class="est-out" aria-live="polite">
+      <div class="est-out"><p class="vh" id="estSay" aria-live="polite"></p>
         <p class="label">Estimated total for this move</p>
         <span class="est-range n empty" id="estRange">Pick a size to see your price</span>
         <p class="est-sub" id="estSub">Tell us where it is going and how big it is.</p>
@@ -919,7 +950,7 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
         <p class="peak" id="peakNote">That date falls in peak season, so the figure above carries the busy-period uplift every mover charges.</p>
         <div class="est-break"><dl id="estLines"></dl></div>
         <a class="strap-btn" href="#quote">Book a firm quote</a>
-        <p class="est-caveat"><b>How this figure is built</b>Local moves are priced on crew and hours. Moves over 120 miles switch to the industry model of distance plus volume. The rates behind it are Metro Detroit market figures for 2026, not Nice Moves' published prices, and they sit in one object at the top of the page script.</p>
+        <p class="est-caveat"><b>How this figure is built</b>Local moves are priced on crew and hours. Past 100 miles the price moves, mile by mile, toward the long-distance model of distance plus volume, and from 200 miles it is fully long distance. {{rate_caveat}}A firm price comes once we know what is going.</p>
       </div>
     </div>
   </div>
@@ -929,7 +960,7 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
   <div class="wrap">
     <div class="sec-intro">
       <h2>The rate card behind that number</h2>
-      <p>Most movers make you call to find this out. Dashed figures are the ones the owner fills in.</p>
+      <p>Most movers make you call to find this out.</p>
     </div>
     <div class="rates">
       <div class="rate"><h3 class="sub"><svg class="crew" width="30" height="26" viewBox="-1 -1 23 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5.6" r="3.1"/><path d="M0 17.4v-1.6a5 5 0 0 1 10 0v1.6"/><circle cx="16" cy="5.6" r="3.1"/><path d="M11 17.4v-1.6a5 5 0 0 1 10 0v1.6"/></svg>Two movers and a truck</h3><span class="amount">${{rate_2}}<span class="per">an hour</span></span><p>A studio up to two bedrooms.</p></div>
@@ -945,7 +976,7 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Beds taken apart and rebuilt</span></li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A written inventory you sign at both ends</span></li>
     </ul>
-    <p style="margin-top:14px;color:var(--fg-2);max-width:62ch;font-size:.92rem">These are Metro Detroit market rates for 2026, shown so the calculator above has something real to work from. Replace them with your own and the calculator follows.</p>
+    <p data-needs="rates_are_estimates" style="margin-top:14px;color:var(--fg-2);max-width:62ch;font-size:.92rem">These are typical Metro Detroit rates for 2026. Your written quote confirms the rate for your date before anything is booked.</p>
     <p style="margin-top:18px;color:var(--fg-2);max-width:62ch">No equipment fee, no fuel surcharge, no stairs fee, no charge for the paperwork. If another mover quotes a lower hourly rate, ask which of the six things above they add back on.</p>
   </div>
 </section>
@@ -963,7 +994,7 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
       <div class="day-row"><span class="t">8:15am</span><div><h3>Walkthrough and inventory</h3><p>We walk every room with you, write down what is going, and note anything already damaged. Floors get covered and door frames get padded. It takes about twenty minutes, and it is where most of the arguing on other people's moving days gets prevented.</p><p class="you">You: walk with us and say what stays. Point out anything fragile or sentimental now.</p></div></div>
       <div class="day-row"><span class="t">8:35am</span><div><h3>Pad, wrap, carry, load</h3><p>Furniture is padded in the room it stands in, wrapped, carried out, and strapped to the truck wall in tiers. Boxes go last so they ride on top rather than under your dresser.</p><p class="you">You: keep a box of what you need tonight with you, not on the truck. Coffee maker, chargers, medication, bedding.</p></div></div>
       <div class="day-row"><span class="t">11:30am</span><div><h3>You sign the sheet and we drive</h3><p>You check the inventory against the empty rooms and sign it. We drive, and the clock runs at the same rate with no separate mileage line.</p><p class="you">You: last sweep of closets, the garage and the attic. That is where things get left.</p></div></div>
-      <div class="day-row"><span class="t">12:15pm</span><div><h3>Unload, place, rebuild</h3><p>Everything goes where you want it rather than inside the front door. Beds go back together. We take the pads and the wrap away with us.</p><p class="you">You: stand where you can see the door and call the room for each piece. Labelling the doors helps.</p></div></div>
+      <div class="day-row"><span class="t">12:15pm</span><div><h3>Unload, place, rebuild</h3><p>Everything goes where you want it rather than inside the front door. Beds go back together. We take the pads and the wrap away with us.</p><p class="you">You: stand where you can see the door and call the room for each piece. Labeling the doors helps.</p></div></div>
       <div class="day-row"><span class="t">2:45pm</span><div><h3>Final walkthrough and payment</h3><p>We walk the empty truck with you, you sign the inventory a second time, and the bill is the hours worked at the rate you were quoted. Anything damaged is written down right there.</p><p class="you">You: check the truck with us. It takes a minute and it is the last chance to catch something left behind.</p></div></div>
     </div>
   </div>
@@ -975,16 +1006,16 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
       <h2>Three ways to move, honestly compared</h2>
       <p>We are not the cheapest option on this page and we are not going to pretend otherwise. Here is what the money buys.</p>
     </div>
-    <table class="vs">
+    <table class="vs" role="table">
       <caption>If you are moving a studio across town on a tight budget, the first column is a reasonable choice, and we will say so on the phone rather than talk you out of it.</caption>
-      <thead><tr><th scope="col"></th><th scope="col">Rent a truck yourself</th><th scope="col" class="us">Nice Moves</th><th scope="col">A national van line</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Typical cost, two bedrooms local</th><td>Lowest</td><td class="us">Middle</td><td>Highest</td></tr>
-        <tr><th scope="row">Who carries your things</th><td>You and whoever you can persuade</td><td class="us">The same two or three people, start to finish</td><td>A crew you meet on the day, often subcontracted</td></tr>
-        <tr><th scope="row">If something is damaged</th><td>It is yours</td><td class="us">Written down that day, settled or explained inside a fixed window</td><td>A claims department and a form</td></tr>
-        <tr><th scope="row">Who you call when it goes wrong</th><td>Nobody</td><td class="us">The owner, on the number at the top of this page</td><td>A call center</td></tr>
-        <tr><th scope="row">Insurance on your things</th><td>None beyond the truck</td><td class="us">Released value included, full value available</td><td class="">Released value included, full value available</td></tr>
-        <tr><th scope="row">Your back on Monday</th><td>A problem</td><td class="us">Fine</td><td>Fine</td></tr>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"></th><th role="columnheader" scope="col">Rent a truck yourself</th><th role="columnheader" scope="col" class="us">Nice Moves</th><th role="columnheader" scope="col">A national van line</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Typical cost, two bedrooms local</th><td role="cell" data-label="Rent a truck yourself">Lowest</td><td role="cell" data-label="Nice Moves" class="us">Middle</td><td role="cell" data-label="A national van line">Highest</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Who carries your things</th><td role="cell" data-label="Rent a truck yourself">You and whoever you can persuade</td><td role="cell" data-label="Nice Moves" class="us">The same two or three people, start to finish</td><td role="cell" data-label="A national van line">A crew you meet on the day, often subcontracted</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">If something is damaged</th><td role="cell" data-label="Rent a truck yourself">It is yours</td><td role="cell" data-label="Nice Moves" class="us">Written down that day, settled or explained inside a fixed window</td><td role="cell" data-label="A national van line">A claims department and a form</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Who you call when it goes wrong</th><td role="cell" data-label="Rent a truck yourself">Nobody</td><td role="cell" data-label="Nice Moves" class="us">The owner, on the number at the top of this page</td><td role="cell" data-label="A national van line">A call center</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Insurance on your things</th><td role="cell" data-label="Rent a truck yourself">None beyond the truck</td><td role="cell" data-label="Nice Moves" class="us">Released value included, full value available</td><td role="cell" data-label="A national van line" class="">Released value included, full value available</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Your back on Monday</th><td role="cell" data-label="Rent a truck yourself">A problem</td><td role="cell" data-label="Nice Moves" class="us">Fine</td><td role="cell" data-label="A national van line">Fine</td></tr>
       </tbody>
     </table>
   </div>
@@ -1013,7 +1044,7 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
       <article class="svc-row svc-row--text">
         <div><h3>And the rest of it</h3><p>The jobs that do not need a whole crew day, and the ones that come either side of the move itself.</p></div>
         <div class="svc-mini">
-          <div><h4>Moving within one house</h4><p>Clearing a room for building work, or getting a basement upstairs.</p></div>
+          <div><h4>Moving within one house</h4><p>Clearing a room for a remodel, or getting a basement upstairs.</p></div>
           <div><h4>Furniture assembly</h4><p>Beds and flat-pack furniture taken apart and rebuilt at the other end.</p></div>
           <div><h4>Car hauling</h4><p>A vehicle hauled alongside a long-distance load rather than driven separately.</p></div>
           <div><h4>Storage between closings</h4><p>Short-term storage when the dates do not line up.</p></div>
@@ -1040,12 +1071,12 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
         <figcaption>Step three, on a real job in April.</figcaption>
       </figure>
     </div>
-    <table class="cover">
+    <table class="cover" role="table">
       <caption>Two coverage levels exist on every interstate move in the United States. These are the federal names rather than ours, so you can hold them against any other mover's quote.</caption>
-      <thead><tr><th scope="col">Coverage</th><th scope="col">What you get back</th><th scope="col">Deductible</th><th scope="col">Cost</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Released value</th><td>Sixty cents per pound, per item. A forty-pound television pays $24 no matter what it cost you. This is the legal default every mover gives you unless you ask for more.</td><td>None</td><td>Included</td></tr>
-        <tr><th scope="row">Full value protection</th><td>We repair it, replace it, or pay what it is worth today. You declare the value of the load before we load it.</td><td>${{~fv_deductible}}</td><td>${{~fv_per_1000}} per $1,000</td></tr>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Coverage</th><th role="columnheader" scope="col">What you get back</th><th role="columnheader" scope="col">Deductible</th><th role="columnheader" scope="col">Cost</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Released value</th><td role="cell" data-label="What you get back">Sixty cents per pound, per item. A forty-pound television pays $24 no matter what it cost you. It costs nothing, and you only get it by signing to waive full value protection.</td><td role="cell" data-label="Deductible">None</td><td role="cell" data-label="Cost">Included</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Full value protection</th><td role="cell" data-label="What you get back">We repair it, replace it, or pay what it is worth today. This is what federal rules give you unless you sign for released value, and you declare the value of the load before we load it.</td><td role="cell" data-label="Deductible">${{~fv_deductible}}</td><td role="cell" data-label="Cost">${{~fv_per_1000}} per $1,000</td></tr>
       </tbody>
     </table>
   </div>
@@ -1130,33 +1161,25 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 
 <section style="background:var(--canvas-2)">
   <div class="wrap">
-    <div class="sec-intro"><h2>What customers said</h2><p>Three of these came to us directly. The empty cards show what we are asking the next three people to give us, because a review you can check is worth more than one you cannot.</p></div>
+    <div class="sec-intro"><h2>What customers said</h2><p>Three customers who wrote to us after their move.</p></div>
     <div class="revs">
       <blockquote class="rev">
         <div class="stars" aria-label="Five out of five"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg></div>
         <p>“{{rev1_quote}}”</p>
-        <footer><span class="av" aria-hidden="true"></span><span><b>{{rev1_name}}</b>{{rev1_detail}}</span></footer>
+        <footer><span class="av" aria-hidden="true">{{rev1_initial}}</span><span><b>{{rev1_name}}</b>{{rev1_detail}}</span></footer>
       </blockquote>
       <blockquote class="rev">
         <div class="stars" aria-label="Five out of five"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg></div>
         <p>“{{rev2_quote}}”</p>
-        <footer><span class="av" aria-hidden="true"></span><span><b>{{rev2_name}}</b>{{rev2_detail}}</span></footer>
+        <footer><span class="av" aria-hidden="true">{{rev2_initial}}</span><span><b>{{rev2_name}}</b>{{rev2_detail}}</span></footer>
       </blockquote>
       <blockquote class="rev">
         <div class="stars" aria-label="Five out of five"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.3 1.4-7L2 9.4l7-.8z"/></svg></div>
-        <p>“They treated our belongings as if they were their own. Fantastic service from start to finish.”</p>
-        <footer><span class="av" aria-hidden="true"></span><span><b>Michael D.</b>Interstate relocation</span></footer>
-      </blockquote>
-      <blockquote class="rev rev--slot">
-        <p>Ask a long-distance customer for a sentence about <b>the delivery window</b>, whether it was met, and what the other end was like.</p>
-        <footer><span class="av" aria-hidden="true"></span><span><b>Name, city</b>Move type and month</span></footer>
-      </blockquote>
-      <blockquote class="rev rev--slot">
-        <p>Ask someone whose move went <b>wrong</b> and was put right. A five-star review that mentions a problem is worth three that do not.</p>
-        <footer><span class="av" aria-hidden="true"></span><span><b>Name, city</b>Move type and month</span></footer>
+        <p>“{{rev3_quote}}”</p>
+        <footer><span class="av" aria-hidden="true">{{rev3_initial}}</span><span><b>{{rev3_name}}</b>{{rev3_detail}}</span></footer>
       </blockquote>
     </div>
-    <p class="caveat"><b>Worth saying plainly</b>None of these is posted anywhere independent yet, so they are words a customer sent us rather than reviews you can verify. A Google Business Profile is being set up. Once reviews are there, these cards link straight to them, the star ratings become real, and this note comes down.</p>
+    <p class="caveat" data-social-off="google"><b>Worth saying plainly</b>None of these is posted anywhere independent yet, so they are words a customer sent us rather than reviews you can verify. A Google Business Profile is being set up. Once reviews are there, these cards link straight to them, the star ratings become real, and this note comes down.</p>
   </div>
 </section>
 
@@ -1183,8 +1206,8 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
     <div class="sec-intro"><h2>The four weeks before</h2><p>None of this needs us. It is the list we give customers anyway, because a move that goes badly usually went wrong two weeks earlier.</p></div>
     <div class="check">
       <div><h3 class="sub">Four weeks out</h3><ul><li><label><input type="checkbox"><span>Book the mover and the elevator, if there is one</span></label></li><li><label><input type="checkbox"><span>Start eating the freezer</span></label></li><li><label><input type="checkbox"><span>Tell your landlord in writing</span></label></li><li><label><input type="checkbox"><span>Photograph anything already damaged</span></label></li></ul></div>
-      <div><h3 class="sub">Two weeks out</h3><ul><li><label><input type="checkbox"><span>Redirect post and update the bank</span></label></li><li><label><input type="checkbox"><span>Book cleaners for the day after</span></label></li><li><label><input type="checkbox"><span>Sort the attic and the garage first</span></label></li><li><label><input type="checkbox"><span>Arrange somewhere for pets and small children</span></label></li></ul></div>
-      <div><h3 class="sub">The week before</h3><ul><li><label><input type="checkbox"><span>Pack everything except the kitchen and the beds</span></label></li><li><label><input type="checkbox"><span>Label by room, not by contents</span></label></li><li><label><input type="checkbox"><span>Set aside documents and jewellery to carry yourself</span></label></li><li><label><input type="checkbox"><span>Confirm parking at both ends</span></label></li></ul></div>
+      <div><h3 class="sub">Two weeks out</h3><ul><li><label><input type="checkbox"><span>Forward your mail and update the bank</span></label></li><li><label><input type="checkbox"><span>Book cleaners for the day after</span></label></li><li><label><input type="checkbox"><span>Sort the attic and the garage first</span></label></li><li><label><input type="checkbox"><span>Arrange somewhere for pets and small children</span></label></li></ul></div>
+      <div><h3 class="sub">The week before</h3><ul><li><label><input type="checkbox"><span>Pack everything except the kitchen and the beds</span></label></li><li><label><input type="checkbox"><span>Label by room, not by contents</span></label></li><li><label><input type="checkbox"><span>Set aside documents and jewelry to carry yourself</span></label></li><li><label><input type="checkbox"><span>Confirm parking at both ends</span></label></li></ul></div>
       <div><h3 class="sub">The night before</h3><ul><li><label><input type="checkbox"><span>Pack one box for the first night and keep it with you</span></label></li><li><label><input type="checkbox"><span>Charge your phone and a power bank</span></label></li><li><label><input type="checkbox"><span>Defrost the fridge</span></label></li><li><label><input type="checkbox"><span>Put the coffee maker and the mugs in that box</span></label></li></ul></div>
     </div>
       <p class="check-note">Tick these off as you go. Nothing here is saved or sent anywhere.</p>
@@ -1195,7 +1218,7 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
   <div class="wrap">
     <div class="quote-grid">
       <div>
-        <div class="sec-intro" style="margin-bottom:0"><h2>Get a real price</h2><p>Six questions. You get a number back, not a request to call us.</p></div>
+        <div class="sec-intro" style="margin-bottom:0"><h2>Get a real price</h2><p>A short form. You get a number back, not a request to call us.</p></div>
         <ul class="promise">
           <li data-needs="reply_hours"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply within {{~reply_hours}} hours, evenings and weekends included.</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The number we quote is the number you pay, unless the job changes and we tell you before it does.</span></li>
@@ -1205,22 +1228,22 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
       </div>
       <form class="qf" id="quoteForm" novalidate>
         <div class="fields">
-          <div class="f f--full"><label for="qname">Your name</label><input id="qname" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name">Tell us your name so we know who we are quoting.</p></div>
-          <div class="f"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="586 555 0199" required aria-describedby="h-phone e-phone"><p class="hint" id="h-phone">We text first unless you say otherwise.</p><p class="err" id="e-phone">We need a number to send your price to.</p></div>
-          <div class="f"><label for="qemail">Email <span class="opt">optional</span></label><input id="qemail" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email">That address looks incomplete. Check for a missing @ or domain.</p></div>
-          <div class="f"><label for="qfrom">Moving from</label><input id="qfrom" name="from" type="text" autocomplete="address-level2" placeholder="City or ZIP" required aria-describedby="e-from"><p class="err" id="e-from">Tell us the city or ZIP you are leaving.</p></div>
-          <div class="f"><label for="qto">Moving to</label><input id="qto" name="to" type="text" autocomplete="address-level2" placeholder="City or ZIP" required aria-describedby="e-to"><p class="err" id="e-to">Tell us the city or ZIP you are moving to.</p></div>
-          <div class="f"><label for="qsize">Home size</label><select id="qsize" name="size" required aria-describedby="e-size"><option value="">Choose one</option><option>Studio or one room</option><option>One bedroom</option><option>Two bedroom</option><option>Three bedroom</option><option>Four bedroom or larger</option><option>Office or commercial</option></select><p class="err" id="e-size">Pick the closest size so we can work out the crew.</p></div>
+          <div class="f f--full"><label for="qname">Your name</label><input id="qname" name="name" type="text" autocomplete="name" required><p class="err" id="e-name">Tell us your name so we know who we are quoting.</p></div>
+          <div class="f"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="586 555 0199" required aria-describedby="h-phone"><p class="hint" id="h-phone">We text first unless you say otherwise.</p><p class="err" id="e-phone">We need a number to send your price to.</p></div>
+          <div class="f"><label for="qemail">Email <span class="opt">optional</span></label><input id="qemail" name="email" type="email" inputmode="email" autocomplete="email"><p class="err" id="e-email">That address looks incomplete. Check for a missing @ or domain.</p></div>
+          <div class="f"><label for="qfrom">Moving from</label><input id="qfrom" name="from" type="text" autocomplete="address-level2" placeholder="City or ZIP" required><p class="err" id="e-from">Tell us the city or ZIP you are leaving.</p></div>
+          <div class="f"><label for="qto">Moving to</label><input id="qto" name="to" type="text" autocomplete="address-level2" placeholder="City or ZIP" required><p class="err" id="e-to">Tell us the city or ZIP you are moving to.</p></div>
+          <div class="f"><label for="qsize">Home size</label><select id="qsize" name="size" required><option value="">Choose one</option><option>Studio or one room</option><option>One bedroom</option><option>Two bedroom</option><option>Three bedroom</option><option>Four bedroom or larger</option><option>Office or commercial</option></select><p class="err" id="e-size">Pick the closest size so we can work out the crew.</p></div>
           <div class="f"><label for="qdate">Move date <span class="opt">optional</span></label><input id="qdate" name="date" type="date" autocomplete="off" aria-describedby="h-date"><p class="hint" id="h-date">Not fixed yet? Leave it blank.</p></div>
           <div class="f f--full"><label for="qheavy">Anything heavy, fragile or awkward <span class="opt">optional</span></label><textarea id="qheavy" name="heavy" placeholder="A piano, a safe, a narrow staircase, a third-floor walk-up, glass cabinets" aria-describedby="h-heavy"></textarea><p class="hint" id="h-heavy">This moves a price more than anything else. The more you tell us now, the less the number changes later.</p></div>
         </div>
         <div class="hp" aria-hidden="true"><label for="qcap">Leave this empty</label><input id="qcap" name="captcha" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="strap-btn" type="submit">Send my details</button>
-        <p class="hint" style="margin-top:16px;text-align:center">We use this to quote your move. We do not sell it on or add you to a list.</p>
+        <p class="hint" style="margin-top:16px;text-align:center">We use this to quote your move. We do not sell it or add you to a list.</p>
       </form>
       <div class="sent" id="sentMsg" role="status" aria-live="polite" tabindex="-1">
         <h3>That is everything we need.</h3>
-        <p>This is a design demonstration, so nothing was actually sent. On the live site you would get a text back inside the hours promised beside this form.</p>
+        <p>This is a design demonstration, so nothing was actually sent. On the live site you would get a text back with your price.</p>
       </div>
     </div>
   </div>
@@ -1271,20 +1294,19 @@ div.crew{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
    ============================================================ */
 var NM = (function () {
 
-  /* ---- THE RATE CARD. The only place numbers live. -------------
-     Defaults are Metro Detroit market rates for 2026 (two movers
-     and a truck typically run $140-200/hr with a 2-3 hour minimum).
-     They are market estimates, not Nice Moves' published prices. */
+  /* ---- THE RATE CARD. Every figure comes from content/site.json
+     (the editor's Rates section); the build writes them in here. */
   var RATES = {
     hourly:        { 2: {{rate_2}}, 3: {{rate_3}}, 4: {{rate_4}} },
     minimumHours:  {{min_hours}},
     travelHours:   0.75,
-    perMile:       1.60,
-    perCubicFoot:  2.80,
-    packPartial:   0.15,
-    packFull:      0.35,
-    peakUplift:    0.12,
+    perMile:       {{per_mile}},
+    perCubicFoot:  {{per_cuft}},
+    packPartial:   {{pack_partial}},
+    packFull:      {{pack_full}},
+    peakUplift:    {{peak_uplift}},
     depositPct:    {{deposit_pct}},
+    depositFlat:   {{deposit_flat_num}},
     roadFactor:    1.22,
     avgMph:        55
   };
@@ -1571,6 +1593,15 @@ var NM = (function () {
     return scored.slice(0, limit || 8).map(function(x){ return x[1]; });
   }
 
+  var STATES = ' al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy ';
+  function stateOf(key){ var m = key.match(/,\s*([A-Z]{2})\b/); return m ? m[1].toLowerCase() : ''; }
+
+  /* Don't loosen this back into "match the town, ignore the state". The
+     table holds many town names twice (Warren MI and OH, Trenton MI and NJ,
+     Rochester Hills MI and Rochester NY), Michigan comes first, and a state
+     that was typed but ignored priced a New Jersey move as a Michigan
+     afternoon. A typed state is binding; a town we only have in another
+     state returns nothing, which the calculator turns into "call us". */
   function find(q){
     if(!q) return null;
     var keys = Object.keys(PLACES);
@@ -1580,27 +1611,30 @@ var NM = (function () {
     var exact = keys.filter(function(n){ return norm(n) === k; })[0];
     if(exact) return exact;
 
-    /* A ZIP identifies a town, but the table carries only one ZIP each.
-       Match the first three digits, which are the sectional centre, so
-       48035 finds the Clinton Township entry stored as 48038. */
-    var zip = k.match(/\b(\d{5})\b/);
+    var zipM = k.match(/\b(\d{5})\b/), zip = zipM ? zipM[1] : '';
+    var stM = k.replace(/\b\d{3,5}\b/g, ' ').trim().match(/(?:^|\s)([a-z]{2})$/);
+    var st = stM && STATES.indexOf(' ' + stM[1] + ' ') > -1 ? stM[1] : '';
+    var town = k.replace(/\b\d{3,5}\b/g, ' ').replace(st ? new RegExp('\\s*\\b' + st + '$') : /$^/, '').replace(/\s+/g,' ').trim();
+    var inState = function(n){ return !st || stateOf(n) === st; };
+
     if(zip){
-      var whole = keys.filter(function(n){ return n.indexOf(zip[1]) > -1; })[0];
+      var whole = keys.filter(function(n){ return n.indexOf(zip) > -1; })[0];
       if(whole) return whole;
-      var sector = zip[1].slice(0,3);
-      var near = keys.filter(function(n){ return (n.match(/\b(\d{5})\b/)||[])[1] &&
-                                                 n.match(/\b(\d{5})\b/)[1].slice(0,3) === sector; })[0];
+    }
+    if(town.length >= 3){
+      var byTown = keys.filter(function(n){ return inState(n) && norm(n).indexOf(town) === 0; })[0];
+      if(byTown) return byTown;
+      if(st) return null;
+    }
+    /* A Michigan ZIP we do not list falls back to a listed town that shares
+       its first three digits, the postal sorting area. render() says which
+       town it used, so the visitor can see it and type their own. */
+    if(zip && /^4[89]/.test(zip) && (!st || st === 'mi')){
+      var near = keys.filter(function(n){ var z = n.match(/\b(\d{5})\b/); return z && z[1].slice(0,3) === zip.slice(0,3); })[0];
       if(near) return near;
     }
-
-    /* Match on the town alone, ignoring any state or ZIP the visitor typed. */
-    var town = k.replace(/\b[a-z]{2}\b\s*\d{0,5}\s*$/, '').trim();
-    if(town){
-      var byTown = keys.filter(function(n){ return norm(n).indexOf(town) === 0; })[0];
-      if(byTown) return byTown;
-    }
-    return keys.filter(function(n){ return norm(n).indexOf(k) === 0; })[0] ||
-           keys.filter(function(n){ return norm(n).indexOf(k) > -1; })[0] || null;
+    if(k.length < 3 || st) return null;
+    return keys.filter(function(n){ return norm(n).indexOf(k) > -1; })[0] || null;
   }
 
   function miles(a, b){
@@ -1626,6 +1660,10 @@ var NM = (function () {
 
   function money(n){ return '$' + (Math.round(n/10)*10).toLocaleString('en-US'); }
 
+  /* One or two letters is somebody part-way through typing, not a town we
+     failed to find. Refusing to price "Tr" flashed an error on every move. */
+  function typed(v){ v = String(v || '').trim(); return v.length >= 3 || /\d/.test(v); }
+
   function quote(){
     var size = SIZES.filter(function(s){ return s.id === state.size; })[0];
     if(!size) return null;
@@ -1636,11 +1674,10 @@ var NM = (function () {
        whether this is a ten mile move or a thousand mile one. Refuse to
        price it rather than fall through to the local hourly branch and
        quote a cross-country move as an afternoon's work. */
-    if(state.to && state.to.trim() && !to) return { unpriceable:'to' };
-    if(state.from && state.from.trim() && !from) return { unpriceable:'from' };
+    if(typed(state.to) && !to) return { unpriceable:'to' };
+    if(typed(state.from) && !from) return { unpriceable:'from' };
 
     var dist = (from && to) ? miles(from, to) : null;
-    var longHaul = dist !== null && dist > 120;
 
     var access = ACCESS.filter(function(a){ return a.id === state.access; })[0];
     var pack   = PACK.filter(function(p){ return p.id === state.pack; })[0];
@@ -1648,57 +1685,67 @@ var NM = (function () {
       var h = HEAVY.filter(function(x){ return x.id === id; })[0];
       return t + (h ? h.hours : 0);
     }, 0);
-
     var peak = isPeak(state.date);
-    var out = {
-      from:from, to:to, dist:dist, longHaul:longHaul, peak:peak,
-      crew:size.crew, truck:size.truck, cuft:size.cuft,
-      driveMin: dist !== null ? Math.round(dist / RATES.avgMph * 60) : null
-    };
+    var packName = pack.id === 'part' ? 'Partial packing' : 'Full packing';
 
-    if(longHaul){
-      var transport = dist * RATES.perMile;
-      var handling  = size.cuft * RATES.perCubicFoot;
-      var base = transport + handling;
-      out.lines = [
-        ['Transport, ' + Math.round(dist).toLocaleString('en-US') + ' miles', money(transport)],
-        ['Loading and unloading, ' + size.cuft.toLocaleString('en-US') + ' cu ft', money(handling)]
-      ];
-      /* Stairs and a piano cost the same labour whether the truck then
-         drives ten miles or a thousand. Leaving them out of this branch
-         meant ticking them changed the figure by nothing at all. */
-      var extraHours = access.add + heavyHours;
-      if(extraHours > 0){
-        var extra = extraHours * RATES.hourly[size.crew];
-        out.lines.push(['Stairs and heavy items, ' + (Math.round(extraHours*2)/2) + ' hours', money(extra)]);
-        base += extra;
-      }
-      if(pack.pct){ var pk = base * pack.pct; out.lines.push([pack.label === 'Just the kitchen' ? 'Partial packing' : 'Full packing', money(pk)]); base += pk; }
-      if(peak){ var up = base * RATES.peakUplift; out.lines.push(['Peak season', money(up)]); base += up; }
-      out.mid = base;
-    } else {
+    function hourly(){
       var hours = Math.max(size.hours + access.add + heavyHours, RATES.minimumHours);
       if(dist !== null) hours += Math.min(dist / RATES.avgMph, 2);
       /* Round first, then multiply. The other way round printed "5.5 hours"
          beside a figure that was 5.74 x the rate, which reads as bad maths. */
-      out.hours = Math.round(hours * 2) / 2;
-      var rate = RATES.hourly[size.crew];
-      var labour = out.hours * rate;
-      var base2 = labour;
-      out.rate = rate;
-      out.lines = [
-        [out.hours + ' hours with ' + size.crew + ' movers', money(labour)],
-        ['Truck, fuel, pads, straps and wrap', 'included']
-      ];
-      if(access.add){ out.lines.push([access.label, 'in the hours above']); }
-      if(pack.pct){ var pk2 = labour * pack.pct; out.lines.push([pack.label === 'Just the kitchen' ? 'Partial packing' : 'Full packing', money(pk2)]); base2 += pk2; }
-      if(peak){ var up2 = base2 * RATES.peakUplift; out.lines.push(['Peak season', money(up2)]); base2 += up2; }
-      out.mid = base2;
+      hours = Math.round(hours * 2) / 2;
+      var rate = RATES.hourly[size.crew], labour = hours * rate, base = labour;
+      var lines = [[hours + ' hours with ' + size.crew + ' movers', money(labour)],
+                   ['Truck, fuel, pads, straps and wrap', 'included']];
+      if(access.add) lines.push([access.label, 'in the hours above']);
+      if(pack.pct){ var pk = labour * pack.pct; lines.push([packName, money(pk)]); base += pk; }
+      if(peak){ var up = base * RATES.peakUplift; lines.push(['Peak season', money(up)]); base += up; }
+      return { mid:base, lines:lines, hours:hours, rate:rate };
+    }
+
+    function longDistance(){
+      var transport = dist * RATES.perMile, handling = size.cuft * RATES.perCubicFoot;
+      var base = transport + handling;
+      var lines = [['Transport, ' + Math.round(dist).toLocaleString('en-US') + ' miles', money(transport)],
+                   ['Loading and unloading, ' + size.cuft.toLocaleString('en-US') + ' cu ft', money(handling)]];
+      /* Stairs and a piano cost the same labour whether the truck then
+         drives ten miles or a thousand. */
+      var extraHours = access.add + heavyHours;
+      if(extraHours > 0){
+        var extra = extraHours * RATES.hourly[size.crew];
+        lines.push(['Stairs and heavy items, ' + (Math.round(extraHours*2)/2) + ' hours', money(extra)]);
+        base += extra;
+      }
+      if(pack.pct){ var pk = base * pack.pct; lines.push([packName, money(pk)]); base += pk; }
+      if(peak){ var up = base * RATES.peakUplift; lines.push(['Peak season', money(up)]); base += up; }
+      return { mid:base, lines:lines };
+    }
+
+    /* Don't put a hard switch back at one distance. The two models are far
+       apart around 100 miles (a two-bedroom was $1,270 at 108 miles and
+       $3,420 at 123), so a hard switch made fifteen more miles look like
+       triple the price. Between 100 and 200 miles the figure moves from one
+       to the other in proportion to the distance. */
+    var w = dist === null ? 0 : Math.min(Math.max((dist - 100) / 100, 0), 1);
+    var out = {
+      from:from, to:to, dist:dist, peak:peak, longHaul: w >= 0.5,
+      crew:size.crew, truck:size.truck, cuft:size.cuft,
+      driveMin: dist !== null ? Math.round(dist / RATES.avgMph * 60) : null
+    };
+    var H = w < 1 ? hourly() : null, L = w > 0 ? longDistance() : null;
+    if(!L){ out.mid = H.mid; out.lines = H.lines; out.hours = H.hours; out.rate = H.rate; }
+    else if(!H){ out.mid = L.mid; out.lines = L.lines; }
+    else {
+      out.mid = H.mid * (1 - w) + L.mid * w;
+      out.blend = w;
+      out.lines = [['Priced by the hour', money(H.mid)],
+                   ['Priced as long distance', money(L.mid)],
+                   ['At ' + Math.round(dist) + ' miles we weight the two', Math.round(w * 100) + '% long distance']];
     }
 
     out.low  = out.mid * 0.88;
     out.high = out.mid * 1.18;
-    out.deposit = out.mid * RATES.depositPct;
+    out.deposit = RATES.depositFlat > 0 ? RATES.depositFlat : out.mid * RATES.depositPct;
     return out;
   }
 
@@ -1758,7 +1805,7 @@ window.NM = NM;
      Re-targeting keeps the current value AND the current velocity, so
      an interrupted animation never jumps and never hits a brick wall.
      damping 1.0, response ~0.4s, matching Apple's default UI spring. */
-  function Spring(value, onFrame, response, damping){
+  function Spring(value, onFrame, response, damping, onDone){
     var v = value, vel = 0, target = value, raf = null;
     var w = (2 * Math.PI) / (response || 0.4), z = damping == null ? 1 : damping;
     var last = 0;
@@ -1767,7 +1814,7 @@ window.NM = NM;
       var a = -w*w*(v - target) - 2*z*w*vel;
       vel += a * dt; v += vel * dt;
       if(Math.abs(v - target) < 0.4 && Math.abs(vel) < 0.4){
-        v = target; vel = 0; onFrame(v); raf = null; return;
+        v = target; vel = 0; onFrame(v); raf = null; if(onDone) onDone(); return;
       }
       onFrame(v);
       raf = requestAnimationFrame(step);
@@ -1798,26 +1845,28 @@ window.NM = NM;
   lowS  = Spring(0, paintRange, 0.42, 1);
   highS = Spring(0, paintRange, 0.42, 1);
 
-  /* FAQ rows open and close on a spring, grabbable mid-flight */
+  /* FAQ rows open and close on a spring, grabbable mid-flight.
+     Don't remove [open] before the closing spring finishes (the answer
+     vanishes and the row snaps shut), and don't leave a pixel height once
+     it settles: rotate a phone and the answer reflows taller than that
+     height, and the end of it is cut off. onDone handles both. */
   document.querySelectorAll('.faq details').forEach(function(d){
     var body = d.querySelector('.a'), sum = d.querySelector('summary');
     d.setAttribute('data-anim','');
-    var open = d.hasAttribute('open');
-    body.style.height = open ? 'auto' : '0px';
-    var sp = Spring(open ? 0 : 0, function(h){ body.style.height = Math.max(h,0) + 'px'; }, 0.36, 1);
+    var want = d.hasAttribute('open');
+    body.style.height = want ? 'auto' : '0px';
+    var sp = Spring(0, function(h){ body.style.height = Math.max(h,0) + 'px'; }, 0.36, 1, function(){
+      if(want){ body.style.height = 'auto'; }
+      else { d.removeAttribute('open'); body.style.height = '0px'; }
+    });
     sum.addEventListener('click', function(e){
       e.preventDefault();
-      if(REDUCED.matches){ d.toggleAttribute('open'); body.style.height = d.hasAttribute('open') ? 'auto' : '0px'; return; }
-      var full = body.scrollHeight;
-      if(d.hasAttribute('open')){
-        sp.set(body.getBoundingClientRect().height); sp.to(0);
-        setTimeout(function(){ if(!d.hasAttribute('open')) body.style.height = '0px'; }, 420);
-        d.removeAttribute('open');
-      } else {
-        d.setAttribute('open','');
-        sp.set(body.getBoundingClientRect().height); sp.to(full);
-        setTimeout(function(){ if(d.hasAttribute('open')) body.style.height = 'auto'; }, 440);
-      }
+      want = !want;
+      if(REDUCED.matches){ d.toggleAttribute('open', want); body.style.height = want ? 'auto' : '0px'; return; }
+      var now = body.getBoundingClientRect().height;
+      if(want) d.setAttribute('open','');
+      sp.set(now);
+      sp.to(want ? body.scrollHeight : 0);
     });
   });
 
@@ -1905,8 +1954,12 @@ window.NM = NM;
          Say something only when we resolved it to a different entry, or when
          we could not resolve it at all. */
       else if(hit && hit === input.value){ note.textContent = ''; note.className = 'ok'; }
+      else if(!hit && input.value.trim().length < 3 && !/\d/.test(input.value)){ note.textContent = ''; note.className = 'ok'; }
+      else if(hit && /\b\d{5}\b/.test(input.value) && hit.indexOf(input.value.match(/\b\d{5}\b/)[0]) < 0){
+        note.textContent = 'We do not list that ZIP yet, so this uses ' + hit + '. Type your town for a closer figure.'; note.className = 'ok';
+      }
       else if(hit){ note.textContent = 'Using ' + hit; note.className = 'ok'; }
-      else { note.textContent = 'We do not have that one on file. Try a nearby city or a ZIP.'; note.className = 'no'; }
+      else { note.textContent = 'We do not have that one on file. Try a nearby city, a ZIP, or call us for out-of-state towns we do not list.'; note.className = 'no'; }
       render();
     }
 
@@ -1937,7 +1990,7 @@ window.NM = NM;
     sync();
   }
 
-  function render(){
+  function paintEstimate(){
     var q = NM.quote();
     if (q && q.unpriceable){
       /* The headline is spring-animated. Left running, its next frame writes
@@ -1957,7 +2010,8 @@ window.NM = NM;
       document.getElementById('tripMiles').textContent = Math.round(q.dist).toLocaleString('en-US') + ' miles';
       var m = q.driveMin;
       document.getElementById('tripTime').textContent = m >= 60 ? (Math.floor(m/60) + ' hr ' + (m%60) + ' min') : (m + ' min');
-      document.getElementById('tripKind').textContent = q.longHaul ? 'Priced as a long-distance move' : 'Priced by the hour';
+      document.getElementById('tripKind').textContent = q.blend ? 'Between hourly and long-distance pricing'
+        : q.longHaul ? 'Priced as a long-distance move' : 'Priced by the hour';
     } else { trip.hidden = true; }
 
     if(!q){
@@ -1974,7 +2028,9 @@ window.NM = NM;
     if(REDUCED.matches || lastShown === null){ lowS.set(q.low); highS.set(q.high); }
     else { lowS.to(q.low); highS.to(q.high); }
     lastShown = q.mid;
-    sub.textContent = q.longHaul
+    sub.textContent = q.blend
+      ? 'A ' + Math.round(q.dist) + ' mile move sits between our hourly and long-distance pricing. Most jobs like it land near ' + NM.money(q.mid) + '.'
+      : q.longHaul
       ? 'A ' + Math.round(q.dist).toLocaleString('en-US') + ' mile move of about ' + q.cuft.toLocaleString('en-US') + ' cubic feet. Most jobs this size land near ' + NM.money(q.mid) + '.'
       : 'About ' + q.hours + ' hours with ' + q.crew + ' movers at $' + q.rate + ' an hour, drive included. Most land near ' + NM.money(q.mid) + '.';
 
@@ -1991,6 +2047,21 @@ window.NM = NM;
     }).join('');
   }
 
+  /* The headline counts up on a spring, so announcing the figure itself
+     would read out every in-between number. One short message, once the
+     visitor stops changing things, goes to a separate live region. */
+  var say = document.getElementById('estSay'), sayT = null;
+  function render(){
+    paintEstimate();
+    document.dispatchEvent(new Event('nm:change'));
+    clearTimeout(sayT);
+    sayT = setTimeout(function(){
+      var q = NM.quote();
+      say.textContent = !q ? '' : q.unpriceable ? document.getElementById('estSub').textContent
+        : 'Estimate ' + NM.money(q.low) + ' to ' + NM.money(q.high) + '.';
+    }, 900);
+  }
+
   build('optSize',   NM.SIZES,  'size',   'radio');
   build('optAccess', NM.ACCESS, 'access', 'radio');
   build('optPack',   NM.PACK,   'pack',   'radio');
@@ -2005,7 +2076,7 @@ window.NM = NM;
       S.size = b.dataset.size;
       build('optSize', NM.SIZES, 'size', 'radio');
       render();
-      document.getElementById('estimate').scrollIntoView({behavior:'smooth', block:'start'});
+      document.getElementById('estimate').scrollIntoView({behavior: REDUCED.matches ? 'auto' : 'smooth', block:'start'});
       setTimeout(function(){ document.getElementById('inTo').focus({preventScroll:true}); }, 420);
     });
   });
@@ -2040,6 +2111,15 @@ window.NM = NM;
     var bad=!el.checkValidity();
     w.classList.toggle('invalid',bad);
     el.setAttribute('aria-invalid',bad?'true':'false');
+    /* A screen reader reads aria-describedby targets even while they are
+       hidden, so pointing at the error permanently announced "that address
+       looks incomplete" on an empty field. Point at it only while it shows. */
+    var err=w.querySelector('.err');
+    if(err){
+      var ids=(el.getAttribute('aria-describedby')||'').split(' ').filter(function(x){return x&&x!==err.id;});
+      if(bad)ids.push(err.id);
+      if(ids.length)el.setAttribute('aria-describedby',ids.join(' '));else el.removeAttribute('aria-describedby');
+    }
     return !bad;
   }
   Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'),function(el){
@@ -2050,7 +2130,7 @@ window.NM = NM;
     e.preventDefault();
     var first=null,ok=true;
     Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'),function(el){
-      if(el.name==='captcha')return;
+      if(el.id==='qcap')return;
       if(!check(el)){ok=false;if(!first)first=el;}
     });
     if(!ok){first.focus();return;}

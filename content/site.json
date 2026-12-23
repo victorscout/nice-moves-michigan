@@ -43,7 +43,12 @@
     "deposit_percent": 15,
     "are_estimates": true,
     "deposit_type": "percent",
-    "deposit_flat": ""
+    "deposit_flat": "",
+    "long_distance_per_mile": 1.6,
+    "long_distance_per_cubic_foot": 2.8,
+    "packing_kitchen_percent": 15,
+    "packing_full_percent": 35,
+    "peak_season_percent": 12
   },
   "social": {
     "google": {
@@ -94,7 +99,10 @@
     "rev1_detail": "Shelby Township, moved out of state",
     "rev2_quote": "After a terrible experience with another company I was hesitant. They were professional, honest, and handled everything with care.",
     "rev2_name": "Sarah P.",
-    "rev2_detail": ""
+    "rev2_detail": "",
+    "rev3_quote": "They treated our belongings as if they were their own. Fantastic service from start to finish.",
+    "rev3_name": "Michael D.",
+    "rev3_detail": "Interstate relocation"
   },
   "photos": {
     "hero": {

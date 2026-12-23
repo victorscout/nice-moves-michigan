@@ -35,12 +35,12 @@ content:
         type: object
         fields:
           - { name: url, label: Website address, type: string, required: true, pattern: "^https://[^/ ]+$", description: "With https:// and no slash at the end. Changing this also updates the sitemap Google reads." }
-          - { name: business_name, label: Business name, type: string }
+          - { name: business_name, label: Business name, type: string, required: true }
           - { name: headline, label: Headline on the front page, type: string, description: "Leave empty to keep the wording that comes with the design you picked. Type something here and it replaces it on every design. Aim for under 50 characters." }
           - { name: intro, label: The line under the headline, type: text, description: "Leave empty to keep the design's own wording. Two sentences at most." }
-          - { name: title, label: Browser tab and Google headline, type: string, description: "Around 60 characters. Put the town in it." }
+          - { name: title, label: Browser tab and Google headline, type: string, required: true, description: "Around 60 characters. Put the town in it." }
           - { name: noindex, label: Keep this site out of Google for now, type: boolean, description: "Leave ticked until the real domain is live and the license numbers are filled in. Untick it to let Google find the site." }
-          - { name: description, label: Google description, type: text, description: "Around 155 characters. This is the gray text under your name in search results." }
+          - { name: description, label: Google description, type: text, required: true, description: "Around 155 characters. This is the gray text under your name in search results." }
 
       - name: business
         label: Contact details
@@ -77,8 +77,13 @@ content:
                 - { value: percent, label: "A percentage of the estimate" }
                 - { value: flat, label: "A flat amount, the same every time" }
           - { name: deposit_percent, label: "Deposit, as a percentage", type: number, options: { min: 1, max: 100 }, description: "Used when the deposit is a percentage. Enter 15 for fifteen percent." }
-          - { name: deposit_flat, label: "Deposit, flat amount", type: string, description: "Used when the deposit is a flat amount. Write it how it should read, for example $150." }
-          - { name: are_estimates, label: These are market estimates, not our own rates, type: boolean, description: "Leave ticked while the figures above are borrowed market rates. Untick it once they are yours and the disclaimer disappears from the page." }
+          - { name: deposit_flat, label: "Deposit, flat amount", type: string, description: "Used when the deposit is a flat amount. A dollar figure, for example $150. The calculator uses it too." }
+          - { name: long_distance_per_mile, label: "Long distance: per mile", type: number, required: true, description: "What a long-distance move is charged for each mile driven. Enter 1.6 for $1.60." }
+          - { name: long_distance_per_cubic_foot, label: "Long distance: per cubic foot of furniture", type: number, required: true, description: "Loading, wrapping and unloading on a long-distance move. A two-bedroom home is about 1,150 cubic feet." }
+          - { name: packing_kitchen_percent, label: "Packing just the kitchen, percent added", type: number, required: true }
+          - { name: packing_full_percent, label: "Packing everything, percent added", type: number, required: true }
+          - { name: peak_season_percent, label: "Busy season, percent added", type: number, required: true, description: "Added for moves from May to September and on the last and first days of a month. 0 turns it off." }
+          - { name: are_estimates, label: These are market estimates, not our own rates, type: boolean, description: "Leave ticked while the figures above are borrowed market rates. Untick it once they are yours and the market-rate notes disappear from the page and from the summary AI assistants read." }
 
       - name: social
         label: Your profiles
@@ -203,7 +208,7 @@ content:
         label: Reviews and the figures on the page
         type: object
         description: >-
-          The two reviews are required: the page has nowhere to put an empty one.
+          The three reviews are required: the page has nowhere to put an empty one.
           Everything below them may be left empty until you have the real number,
           and an empty one shows on the page as a ruled blank line.
         fields:
@@ -213,6 +218,9 @@ content:
           - { name: rev2_quote, label: "Review 2: what they said", type: text, required: true }
           - { name: rev2_name, label: "Review 2: name", type: string, required: true }
           - { name: rev2_detail, label: "Review 2: town and type of move, optional", type: string }
+          - { name: rev3_quote, label: "Review 3: what they said", type: text, required: true }
+          - { name: rev3_name, label: "Review 3: name", type: string, required: true }
+          - { name: rev3_detail, label: "Review 3: town and type of move, optional", type: string }
           - { name: usdot, label: USDOT number, type: string, description: "Digits only. The page writes the word USDOT in front of it, and Google reads the same box." }
           - { name: mc, label: MC docket number, type: string, description: "Digits only. The page writes MC in front of it." }
           - { name: state_reg, label: Michigan registration number, type: string }
@@ -232,8 +240,8 @@ content:
           - { name: moves_completed, label: Moves completed, type: string, description: "Only on some designs. For example 1,200." }
           - { name: years_running, label: Years in business, type: string, description: "Only on some designs." }
 
-          - { name: crew_1_name, label: "Crew photo 1: name", type: string, description: "Only on some designs. The owner." }
-          - { name: crew_2_name, label: "Crew photo 2: name", type: string }
-          - { name: crew_3_name, label: "Crew photo 3: name", type: string }
+          - { name: crew_1_name, label: "Crew photo 1: name", type: string, description: "Not shown on the Pad & Strap design, which is the one published." }
+          - { name: crew_2_name, label: "Crew photo 2: name", type: string, description: "Not shown on the Pad & Strap design." }
+          - { name: crew_3_name, label: "Crew photo 3: name", type: string, description: "Not shown on the Pad & Strap design." }
 
 

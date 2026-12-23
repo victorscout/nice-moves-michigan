@@ -1623,6 +1623,8 @@ var NM = (function () {
      that was typed but ignored priced a New Jersey move as a Michigan
      afternoon. A typed state is binding; a town we only have in another
      state returns nothing, which the calculator turns into "call us". */
+  /* Other ZIPs of listed towns, so a ZIP we do not list still lands on its own town. */
+  var ZIP_TOWN = {'48083':'Troy, MI 48084','48085':'Troy, MI 48084','48098':'Troy, MI 48084','48099':'Troy, MI 48084','48311':'Sterling Heights, MI 48310','48312':'Sterling Heights, MI 48310','48313':'Sterling Heights, MI 48310','48314':'Sterling Heights, MI 48310','48088':'Warren, MI 48089','48090':'Warren, MI 48089','48091':'Warren, MI 48089','48092':'Warren, MI 48089','48093':'Warren, MI 48089','48397':'Warren, MI 48089','48316':'Shelby Township, MI 48315','48044':'Macomb Township, MI 48042','48035':'Clinton Township, MI 48038','48036':'Clinton Township, MI 48038','48046':'Mount Clemens, MI 48043','48051':'Chesterfield, MI 48047','48081':'St Clair Shores, MI 48080','48082':'St Clair Shores, MI 48080','48095':'Washington Township, MI 48094','48068':'Royal Oak, MI 48067','48073':'Royal Oak, MI 48067','48306':'Rochester Hills, MI 48307','48309':'Rochester Hills, MI 48307','48033':'Southfield, MI 48075','48034':'Southfield, MI 48075','48076':'Southfield, MI 48075','48331':'Farmington Hills, MI 48334','48335':'Farmington Hills, MI 48334','48336':'Farmington Hills, MI 48334','48374':'Novi, MI 48375','48377':'Novi, MI 48375','48323':'West Bloomfield, MI 48322','48324':'West Bloomfield, MI 48322','48302':'Bloomfield Hills, MI 48301','48304':'Bloomfield Hills, MI 48301','48340':'Pontiac, MI 48342','48341':'Pontiac, MI 48342','48328':'Waterford, MI 48327','48329':'Waterford, MI 48327','48348':'Clarkston, MI 48346','48359':'Lake Orion, MI 48360','48362':'Lake Orion, MI 48360','48370':'Oxford, MI 48371','48152':'Livonia, MI 48150','48154':'Livonia, MI 48150','48188':'Canton, MI 48187','48186':'Westland, MI 48185','48120':'Dearborn, MI 48124','48125':'Dearborn, MI 48124','48126':'Dearborn, MI 48124','48128':'Dearborn, MI 48124','48103':'Ann Arbor, MI 48104','48105':'Ann Arbor, MI 48104','48108':'Ann Arbor, MI 48104','48109':'Ann Arbor, MI 48104','48061':'Port Huron, MI 48060','48201':'Detroit, MI 48226','48202':'Detroit, MI 48226','48204':'Detroit, MI 48226','48205':'Detroit, MI 48226','48206':'Detroit, MI 48226','48207':'Detroit, MI 48226','48208':'Detroit, MI 48226','48209':'Detroit, MI 48226','48210':'Detroit, MI 48226','48211':'Detroit, MI 48226','48213':'Detroit, MI 48226','48214':'Detroit, MI 48226','48215':'Detroit, MI 48226','48216':'Detroit, MI 48226','48217':'Detroit, MI 48226','48218':'Detroit, MI 48226','48219':'Detroit, MI 48226','48221':'Detroit, MI 48226','48222':'Detroit, MI 48226','48223':'Detroit, MI 48226','48224':'Detroit, MI 48226','48227':'Detroit, MI 48226','48228':'Detroit, MI 48226','48229':'Detroit, MI 48226','48231':'Detroit, MI 48226','48232':'Detroit, MI 48226','48233':'Detroit, MI 48226','48234':'Detroit, MI 48226','48235':'Detroit, MI 48226','48238':'Detroit, MI 48226'};
   function find(q){
     if(!q) return null;
     var keys = Object.keys(PLACES);
@@ -1657,12 +1659,16 @@ var NM = (function () {
       if(starts.length) return pick(starts);
       if(st) return null;
     }
-    /* A Michigan ZIP we do not list falls back to a listed town that shares
-       its first three digits, the postal sorting area. render() says which
-       town it used, so the visitor can see it and type their own. */
+    /* A Michigan ZIP we do not list: first ZIP_TOWN (a listed town's other
+       ZIPs), then the listed ZIP numerically closest within the same
+       three-digit postal area. Don't go back to "first listed town in the
+       area": in 480xx that is always Clinton Township, and a Troy ZIP got a
+       zero-mile price. render() still says which town it used. */
     if(zip && /^4[89]/.test(zip) && (!st || st === 'mi')){
-      var near = keys.filter(function(n){ var z = n.match(/\b(\d{5})\b/); return z && z[1].slice(0,3) === zip.slice(0,3); })[0];
-      if(near) return near;
+      if(ZIP_TOWN[zip] && keys.indexOf(ZIP_TOWN[zip]) > -1) return ZIP_TOWN[zip];
+      var best = null, gap = 1e9;
+      keys.forEach(function(n){ var z = n.match(/\b(\d{5})\b/); if(!z || z[1].slice(0,3) !== zip.slice(0,3)) return; var d = Math.abs(+z[1] - +zip); if(d < gap){ gap = d; best = n; } });
+      if(best) return best;
     }
     if(k.length < 3 || st) return null;
     return keys.filter(function(n){ return norm(n).indexOf(k) > -1; })[0] || null;

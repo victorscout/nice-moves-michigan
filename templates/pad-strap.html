@@ -732,6 +732,32 @@ nav.main.open{overscroll-behavior:contain}
   .check label{min-height:44px;align-items:center;padding:7px 0}
   .topline-social a{min-height:44px;min-width:44px}
 }
+
+/* ---- place autocomplete --------------------------------------------- */
+.combo{position:relative}
+.combo-list{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;
+  margin:0;padding:6px;list-style:none;max-height:272px;overflow:auto;
+  overscroll-behavior:contain;
+  background:var(--page);border:1px solid var(--line);border-radius:7px;
+  box-shadow:0 14px 34px rgba(10,12,14,.17),0 2px 6px rgba(10,12,14,.09);
+}
+.combo-list li{
+  padding:10px 12px;border-radius:4px;font-size:.98rem;cursor:pointer;
+  display:flex;align-items:center;gap:10px;min-height:44px;
+  transition:background-color .12s,color .12s;
+}
+.combo-list li[aria-selected="true"]{background:var(--ink);color:var(--canvas)}
+:root[data-theme="dark"] .combo-list li[aria-selected="true"]{background:var(--binding);color:#14171A}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .combo-list li[aria-selected="true"]{background:var(--binding);color:#14171A}
+}
+.combo-list li b{font-weight:700}
+.combo-list .pin{flex:0 0 auto;opacity:.5}
+.combo-list li[aria-selected="true"] .pin{opacity:.9}
+.combo-empty{padding:12px;font-size:.92rem;color:var(--fg-2)}
+@media (hover:hover){ .combo-list li:hover{background:var(--canvas-2)} }
+@media (prefers-reduced-motion:reduce){ .combo-list li{transition:none} }
 </style>
 
 <a class="skip" href="#top"><span>Skip to the main content</span></a>
@@ -833,16 +859,25 @@ nav.main.open{overscroll-behavior:contain}
           <div class="where">
             <div class="f2">
               <label for="inFrom">Moving from</label>
-              <input id="inFrom" list="placeList" autocomplete="off" placeholder="Clinton Township, MI 48038" value="Clinton Township, MI 48038">
+              <div class="combo">
+                <input id="inFrom" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                       role="combobox" aria-expanded="false" aria-controls="listFrom" aria-autocomplete="list"
+                       placeholder="Clinton Township, MI 48038" value="Clinton Township, MI 48038">
+                <ul class="combo-list" id="listFrom" role="listbox" aria-label="Matching places" hidden></ul>
+              </div>
               <p class="ok" id="okFrom"></p>
             </div>
             <div class="f2">
               <label for="inTo">Moving to</label>
-              <input id="inTo" list="placeList" autocomplete="off" placeholder="City or ZIP">
+              <div class="combo">
+                <input id="inTo" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                       role="combobox" aria-expanded="false" aria-controls="listTo" aria-autocomplete="list"
+                       placeholder="City or ZIP">
+                <ul class="combo-list" id="listTo" role="listbox" aria-label="Matching places" hidden></ul>
+              </div>
               <p class="ok" id="okTo"></p>
             </div>
           </div>
-          <datalist id="placeList"></datalist>
           <p class="triprow" id="tripRow" hidden><span>Distance <b id="tripMiles"></b></span><span>Driving time <b id="tripTime"></b></span><span id="tripKind"></span></p>
         </div>
         <div class="q"><h3 class="sub" id="q1">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labelledby="q1" id="optSize"></div></div>
@@ -1345,27 +1380,185 @@ var NM = (function () {
     'Tucson, AZ':[32.2226,-110.9747],
     'Las Vegas, NV':[36.1699,-115.1398],
     'Seattle, WA':[47.6062,-122.3321],
-    'Los Angeles, CA':[34.0522,-118.2437]
+    'Los Angeles, CA':[34.0522,-118.2437],
+    'Armada, MI 48005':[42.8442,-82.8846],
+    'Algonac, MI 48001':[42.6186,-82.5319],
+    'Marine City, MI 48039':[42.7189,-82.4927],
+    'St Clair, MI 48079':[42.8203,-82.4894],
+    'Marysville, MI 48040':[42.9139,-82.4863],
+    'Memphis, MI 48041':[42.8978,-82.7688],
+    'Lenox, MI 48050':[42.7589,-82.7444],
+    'Casco, MI 48064':[42.7392,-82.6397],
+    'Berkley, MI 48072':[42.5031,-83.1835],
+    'Clawson, MI 48017':[42.5334,-83.1463],
+    'Oak Park, MI 48237':[42.4595,-83.1827],
+    'Huntington Woods, MI 48070':[42.4806,-83.1669],
+    'Beverly Hills, MI 48025':[42.5234,-83.2477],
+    'Bloomfield Hills, MI 48301':[42.5836,-83.2455],
+    'Waterford, MI 48327':[42.6628,-83.4122],
+    'White Lake, MI 48383':[42.6503,-83.5083],
+    'Commerce Township, MI 48382':[42.5917,-83.4919],
+    'Walled Lake, MI 48390':[42.5381,-83.4810],
+    'Wixom, MI 48393':[42.5248,-83.5363],
+    'South Lyon, MI 48178':[42.4606,-83.6516],
+    'Milford, MI 48381':[42.5906,-83.5991],
+    'Highland, MI 48356':[42.6353,-83.6130],
+    'Holly, MI 48442':[42.7931,-83.6241],
+    'Clarkston, MI 48346':[42.7356,-83.4188],
+    'Lake Orion, MI 48360':[42.7842,-83.2397],
+    'Oxford, MI 48371':[42.8247,-83.2649],
+    'Ortonville, MI 48462':[42.8528,-83.4430],
+    'Hazel Park, MI 48030':[42.4625,-83.1041],
+    'Rochester, MI 48307':[42.6806,-83.1338],
+    'Keego Harbor, MI 48320':[42.6089,-83.3430],
+    'Allen Park, MI 48101':[42.2573,-83.2110],
+    'Lincoln Park, MI 48146':[42.2506,-83.1785],
+    'Southgate, MI 48195':[42.2139,-83.1938],
+    'Riverview, MI 48193':[42.1739,-83.1860],
+    'Trenton, MI 48183':[42.1395,-83.1782],
+    'Woodhaven, MI 48183':[42.1364,-83.2419],
+    'Brownstown, MI 48183':[42.1050,-83.2360],
+    'Flat Rock, MI 48134':[42.0964,-83.2927],
+    'Romulus, MI 48174':[42.2223,-83.3966],
+    'Belleville, MI 48111':[42.2045,-83.4855],
+    'Garden City, MI 48135':[42.3256,-83.3310],
+    'Inkster, MI 48141':[42.2942,-83.3102],
+    'Redford, MI 48239':[42.3834,-83.2966],
+    'Dearborn Heights, MI 48127':[42.3370,-83.2733],
+    'Melvindale, MI 48122':[42.2795,-83.1794],
+    'Harper Woods, MI 48225':[42.4331,-82.9241],
+    'Hamtramck, MI 48212':[42.3928,-83.0496],
+    'Highland Park, MI 48203':[42.4056,-83.0969],
+    'Wayne, MI 48184':[42.2814,-83.3863],
+    'Grosse Pointe Woods, MI 48236':[42.4431,-82.9013],
+    'Grosse Pointe Park, MI 48230':[42.3792,-82.9374],
+    'Grosse Pointe Farms, MI 48236':[42.4087,-82.8919],
+    'Ypsilanti, MI 48197':[42.2412,-83.6129],
+    'Saline, MI 48176':[42.1667,-83.7816],
+    'Chelsea, MI 48118':[42.3184,-84.0205],
+    'Dexter, MI 48130':[42.3389,-83.8886],
+    'Milan, MI 48160':[42.0856,-83.6827],
+    'Brighton, MI 48116':[42.5295,-83.7802],
+    'Howell, MI 48843':[42.6073,-83.9294],
+    'Hartland, MI 48353':[42.6484,-83.7405],
+    'Pinckney, MI 48169':[42.4572,-83.9458],
+    'Monroe, MI 48161':[41.9164,-83.3977],
+    'Jackson, MI 49201':[42.2459,-84.4013],
+    'Battle Creek, MI 49015':[42.3211,-85.1797],
+    'Kalamazoo, MI 49007':[42.2917,-85.5872],
+    'Portage, MI 49002':[42.2011,-85.5800],
+    'Holland, MI 49423':[42.7875,-86.1089],
+    'Muskegon, MI 49440':[43.2342,-86.2484],
+    'Grand Haven, MI 49417':[43.0631,-86.2284],
+    'Saginaw, MI 48601':[43.4195,-83.9508],
+    'Bay City, MI 48706':[43.5945,-83.8889],
+    'Midland, MI 48640':[43.6156,-84.2472],
+    'Mount Pleasant, MI 48858':[43.5978,-84.7675],
+    'Owosso, MI 48867':[42.9978,-84.1766],
+    'Alpena, MI 49707':[45.0617,-83.4327],
+    'Gaylord, MI 49735':[45.0275,-84.6747],
+    'Petoskey, MI 49770':[45.3733,-84.9553],
+    'Cadillac, MI 49601':[44.2520,-85.4012],
+    'Big Rapids, MI 49307':[43.6981,-85.4836],
+    'Ludington, MI 49431':[43.9553,-86.4526],
+    'Marquette, MI 49855':[46.5436,-87.3954],
+    'Escanaba, MI 49829':[45.7452,-87.0646],
+    'Sault Ste Marie, MI 49783':[46.4953,-84.3453],
+    'Dayton, OH':[39.7589,-84.1916],
+    'Akron, OH':[41.0814,-81.5190],
+    'Youngstown, OH':[41.0998,-80.6495],
+    'Fort Wayne, IN':[41.0793,-85.1394],
+    'South Bend, IN':[41.6764,-86.2520],
+    'Erie, PA':[42.1292,-80.0851],
+    'Harrisburg, PA':[40.2732,-76.8867],
+    'Allentown, PA':[40.6084,-75.4902],
+    'Buffalo, NY':[42.8864,-78.8784],
+    'Rochester, NY':[43.1566,-77.6088],
+    'Syracuse, NY':[43.0481,-76.1474],
+    'Albany, NY':[42.6526,-73.7562],
+    'Boston, MA':[42.3601,-71.0589],
+    'Providence, RI':[41.8240,-71.4128],
+    'Hartford, CT':[41.7658,-72.6734],
+    'Baltimore, MD':[39.2904,-76.6122],
+    'Richmond, VA':[37.5407,-77.4360],
+    'Virginia Beach, VA':[36.8529,-75.9780],
+    'Charleston, SC':[32.7765,-79.9311],
+    'Greenville, SC':[34.8526,-82.3940],
+    'Myrtle Beach, SC':[33.6891,-78.8867],
+    'Savannah, GA':[32.0809,-81.0912],
+    'Birmingham, AL':[33.5186,-86.8104],
+    'Huntsville, AL':[34.7304,-86.5861],
+    'Memphis, TN':[35.1495,-90.0490],
+    'Knoxville, TN':[35.9606,-83.9207],
+    'Chattanooga, TN':[35.0456,-85.3097],
+    'Louisville, KY':[38.2527,-85.7585],
+    'Lexington, KY':[38.0406,-84.5037],
+    'St Louis, MO':[38.6270,-90.1994],
+    'Kansas City, MO':[39.0997,-94.5786],
+    'Des Moines, IA':[41.5868,-93.6250],
+    'Minneapolis, MN':[44.9778,-93.2650],
+    'Milwaukee, WI':[43.0389,-87.9065],
+    'Madison, WI':[43.0731,-89.4012],
+    'Omaha, NE':[41.2565,-95.9345],
+    'Oklahoma City, OK':[35.4676,-97.5164],
+    'Little Rock, AR':[34.7465,-92.2896],
+    'New Orleans, LA':[29.9511,-90.0715],
+    'Baton Rouge, LA':[30.4515,-91.1871],
+    'Albuquerque, NM':[35.0844,-106.6504],
+    'Salt Lake City, UT':[40.7608,-111.8910],
+    'Boise, ID':[43.6150,-116.2023],
+    'Portland, OR':[45.5152,-122.6784],
+    'Sacramento, CA':[38.5816,-121.4944],
+    'San Francisco, CA':[37.7749,-122.4194],
+    'San Diego, CA':[32.7157,-117.1611],
+    'Fort Myers, FL':[26.6406,-81.8723],
+    'Sarasota, FL':[27.3364,-82.5307],
+    'Fort Lauderdale, FL':[26.1224,-80.1373],
+    'West Palm Beach, FL':[26.7153,-80.0534],
+    'Gainesville, FL':[29.6516,-82.3248],
+    'Tallahassee, FL':[30.4383,-84.2807],
   };
 
   var state = { from:'Clinton Township, MI 48038', to:'', size:null, access:'ground', pack:'none', heavy:[], date:'' };
 
+  /* People write the same town five ways. Normalise before matching, or
+     "Clinton Twp" and "St. Clair Shores" miss and the caller falls back
+     to a local price for a cross-country move. Shared with suggest(), so
+     what the dropdown offers and what find() resolves can never disagree. */
+  function norm(v){
+    return String(v).toLowerCase()
+      .replace(/[.,]/g, ' ')
+      .replace(/\btwp\b|\btownship\b/g, 'township')
+      .replace(/\bmt\b|\bmount\b/g, 'mount')
+      .replace(/\bst\b|\bsaint\b/g, 'st')
+      .replace(/\bhts\b|\bheights\b/g, 'heights')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  /* Ranked matches for the dropdown. A town the visitor is part-way through
+     typing should come above one that merely contains those letters, so
+     "roc" offers Rochester before Harper Woods never appears at all. */
+  function suggest(q, limit){
+    var k = norm(q || '');
+    var keys = Object.keys(PLACES);
+    if(!k) return keys.slice(0, limit || 8);
+    var zip = k.match(/\b(\d{3,5})\b/);
+    var scored = [];
+    for(var i=0;i<keys.length;i++){
+      var n = norm(keys[i]), s = -1;
+      if(n.indexOf(k) === 0) s = 0;                               // starts with it
+      else if(n.indexOf(' ' + k) > -1) s = 1;                     // a later word starts with it
+      else if(n.indexOf(k) > -1) s = 2;                           // somewhere inside
+      else if(zip && keys[i].indexOf(zip[1]) > -1) s = 3;         // the ZIP they typed
+      if(s > -1) scored.push([s, keys[i]]);
+    }
+    scored.sort(function(a,b){ return a[0] - b[0] || a[1].localeCompare(b[1]); });
+    return scored.slice(0, limit || 8).map(function(x){ return x[1]; });
+  }
+
   function find(q){
     if(!q) return null;
     var keys = Object.keys(PLACES);
-
-    /* People write the same town five ways. Normalise before matching, or
-       "Clinton Twp" and "St. Clair Shores" miss and the caller falls back
-       to a local price for a cross-country move. */
-    function norm(v){
-      return String(v).toLowerCase()
-        .replace(/[.,]/g, ' ')
-        .replace(/\btwp\b|\btownship\b/g, 'township')
-        .replace(/\bmt\b|\bmount\b/g, 'mount')
-        .replace(/\bst\b|\bsaint\b/g, 'st')
-        .replace(/\bhts\b|\bheights\b/g, 'heights')
-        .replace(/\s+/g, ' ').trim();
-    }
     var k = norm(q);
     if(!k) return null;
 
@@ -1534,7 +1727,7 @@ var NM = (function () {
   }
 
   return { RATES:RATES, sayUnpriceable:sayUnpriceable, SIZES:SIZES, ACCESS:ACCESS, PACK:PACK, HEAVY:HEAVY,
-           PLACES:PLACES, state:state, find:find, miles:miles, quote:quote, money:money };
+           PLACES:PLACES, state:state, find:find, suggest:suggest, miles:miles, quote:quote, money:money };
 })();
 
 /* This design wraps its whole script in an IIFE, so `var NM` above is local to
@@ -1612,8 +1805,6 @@ window.NM = NM;
   /* ---- UI wiring ------------------------------------------------ */
   var S = NM.state;
 
-  var dl = document.getElementById('placeList');
-  dl.innerHTML = Object.keys(NM.PLACES).map(function(n){ return '<option value="' + n + '">'; }).join('');
 
   function build(holder, items, name, type){
     var el = document.getElementById(holder);
@@ -1628,18 +1819,102 @@ window.NM = NM;
     };
   }
 
-  function echo(inputId, noteId, key){
-    var input = document.getElementById(inputId), note = document.getElementById(noteId);
+  /* A styled listbox rather than <datalist>. Browsers render datalist their
+     own way, some match only from the first letter, and none of it can be
+     styled or driven from the keyboard predictably, which is what made this
+     field feel unlike every other address box people use. */
+  function combo(inputId, listId, noteId, key){
+    var input = document.getElementById(inputId);
+    var list  = document.getElementById(listId);
+    var note  = document.getElementById(noteId);
+    var items = [], active = -1, shut = false;
+
+    function close(){
+      list.hidden = true; list.innerHTML = ''; items = []; active = -1;
+      input.setAttribute('aria-expanded','false');
+      input.removeAttribute('aria-activedescendant');
+    }
+
+    function mark(i){
+      active = i;
+      for(var n=0;n<list.children.length;n++){
+        var on = n === i;
+        list.children[n].setAttribute('aria-selected', on ? 'true' : 'false');
+        if(on){
+          input.setAttribute('aria-activedescendant', list.children[n].id);
+          /* Keep the highlighted row in view when arrowing past the fold,
+             or the keyboard and the eye end up on different options. */
+          var li = list.children[n], top = li.offsetTop, bot = top + li.offsetHeight;
+          if(top < list.scrollTop) list.scrollTop = top;
+          else if(bot > list.scrollTop + list.clientHeight) list.scrollTop = bot - list.clientHeight;
+        }
+      }
+      if(i < 0) input.removeAttribute('aria-activedescendant');
+    }
+
+    function open(){
+      if(shut) return;
+      items = NM.suggest(input.value, 8);
+      /* One suggestion that is already exactly what they typed is noise. */
+      if(items.length === 1 && items[0] === input.value){ close(); return; }
+      if(!items.length){ close(); return; }
+      list.innerHTML = items.map(function(name, n){
+        var q = input.value.trim(), at = q ? name.toLowerCase().indexOf(q.toLowerCase()) : -1;
+        var label = at > -1
+          ? esc(name.slice(0,at)) + '<b>' + esc(name.slice(at, at + q.length)) + '</b>' + esc(name.slice(at + q.length))
+          : esc(name);
+        return '<li id="' + listId + '-o' + n + '" role="option" aria-selected="false">' +
+               '<svg class="pin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+               'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+               '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
+               '<span>' + label + '</span></li>';
+      }).join('');
+      list.hidden = false;
+      input.setAttribute('aria-expanded','true');
+      mark(-1);
+    }
+
+    function esc(s){
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
     function sync(){
       S[key] = input.value;
       var hit = NM.find(input.value);
       if(!input.value){ note.textContent = ''; note.className = 'ok'; }
-      else if(hit){ note.textContent = hit; note.className = 'ok'; }
+      /* Repeating back a name they already typed in full tells them nothing.
+         Say something only when we resolved it to a different entry, or when
+         we could not resolve it at all. */
+      else if(hit && hit === input.value){ note.textContent = ''; note.className = 'ok'; }
+      else if(hit){ note.textContent = 'Using ' + hit; note.className = 'ok'; }
       else { note.textContent = 'We do not have that one on file. Try a nearby city or a ZIP.'; note.className = 'no'; }
       render();
     }
-    input.addEventListener('input', sync);
-    input.addEventListener('change', sync);
+
+    function choose(i){
+      if(i < 0 || i >= items.length) return;
+      input.value = items[i];
+      shut = true; close(); sync();
+      /* Let the blur that follows a click settle before the field may reopen. */
+      setTimeout(function(){ shut = false; }, 0);
+    }
+
+    input.addEventListener('input', function(){ shut = false; sync(); open(); });
+    input.addEventListener('focus', function(){ if(input.value) open(); });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowDown'){ e.preventDefault(); if(list.hidden) open(); mark(active + 1 >= items.length ? 0 : active + 1); }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); if(list.hidden) open(); mark(active - 1 < 0 ? items.length - 1 : active - 1); }
+      else if(e.key === 'Enter'){ if(!list.hidden && active > -1){ e.preventDefault(); choose(active); } else { close(); } }
+      else if(e.key === 'Escape'){ if(!list.hidden){ e.stopPropagation(); } shut = true; close(); setTimeout(function(){ shut = false; }, 0); }
+      else if(e.key === 'Tab'){ close(); }
+    });
+    list.addEventListener('mousedown', function(e){
+      /* mousedown, not click: the input's blur would close the list first. */
+      var li = e.target.closest('li'); if(!li) return;
+      e.preventDefault();
+      choose([].indexOf.call(list.children, li));
+    });
+    input.addEventListener('blur', function(){ setTimeout(close, 120); });
     sync();
   }
 
@@ -1693,8 +1968,8 @@ window.NM = NM;
   build('optAccess', NM.ACCESS, 'access', 'radio');
   build('optPack',   NM.PACK,   'pack',   'radio');
   build('optHeavy',  NM.HEAVY,  'heavy',  'checkbox');
-  echo('inFrom', 'okFrom', 'from');
-  echo('inTo',   'okTo',   'to');
+  combo('inFrom', 'listFrom', 'okFrom', 'from');
+  combo('inTo',   'listTo',   'okTo',   'to');
   document.getElementById('inDate').addEventListener('change', function(e){ S.date = e.target.value; render(); });
   render();
 

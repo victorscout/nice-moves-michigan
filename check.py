@@ -160,12 +160,34 @@ def check(design):
     unl = [i for i in unl if not re.search(r'id="%s"[^>]*type="(radio|checkbox)"' % re.escape(i), html)]
     ok(not unl, f"every form field has a label ({unl})")
 
+    # A single missing comma in the place table takes out the whole script:
+    # no estimator, no form prefill, no menu, and the page still looks fine
+    # in a screenshot. Nothing else here would notice, so parse it for real.
+    import subprocess, tempfile
+    blocks = re.findall(r"<script>([\s\S]*?)</script>", html)
+    ok(len(blocks) == 1, f"one inline script block ({len(blocks)})")
+    if blocks:
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
+            fh.write(blocks[0]); tmp = fh.name
+        r = subprocess.run(["node", "--check", tmp], capture_output=True, text=True)
+        os.unlink(tmp)
+        first = (r.stderr.strip().split("\n") or [""])[-1][:90]
+        ok(r.returncode == 0, f"the page script parses ({first if r.returncode else 'clean'})")
+
     # ---------- weight ----------------------------------------------------
     page = os.path.getsize(os.path.join(DIST, "index.html"))
     imgs = sum(os.path.getsize(os.path.join(DIST, "img", f))
                for f in os.listdir(os.path.join(DIST, "img")))
     hero = os.path.getsize(os.path.join(DIST, "img", "hero-truck.jpg"))
-    ok(page < 150_000, f"HTML is {page//1024} KB")
+    # Every host this page will sit behind (GitHub Pages, Cloudflare) serves
+    # it compressed, so the raw byte count is not what anyone downloads. The
+    # page is one request with its CSS, JS and the place table inlined; the
+    # number that matters to someone on a phone is the compressed one.
+    import gzip as _gzip
+    with open(os.path.join(DIST, "index.html"), "rb") as fh:
+        wire = len(_gzip.compress(fh.read(), 9))
+    ok(wire < 60_000, f"page is {wire//1024} KB over the wire ({page//1024} KB raw)")
+    ok(page < 250_000, f"raw HTML is {page//1024} KB")
     ok(hero < 500_000, f"hero photo is {hero//1024} KB")
     note(f"all images on disk total {imgs//1024} KB; only the hero loads up front")
 

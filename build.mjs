@@ -441,7 +441,15 @@ page = page.replace("</script>", `
     var bits = [];
     if (S.size)   bits.push('Size: ' + labelOf(NM.SIZES, S.size));
     if (S.access) bits.push('Access: ' + labelOf(NM.ACCESS, S.access));
-    if (S.pack)   bits.push('Packing: ' + labelOf(NM.PACK, S.pack));
+    /* The radio labels answer "do you want us to pack?" in the customer's
+       voice, so "No, we will pack" means the customer is packing. Reused
+       as-is in this summary it reads to whoever quotes the job as though
+       Nice Moves is packing, which is the opposite. Say it from the
+       office's side instead. Keep the ids in step with NM.PACK. */
+    var PACK_FOR_OFFICE = {
+      none: 'Customer packs', part: 'We pack the kitchen', all: 'We pack everything'
+    };
+    if (S.pack)   bits.push('Packing: ' + (PACK_FOR_OFFICE[S.pack] || labelOf(NM.PACK, S.pack)));
     if (S.heavy && S.heavy.length)
       bits.push('Heavy: ' + S.heavy.map(function(h){ return labelOf(NM.HEAVY, h); }).join(', '));
     var q = NM.quote();

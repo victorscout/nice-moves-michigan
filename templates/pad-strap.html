@@ -69,7 +69,7 @@ h3.sub{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inh
 
 p{margin:0 0 1.05em}
 .lede{font-size:clamp(1.08rem,1.6vw,1.3rem);line-height:1.52;color:var(--fg-2);max-width:54ch}
-.pad .lede{color:var(--on-pad-2)}
+.pad .lede,.hero .lede{color:var(--on-pad-2)}
 .n{font-variant-numeric:tabular-nums}
 .strap-btn{--tack:rgba(20,23,26,.4);display:inline-flex;align-items:center;justify-content:center;gap:.8em;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104,"wght" 700;font-size:1.02rem;background:var(--strap);color:#14171A;border:0;padding:1em 1.6em 1em 2.3em;border-radius:3px;text-decoration:none;cursor:pointer;position:relative;min-height:52px;box-shadow:inset 0 -3px 0 rgba(20,23,26,.24),var(--lift);transition:background-color .22s var(--ease),box-shadow .32s var(--ease),transform .32s var(--ease)}
 .strap-btn::before{content:"";position:absolute;left:.85em;top:.72em;bottom:.72em;width:4px;border-radius:2px;background:repeating-linear-gradient(to bottom,var(--tack) 0 4px,transparent 4px 8px);transition:top .32s var(--ease),bottom .32s var(--ease)}
@@ -169,7 +169,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .opts input:checked + span{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
 :root[data-theme="dark"] .opts input:checked + span{background:var(--binding);color:#14171A;border-color:var(--binding)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opts input:checked + span{background:var(--binding);color:#14171A;border-color:var(--binding)}}
-.est-out{position:sticky;top:94px;background:var(--pad);color:var(--on-pad);border-radius:5px;padding:clamp(24px,3vw,32px);box-shadow:var(--lift-2)}
+.est-out{background:var(--pad);color:var(--on-pad);border-radius:5px;padding:clamp(24px,3vw,32px);box-shadow:var(--lift-2)}
 .est-out .label{font-size:.95rem;color:var(--on-pad-2);margin:0 0 10px}
 .est-range{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 118,"wght" 800;font-size:clamp(2.2rem,4.4vw,3.2rem);letter-spacing:-.05em;line-height:.92;font-variant-numeric:tabular-nums;display:block}
 .est-sub{margin:14px 0 0;font-size:.97rem;color:var(--on-pad-2)}
@@ -493,7 +493,7 @@ p,li,dd,figcaption,.lede,.hint,.why{text-wrap:pretty}
 /* rate card: crew size readable at a glance, price as the hero, label in ink */
 .rate h3,.tariff tbody th{color:var(--fg,inherit);font-weight:600}
 .rate .crew,.tariff .crew{display:block;margin-bottom:12px;opacity:.55}
-.rate .amount .per,.tariff .amt .per{margin-left:.38em;opacity:.72}
+.rate .amount .per,.tariff .amt .per{margin-left:.38em;opacity:.86}
 .rate p,.tariff td.note{max-width:34ch}
 .included-head{
   margin:34px 0 0;padding-top:26px;border-top:1px solid var(--line,currentColor);
@@ -516,7 +516,7 @@ p,li,dd,figcaption,.lede,.hint,.why{text-wrap:pretty}
 .vs tbody tr:last-child td.us{
   box-shadow:inset 1px 0 0 var(--line,transparent), inset -1px 0 0 var(--line,transparent), inset 0 -1px 0 var(--line,transparent);
 }
-.vs td:not(.us){opacity:.82}
+.vs td:not(.us){color:var(--fg-2)}
 
 /* the checklist is a checklist: tickable, keyboard reachable, with feedback */
 .check li::before{display:none !important}
@@ -583,7 +583,7 @@ p,li,dd,figcaption,.lede,.hint,.why{text-wrap:pretty}
 .stops{
   margin-top:11px !important;font-size:.92rem;line-height:1.5;
   padding-left:13px;border-left:2px solid currentColor;
-  opacity:.72;
+  opacity:.92;
 }
 .stops b{font-weight:600;opacity:.92;margin-right:.45em}
 
@@ -642,6 +642,41 @@ nav.main.open{overscroll-behavior:contain}
 .social a:not([aria-disabled]){opacity:1}
 .foot .social a[aria-disabled="true"]{opacity:.5;pointer-events:none;cursor:default}
 .foot .social a:not([aria-disabled]){opacity:1}
+
+/* ---- scroll feel, header reach, table measure ------------------------- */
+
+/* The estimate panel is ~800px tall. Pinned at top:94px it needs ~915px of
+   viewport; below that its own bottom sits off-screen for as long as it is
+   stuck, so the reader scrolls and the figure they are chasing never arrives.
+   Stick it only where it fits whole, and let it scroll with the page
+   otherwise. Don't swap this for a max-height with its own scrollbar: a
+   nested scroller inside a page scroller is the worse of the two. */
+@media (min-width:1081px) and (min-height:940px){
+  .est-out{position:sticky;top:94px}
+}
+
+.topline-social{display:inline-flex;align-items:center;gap:14px;margin-left:auto}
+.topline-social a{color:var(--on-pad-2);min-height:24px;min-width:24px;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:color .2s var(--ease)}
+.topline-social a:hover{color:var(--binding);text-decoration:none}
+.topline-social a:focus-visible{outline:2px solid var(--binding);outline-offset:3px;border-radius:3px}
+@media (max-width:760px){
+  .topline-social{margin-left:0}
+}
+
+/* Fixed layout so the four columns stay the same width whatever lands in
+   them. Auto layout sized them from their longest cell, which left the
+   label column narrow, the last column wide, and the whole table ragged
+   against the prose above it. */
+.vs{table-layout:fixed;max-width:1040px}
+.vs th:first-child{width:23%}
+.vs th:not(:first-child){width:25.6%}
+.vs th,.vs td{padding-right:22px}
+.vs td.us,.vs thead th.us{padding-left:18px}
+@media (max-width:720px){
+  .vs{table-layout:auto;max-width:none}
+}
 </style>
 
 <a class="skip" href="#top"><span>Skip to the main content</span></a>
@@ -649,7 +684,14 @@ nav.main.open{overscroll-behavior:contain}
   <div class="wrap">
     <a href="tel:{{phone_e164}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>{{phone_display}}</a>
     <span>Call or text, any hour</span>
+    <a class="hide-s" href="mailto:{{email}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6 9-6"/></svg>{{email}}</a>
     <span class="hide-s">Clinton Township, Michigan</span>
+    <span class="topline-social">
+      <a data-social="google" {{social:google}} aria-label="Nice Moves Michigan on Google"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11v2.9h4.1a3.6 3.6 0 0 1-1.5 2.3l2.4 1.9c1.4-1.3 2.2-3.2 2.2-5.5 0-.5 0-1-.1-1.5z"/><path d="M12 20c2 0 3.7-.7 4.9-1.8l-2.4-1.9c-.7.5-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1l-2.5 1.9A8 8 0 0 0 12 20z"/><path d="M7.8 13.9a4.8 4.8 0 0 1 0-3.1L5.3 8.9a8 8 0 0 0 0 7.2z"/><path d="M12 7.6c1.1 0 2 .4 2.8 1.1l2.1-2.1A8 8 0 0 0 5.3 8.9l2.5 1.9c.6-1.8 2.3-3.2 4.2-3.2z"/></svg></a>
+      <a data-social="facebook" {{social:facebook}} aria-label="Nice Moves Michigan on Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+      <a data-social="instagram" {{social:instagram}} aria-label="Nice Moves Michigan on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a data-social="yelp" {{social:yelp}} aria-label="Nice Moves Michigan on Yelp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3v8.3l-3.6-6A10 10 0 0 1 11 3zM5.7 7.2 9.9 13 4.2 11A10 10 0 0 1 5.7 7.2zM4.1 13.6l5.6-1-3.4 5.2a10 10 0 0 1-2.2-4.2zM8.4 19.3l3.2-5.1V21a10 10 0 0 1-3.2-1.7zM13.3 21v-7.6l4.4 4.8A10 10 0 0 1 13.3 21zM19 16.8l-4.5-3.9 6 .6a10 10 0 0 1-1.5 3.3z"/></svg></a>
+    </span>
   </div>
 </div>
 

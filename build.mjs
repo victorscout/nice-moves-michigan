@@ -209,21 +209,23 @@ const values = {
    because "USDOT ____  Licensed for interstate work" reads as a licence the
    business does not have. Fill the field in the editor and the block returns
    by itself. Several names means every one has to be filled. */
-function dropUnfilled(src) {
-  const empty = (n) => {
+function dropUnfilled(src, attr = "data-needs", isEmpty = null) {
+  const empty = isEmpty || ((n) => {
     const v = values[n];
     return v === "" || v === null || v === undefined;
-  };
+  });
   let out = src;
   for (let guard = 0; ; guard++) {
-    if (guard > 400) die("data-needs: ran away, most likely an unclosed tag");
-    const m = /<([a-z]+)\b[^>]*?\sdata-needs="([^"]*)"[^>]*>/i.exec(out);
+    if (guard > 400) die(`${attr}: ran away, most likely an unclosed tag`);
+    const m = new RegExp(`<([a-z]+)\\b[^>]*?\\s${attr}="([^"]*)"[^>]*>`, "i").exec(out);
     if (!m) return out;
     const [full, tag, list] = m;
     const names = list.trim().split(/\s+/).filter(Boolean);
-    const bad = names.filter((n) => !(n in values));
-    if (bad.length) die(`data-needs asks for fields site.json does not have: ${bad.join(", ")}`);
-    if (full.endsWith("/>")) die(`data-needs on a self-closing <${tag}> has nothing to remove`);
+    if (attr === "data-needs") {
+      const bad = names.filter((n) => !(n in values));
+      if (bad.length) die(`data-needs asks for fields site.json does not have: ${bad.join(", ")}`);
+    }
+    if (full.endsWith("/>")) die(`${attr} on a self-closing <${tag}> has nothing to remove`);
 
     if (names.some(empty)) {
       const token = new RegExp(`<${tag}\\b|</${tag}>`, "gi");
@@ -233,16 +235,25 @@ function dropUnfilled(src) {
         if (hit[0][1] === "/") { if (--depth === 0) { end = hit.index + hit[0].length; break; } }
         else depth++;
       }
-      if (end < 0) die(`data-needs on <${tag}> never closes`);
+      if (end < 0) die(`${attr} on <${tag}> never closes`);
       out = out.slice(0, m.index) + out.slice(end);
     } else {
       out = out.slice(0, m.index) +
-            full.replace(/\s*data-needs="[^"]*"/, "") +
+            full.replace(new RegExp(`\\s*${attr}="[^"]*"`), "") +
             out.slice(m.index + full.length);
     }
   }
 }
-const tplReady = dropUnfilled(tpl);
+/* A header chip marked data-social="google" is removed until that profile is
+   ticked live in the editor. The footer can afford to list a profile that is
+   not up yet, next to a line saying so; the header cannot, because five
+   href="#" chips next to the phone number read as a broken site. Tick it live
+   and the chip appears in the header by itself. */
+const tplReady = dropUnfilled(
+  dropUnfilled(tpl),
+  "data-social",
+  (key) => !(social[key] && social[key].live && social[key].url),
+);
 
 // ------------------------------------------------------------ substitution
 const missing = [];

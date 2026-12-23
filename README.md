@@ -16,129 +16,64 @@ dist/                 what gets served. Generated — never edit, never commit.
 
 ---
 
-## Before anything else: two lines to change
+## Where it lives
 
-In `content/site.json`:
-
-```json
-"url":   "https://nicemovesmichigan.com",
-"email": "Nicemoves25@gmail.com",
-```
-
-The URL is a placeholder for a domain nobody owns yet; the email is Carlos's real one. The URL feeds the
-sitemap, the canonical tag and the Google listing data, so a wrong one
-quietly costs search ranking. Set the email in step 2 below, once the
-mailbox actually exists.
-
----
-
-## Putting it live
-
-The order matters more than it looks. Done in the wrong one you publish a
-site with a dead form, an email address that bounces, and missing carrier
-numbers, and you cannot take those back from anyone who saw them.
-
-**1. Buy the domain.** [Cloudflare Registrar](https://dash.cloudflare.com)
-sells at cost with free WHOIS privacy and no renewal price jump. Porkbun is
-the good alternative.
-
-**2. Email (optional for now).** The site uses Carlos's Gmail, Nicemoves25@gmail.com, which works as it is. If he later wants an address on the domain: Google Workspace or
-Fastmail. Add the SPF, DKIM and DMARC records they give you at the same time.
-Skip those three and the quotes this business sends will land in Gmail's spam
-folder, which is a slow and invisible way to lose work. Then set
-`business.email` in `content/site.json` to the address you just created.
-
-**3. Put this folder in a GitHub repository.** Private is fine.
-
-```bash
-git init && git add . && git commit -m "Website"
-gh repo create nice-moves-michigan --private --source=. --push
-```
-
-**4. Connect Cloudflare Pages.** Workers & Pages → Create → Pages → Connect to
-Git. Then:
-
-| Setting | Value |
+| Piece | Where |
 | --- | --- |
-| Framework preset | None |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
+| Domain | `nicemovesmichigan.com`, bought through Netlify on Dec 23 2026 ($14.82 first year, auto-renews at $18.03/year). `www` redirects to the bare domain on its own. |
+| Hosting | Netlify project `nice-moves-michigan` (also at `nice-moves-michigan.netlify.app`). Builds `npm run build` into `dist` on every push to `main`. |
+| Code | GitHub `victorscout/nice-moves-michigan` (public; it holds nothing private). |
+| Quote form | Netlify Forms, form name `quote`. Each request emails Nicemoves25@gmail.com. |
+| Editor | pagescms.org, reading `.pages.yml`. |
 
-You get a `*.pages.dev` address. **Turn on build notifications now** (the
-project's Settings → Builds → Notifications), because from here on a bad
-edit in the editor shows the owner a green "Saved" while the deploy quietly
-fails and the old page stays up.
+Netlify injects a small comment and a script into the served page on the
+free plan; that is why the live HTML never matches `dist/` byte for byte.
 
-**5. Wire the form and send a real test lead** at that `*.pages.dev` address,
-not on the live domain. Sign up at [formspree.io](https://formspree.io),
-paste the endpoint into `forms.endpoint`, submit the form once, and confirm
-the email arrives at the mailbox from step 2. Formspree verifies that address
-on the first send, which is why the mailbox has to exist first.
+## Quote requests and the spam folder
 
-**6. Fill in the carrier numbers.** USDOT and MC, through the editor. The
-site advertises moves to six states, and a household goods carrier
-advertising interstate work is required to show its USDOT number. Do this
-before the domain is pointing at anything, not after.
+`forms.netlify` is `true` in `content/site.json`, so the build marks the form
+for Netlify, adds the hidden `form-name` and calculator-summary fields Netlify
+needs to see at publish time, and posts to `/`. The build refuses to publish
+an indexable site whose form sends nowhere.
 
-**7. Now point the domain at it.** Pages → your project → Custom domains. Add
-**both** `nicemovesmichigan.com` and `www.nicemovesmichigan.com`, then add a Redirect
-Rule on the zone sending `www` to the bare domain with a 301. Without the
-`www` entry, anyone who types it gets nothing; with both and no redirect, you
-have the same site on two addresses competing with each other in search.
+**Check the spam folder.** Netlify's spam filter can catch a real customer,
+and a request it flags does **not** email anyone. Look under Netlify → the
+project → Forms → `quote` → spam about once a week, and mark anything real as
+not spam.
 
-**8. Tell Google it exists.** Add the domain in
-[Search Console](https://search.google.com/search-console), submit
-`sitemap.xml`, and check the structured data is read without errors.
+To send leads elsewhere instead, untick Netlify forms in the editor and paste
+an endpoint (Formspree, Basin, Web3Forms) into `forms.endpoint`. The build
+stops if both are set.
 
-**9. Claim the Google Business Profile.** This outranks everything else here
-for a local mover, and it takes days to verify, so start it as early as you
-can even though it finishes last.
+## Still to do after launch
 
-> **Check the address first.** The site carries `21366 Hall Rd, Unit 4166`.
-> If that unit is a mailbox at a shipping store rather than a yard with
-> trucks and a sign, do **not** list it as a storefront: Google does not
-> allow mailbox addresses as business locations, movers are a category it
-> scrutinizes hard, and a suspension takes weeks to appeal. In that case set
-> the profile up as a service-area business with the address hidden. Either
-> way the registered business name has to match the name on the listing.
+1. **Carrier numbers.** USDOT and MC, through the editor. The site advertises
+   moves to six states, and a household goods carrier advertising interstate
+   work has to show its USDOT number.
+2. **Search Console.** Add the domain at
+   [search.google.com/search-console](https://search.google.com/search-console)
+   and submit `sitemap.xml`.
+3. **Google Business Profile.** This outranks everything else for a local
+   mover and takes days to verify.
 
-**10. Hand it over.** Add the owner as a repo collaborator and point him at
-pagescms.org.
-
-
-## Making the form send
-
-**Do this before you go live.** Out of the box the quote form validates and
-shows a success panel but posts nowhere, and the build prints a warning
-saying so. A form that looks like it worked and quietly drops the lead is
-worse than no form.
-
-1. Sign up at [formspree.io](https://formspree.io), create a form, and copy
-   the endpoint. It looks like `https://formspree.io/f/abcdwxyz`.
-2. Paste it into `forms.endpoint` in `content/site.json` (it is a box in the
-   editor too, so the owner can change where leads go without you).
-3. Submit the form once on the live site to confirm the first email arrives.
-   Formspree asks you to verify the destination address on the first send.
-
-Free covers 50 submissions a month, which is plenty for a mover. Basin and
-Web3Forms work identically if you prefer one of those.
-
-The build then does the rest: it names each field so the email reads "Moving
-from: Sterling Heights" rather than "qfrom", renames the honeypot to the
-`_gotcha` field spam filters expect, sets a subject line, and swaps the demo
-wording for a real confirmation. If the send fails the panel says so and
-gives the visitor the phone number, rather than pretending it worked.
-
-Want the leads to go somewhere other than email, or no third party in the
-middle? That is a Cloudflare Pages Function posting to Resend or Postmark,
-about thirty lines, and `forms.endpoint` points at it instead.
+   > **Check the address first.** The site carries `21366 Hall Rd, Unit 4166`.
+   > If that unit is a mailbox at a shipping store rather than a yard with
+   > trucks and a sign, do **not** list it as a storefront: Google does not
+   > allow mailbox addresses as business locations and a suspension takes
+   > weeks to appeal. Set the profile up as a service-area business with the
+   > address hidden. The registered business name has to match the listing.
+4. **Hand it over.** Add Carlos as a repo collaborator and point him at
+   pagescms.org.
+5. **Email on the domain (optional).** Gmail works. If he later wants an
+   address on the domain, use Google Workspace or Fastmail and add their SPF,
+   DKIM and DMARC records in Netlify DNS, or his quotes land in spam.
 
 ## Giving the owner the editor
 
 Go to **[pagescms.org](https://pagescms.org)**, sign in with GitHub, grant it
 access to this one repository, and open it. It reads `.pages.yml` and shows
 labeled boxes — "Two movers and a truck, per hour", "USDOT number", "Review
-1: what they said". Saving commits to the repo, Cloudflare rebuilds, and the
+1: what they said". Saving commits to the repo, Netlify rebuilds, and the
 change is live in about a minute.
 
 Nothing to install, nothing to host, no cost.
@@ -183,8 +118,8 @@ Every box is validated. Clearing a rate, breaking the phone format, ticking
 a profile live without a proper link, deleting a photograph the page uses,
 or leaving a photo without a description all stop the build with a message
 naming the box in the words the editor uses. A stopped build leaves the
-previous site up, untouched. That is why the build notifications in step 4
-matter: without them a failed deploy is silent.
+previous site up, untouched. Turn on failed-deploy email notifications in Netlify (the project →
+Notifications): without them a failed deploy is silent.
 
 ---
 

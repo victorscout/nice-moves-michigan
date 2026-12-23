@@ -253,9 +253,18 @@ section{padding:clamp(56px,8vw,104px) 0}
    the orange bands cut straight through the sentence a reader needs. */
 .slot::before{
   content:"";position:absolute;inset:0;border-radius:3px;
-  background:var(--canvas-2);opacity:.72;
+  background:var(--canvas-2);opacity:.48;
 }
+/* The note sits on its own solid chip rather than washing out the whole
+   tile. That way the straps stay legible as branding and the sentence the
+   owner has to act on keeps full contrast against a flat colour, instead of
+   both being dimmed until neither reads. */
 .slot > *{position:relative}
+.slot span{
+  background:var(--canvas-2);
+  padding:11px 15px;border-radius:4px;
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--fg) 9%, transparent);
+}
 :root[data-theme="dark"] .slot,
 :root[data-theme="dark"] .slot::before{background-color:var(--canvas-2)}
 .slot span{font-size:.84rem;color:var(--fg-2);line-height:1.45;max-width:24ch}

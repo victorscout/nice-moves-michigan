@@ -1604,6 +1604,21 @@ var NM = (function () {
         ? 'We could not place where you are moving from. Try the town name, or a ZIP code.'
         : 'We could not place where you are moving to. Try the town name, or a ZIP code. If it is out of state, call us and we will price it by hand.';
     }
+    /* Don't delete this. render() returns here without reaching the code that
+       paints the trip row, line items and meta row, so whatever the last
+       priceable town produced is still on screen. Leaving it there shows a
+       customer a distance and a long-distance label next to "we do not have
+       that one on file". Each design names these parts differently, hence the
+       list. */
+    ['trip', 'estTrip', 'tripRow', 'estMeta', 'peak', 'estPeak', 'peakNote']
+      .forEach(function(id){
+        var el = document.getElementById(id);
+        if(el){ el.hidden = true; el.classList.remove('on'); }
+      });
+    var metaRow = document.querySelector('.est-meta');
+    if(metaRow){ metaRow.hidden = true; }
+    var lines = document.getElementById('estLines');
+    if(lines){ lines.innerHTML = ''; }
   }
 
   return { RATES:RATES, sayUnpriceable:sayUnpriceable, SIZES:SIZES, ACCESS:ACCESS, PACK:PACK, HEAVY:HEAVY,

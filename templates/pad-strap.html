@@ -1440,6 +1440,14 @@ var NM = (function () {
            PLACES:PLACES, state:state, find:find, miles:miles, quote:quote, money:money };
 })();
 
+/* This design wraps its whole script in an IIFE, so `var NM` above is local to
+   that closure, unlike the other three designs where it lands on window. The
+   build appends a separate block that carries the calculator's answers into
+   the quote form, and it gives up when window.NM is missing. Delete this line
+   and that carry-over silently stops: the form still submits, just without
+   where they are moving from, to, the size, or the figure they were shown. */
+window.NM = NM;
+
 
   /* ---- a tiny critically-damped spring ---------------------------
      Re-targeting keeps the current value AND the current velocity, so

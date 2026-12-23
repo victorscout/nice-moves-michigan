@@ -222,6 +222,16 @@ def check(design):
     ok("data-needs" not in html,
        "no data-needs markers survive into the published page")
 
+    # The build appends a block that copies the calculator's answers into the
+    # quote form, and it bails out if window.NM is missing. A design whose
+    # script is wrapped in an IIFE keeps NM inside that closure, so the
+    # carry-over dies silently and the office gets a form with no context.
+    if "!window.NM" in html:
+        script = html[html.rfind("<script>"):]
+        wrapped = script[:60].lstrip("<script>\n").startswith("(function(")
+        ok(("window.NM =" in html) or ("window.NM=" in html) or not wrapped,
+           "the calculator is reachable by the form prefill (window.NM)")
+
     # the one that loses money if it is missed
     form = re.search(r'<form[^>]*id="(?:rqForm|quoteForm)"[^>]*>', html)
     ok(bool(form), "quote form present")

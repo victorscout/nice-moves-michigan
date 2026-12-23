@@ -166,6 +166,10 @@ for (const [key, entry] of Object.entries(social)) {
         `It has to start with https:// or it will not work.`);
 }
 
+if (!site.noindex && !forms.endpoint)
+  die(`The site is set to appear on Google, but the quote form has nowhere to send. ` +
+      `Set up the form (README, "Making the form send") before unticking "Keep out of Google".`);
+
 if (forms.endpoint && !forms.subject)
   die(`"Subject line on the email you receive" cannot be empty once a form endpoint is set.`);
 
@@ -182,9 +186,7 @@ const depositFlat = rates.deposit_type === "flat"
 const depositWords = rates.deposit_type === "flat"
   ? `$${depositFlat.toLocaleString("en-US")}` : `${rates.deposit_percent} percent`;
 
-const SOCIAL_NAMES = { google: "Google", yelp: "Yelp", facebook: "Facebook", instagram: "Instagram", bbb: "BBB" };
 const notLive = Object.keys(social).filter((k) => !(social[k].live && social[k].url));
-const andList = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
 
 /* Digits only, whatever the owner typed: the page prints "USDOT" itself, and
    Google's copy of the number has to match the page's. */
@@ -226,9 +228,7 @@ const values = {
   rates_are_estimates: rates.are_estimates ? "yes" : "",
   /* Replaces a sentence that told the customer which profile the owner
      ought to claim first. It disappears on its own once any profile is up. */
-  social_note:   notLive.length === Object.keys(social).length ? "We are setting these up now."
-                 : notLive.length ? `${andList(notLive.map((k) => SOCIAL_NAMES[k] || k))} ${notLive.length > 1 ? "are" : "is"} not set up yet.`
-                 : "",
+  social_note:   notLive.length === Object.keys(social).length ? "We are setting these up now." : "",
   rate_2:        rates.two_movers_hourly,
   rate_3:        rates.three_movers_hourly,
   rate_4:        rates.four_movers_hourly,
@@ -484,6 +484,7 @@ page = page.replace("</script>", `
   }
 
   function fill(){
+    if (!engaged) return;
     var S = NM.state;
     follow(document.getElementById('qfrom'), NM.find(S.from) || S.from);
     follow(document.getElementById('qto'), NM.find(S.to) || S.to);
@@ -535,6 +536,15 @@ page = page.replace("</script>", `
      causes (a suggestion picked from the list, a size button in the hero),
      which raise no input event. The submit listener is on document in the
      capture phase so it runs before the form's own handler reads the form. */
+  /* Nothing is carried until the visitor has actually used the calculator.
+     Its starting values (our own town as "from", ground floor, no packing)
+     are defaults, not answers, and arrived in the form as if they were. */
+  var engaged = false;
+  ['input', 'change', 'click'].forEach(function(type){
+    document.addEventListener(type, function(e){
+      if (e.target.closest && e.target.closest('#estimate, .sizepick')) engaged = true;
+    }, true);
+  });
   document.addEventListener('nm:change', fill);
   document.addEventListener('change', fill);
   document.addEventListener('submit', fill, true);
@@ -601,6 +611,8 @@ const jsonld = {
   }],
 };
 if (fields.usdot) jsonld.identifier = `USDOT ${fields.usdot}`;
+const sameAs = Object.values(social).filter((p) => p.live && p.url).map((p) => p.url);
+if (sameAs.length) jsonld.sameAs = sameAs;
 
 /* The FAQ answers already sit on the page as <details>/<summary>. Reading them
    back out of the finished body, rather than keeping a second copy here, is
@@ -727,7 +739,7 @@ Local moves charged by the hour; long-distance priced on distance and volume.
 - Four movers and a truck: $${r.four_movers_hourly} per hour
 - Minimum ${r.minimum_hours} hours, travel to you included
 - Deposit ${depositWords}, taken off the final bill
-- Long distance: $${r.long_distance_per_mile} a mile plus $${r.long_distance_per_cubic_foot} a cubic foot; between 100 and 200 miles the price blends from hourly to long distance
+- Long distance: $${r.long_distance_per_mile.toFixed(2)} a mile plus $${r.long_distance_per_cubic_foot.toFixed(2)} a cubic foot; between 100 and 200 miles the price blends from hourly to long distance
 - Included: truck, fuel, quilted pads, shrink wrap, straps, dollies, floor
   protection, beds dismantled and rebuilt, a written inventory signed at both ends
 

@@ -176,6 +176,40 @@ def check(design):
     if "nicemovesmi.com" in html:
         note("domain is still the placeholder nicemovesmi.com")
 
+    # A mistyped ARIA attribute fails silently: the browser ignores it and the
+    # control just has no name. aria-labeledby (one l) cost this page four
+    # accessible names before anyone noticed, so it is asserted by name.
+    misspelled = [a for a in ("aria-labeledby", "aria-describeby", "aria-lablledby",
+                              "aria-checked-by", "role=\"radiogroup\" aria-label=\"\"")
+                  if a in html]
+    ok(not misspelled, f"no misspelled ARIA attributes ({misspelled})")
+    for group in re.findall(r'<[^>]*role="radiogroup"[^>]*>', html):
+        named = 'aria-labelledby="' in group or 'aria-label="' in group
+        ok(named, f"every radiogroup has an accessible name ({group[:60]})")
+
+    # Without this the browser scrolls an anchor target flush to the viewport
+    # top, which on mobile puts the heading behind the sticky header.
+    ok("scroll-padding-top" in html,
+       "in-page jumps clear the sticky header (scroll-padding-top)")
+
+    # The FAQ answers are on the page; the schema is generated from them. If it
+    # is present it must parse and must not carry a half-filled answer.
+    faq = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    faq_blocks = []
+    for b in faq:
+        try:
+            faq_blocks.append(json.loads(b))
+        except Exception:
+            ok(False, "every ld+json block parses")
+    ok(len(faq_blocks) == len(faq), "every ld+json block parses")
+    fp = [b for b in faq_blocks if b.get("@type") == "FAQPage"]
+    if fp:
+        qs = fp[0].get("mainEntity", [])
+        ok(all(q.get("name") and q.get("acceptedAnswer", {}).get("text") for q in qs),
+           f"every FAQ entry has a question and an answer ({len(qs)})")
+        ok(not any("\xa0" in q["acceptedAnswer"]["text"] or "  " in q["acceptedAnswer"]["text"]
+                   for q in qs), "no FAQ answer carries a ruled blank")
+
     # the one that loses money if it is missed
     form = re.search(r'<form[^>]*id="(?:rqForm|quoteForm)"[^>]*>', html)
     ok(bool(form), "quote form present")

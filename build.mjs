@@ -434,7 +434,13 @@ const css      = page.slice(styleAt, styleEnd)
 const body     = page.slice(styleEnd, scriptAt);
 const script   = page.slice(scriptAt);
 
-const fontLinks = [...preamble.matchAll(/<link [^>]*>/g)].map((m) => m[0]).join("\n  ");
+let fontLinks = [...preamble.matchAll(/<link [^>]*>/g)].map((m) => m[0]).join("\n  ");
+/* The designs preconnect to fonts.gstatic.com (where the font files live) but
+   not to fonts.googleapis.com (where the render-blocking stylesheet lives), so
+   the first, blocking request still pays a full connection setup. */
+if (fontLinks.includes("fonts.googleapis.com") && !fontLinks.includes('preconnect" href="https://fonts.googleapis.com')) {
+  fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com">\n  ' + fontLinks;
+}
 const themeMatch = preamble.match(/<meta name="theme-color" content="([^"]+)">/);
 const themeColor = themeMatch ? themeMatch[1] : "#16181A";
 
@@ -473,11 +479,38 @@ const jsonld = {
 };
 if (fields.usdot) jsonld.identifier = `USDOT ${fields.usdot}`;
 
+/* The FAQ answers already sit on the page as <details>/<summary>. Reading them
+   back out of the finished body, rather than keeping a second copy here, is
+   what stops the structured data and the visible text drifting apart. An
+   answer still showing a ruled blank is left out: publishing "we reply within
+   [blank] hours" as a machine-readable fact is worse than publishing nothing.
+   Google stopped showing FAQ rich results for ordinary businesses, so this is
+   here to be read by assistants and answer engines, not for a snippet. */
+const faqEntries = [...body.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+  .map(([, q, a]) => {
+    const clean = (s) => s.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ").trim();
+    return { question: clean(q), answer: clean(a), incomplete: /class="blank"/.test(a) };
+  })
+  .filter((e) => e.question && e.answer && !e.incomplete);
+
+const faqLd = faqEntries.length ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqEntries.map((e) => ({
+    "@type": "Question",
+    name: e.question,
+    acceptedAnswer: { "@type": "Answer", text: e.answer },
+  })),
+} : null;
+
 /* JSON.stringify leaves "<" alone, so a value containing </script> would end
    the block early and spill the rest of the JSON into the page as markup.
    Escaping it keeps the JSON valid and the element closed. */
-const jsonldSafe = JSON.stringify(jsonld, null, 2)
+const ldSafe = (o) => JSON.stringify(o, null, 2)
   .replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+const jsonldSafe = ldSafe(jsonld);
+const faqSafe = faqLd ? ldSafe(faqLd) : null;
 
 const doc = `<!doctype html>
 <html lang="en">
@@ -496,9 +529,11 @@ const doc = `<!doctype html>
   <meta property="og:description" content="${esc(site.description)}">
   <meta property="og:url" content="${esc(url)}/">
   <meta property="og:image" content="${esc(url)}/${esc(photos.hero.file)}">
+  <meta property="og:image:alt" content="${esc(photos.hero.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   ${fontLinks}
-  <script type="application/ld+json">${jsonldSafe}</script>
+  <script type="application/ld+json">${jsonldSafe}</script>${faqSafe ? `
+  <script type="application/ld+json">${faqSafe}</script>` : ""}
   ${css}
 </head>
 <body>

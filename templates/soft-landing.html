@@ -116,7 +116,7 @@
   --sh-deep:0 3px 10px rgba(0,0,0,.50), 0 34px 70px -26px rgba(0,0,0,.80);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{
   margin:0;background:var(--ground);color:var(--ink);letter-spacing:0;
   font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
@@ -849,9 +849,9 @@ nav.main.open{overscroll-behavior:contain}
           </div>
           <datalist id="nmPlaces"></datalist>
         </div>
-        <div class="q"><h3 class="sub" id="q2">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labeledby="q2" id="optSize"></div></div>
-        <div class="q"><h3 class="sub" id="q3">Stairs or an elevator at either end?</h3><p class="why">This is the single biggest thing that moves a moving bill.</p><div class="opts" role="radiogroup" aria-labeledby="q3" id="optAccess"></div></div>
-        <div class="q"><h3 class="sub" id="q4">Do you want us to pack as well?</h3><div class="opts" role="radiogroup" aria-labeledby="q4" id="optPack"></div></div>
+        <div class="q"><h3 class="sub" id="q2">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labelledby="q2" id="optSize"></div></div>
+        <div class="q"><h3 class="sub" id="q3">Stairs or an elevator at either end?</h3><p class="why">This is the single biggest thing that moves a moving bill.</p><div class="opts" role="radiogroup" aria-labelledby="q3" id="optAccess"></div></div>
+        <div class="q"><h3 class="sub" id="q4">Do you want us to pack as well?</h3><div class="opts" role="radiogroup" aria-labelledby="q4" id="optPack"></div></div>
         <div class="q"><h3 class="sub" id="q5">Anything heavy? <span style="font-weight:400;color:var(--ink-2)">Tick all that apply</span></h3><div class="opts" id="optHeavy"></div></div>
         <div class="q"><h3 class="sub" id="q6">What date, if you know it? <span style="font-weight:400;color:var(--ink-2)">optional</span></h3><p class="why">Summer and the last days of a month are the busiest, and they cost more everywhere in this county.</p><div class="pf date-field"><label for="estDate">Move date</label><input id="estDate" type="date" autocomplete="off"></div></div>
       </div>
@@ -1033,7 +1033,7 @@ nav.main.open{overscroll-behavior:contain}
     <div class="sec-intro"><h2>Where we work</h2><p>Based on Hall Road. Most jobs are inside Macomb County, which is where we are quickest and cheapest.</p></div>
     <div class="area">
       <div class="map-frame">
-        <svg viewBox="0 0 520 400" role="img" aria-labeledby="mapT mapD">
+        <svg viewBox="0 0 520 400" role="img" aria-labelledby="mapT mapD">
           <title id="mapT">Nice Moves Michigan service area</title>
           <desc id="mapD">Macomb County is the dominant shape with Lake St Clair as open water to the south east. Clinton Township is marked as the base. Sterling Heights, Shelby Township, Macomb Township, Utica, Mount Clemens, Chesterfield, Warren and St Clair Shores are marked around it. Oakland and Wayne counties form a secondary area to the west.</desc>
           <rect width="520" height="400" rx="8" fill="var(--raised)"/>
@@ -1736,6 +1736,11 @@ var NM = (function () {
     if(nav.classList.contains('open')&&!nav.classList.contains('closing')){closeMenu();return;}
     clearTimeout(closeTimer);
     nav.classList.remove('closing');nav.classList.add('open');setMenu(true);
+  });
+  /* Escape closes it and hands focus back to the button, or a keyboard user is
+     left inside an open menu with nothing to return to. */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('open')){ closeMenu(); btn.focus(); }
   });
   nav.addEventListener('click',function(e){
     if(e.target.tagName==='A')closeMenu();

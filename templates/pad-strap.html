@@ -41,7 +41,7 @@
   --lift-2:0 3px 7px rgba(0,0,0,.5), 0 22px 46px -20px rgba(0,0,0,.8);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--page);color:var(--fg);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.62;letter-spacing:0;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--binding);color:#14171A}
 :root{caret-color:var(--strap);scrollbar-color:var(--line) transparent}
@@ -84,7 +84,7 @@ p{margin:0 0 1.05em}
 .pad .blank{border-bottom-color:var(--binding);color:var(--binding)}
 .topline{background:var(--pad-deep);color:var(--on-pad);font-size:.9rem}
 .topline .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:3px 30px;padding:10px 28px}
-.topline a{color:var(--binding);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:.45em}
+.topline a{color:var(--binding);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:.45em;min-height:24px}
 .topline a:hover{text-decoration:underline;text-underline-offset:4px}
 .topline span{color:var(--on-pad-2)}
 header.site{position:sticky;top:0;z-index:60;background:var(--page);transition:box-shadow .3s var(--ease)}
@@ -747,9 +747,9 @@ nav.main.open{overscroll-behavior:contain}
           <datalist id="placeList"></datalist>
           <p class="triprow" id="tripRow" hidden><span>Distance <b id="tripMiles"></b></span><span>Driving time <b id="tripTime"></b></span><span id="tripKind"></span></p>
         </div>
-        <div class="q"><h3 class="sub" id="q1">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labeledby="q1" id="optSize"></div></div>
-        <div class="q"><h3 class="sub" id="q3">Stairs or an elevator at either end?</h3><p class="why">This is the single biggest thing that moves a moving bill.</p><div class="opts" role="radiogroup" aria-labeledby="q3" id="optAccess"></div></div>
-        <div class="q"><h3 class="sub" id="q4">Do you want us to pack as well?</h3><div class="opts" role="radiogroup" aria-labeledby="q4" id="optPack"></div></div>
+        <div class="q"><h3 class="sub" id="q1">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labelledby="q1" id="optSize"></div></div>
+        <div class="q"><h3 class="sub" id="q3">Stairs or an elevator at either end?</h3><p class="why">This is the single biggest thing that moves a moving bill.</p><div class="opts" role="radiogroup" aria-labelledby="q3" id="optAccess"></div></div>
+        <div class="q"><h3 class="sub" id="q4">Do you want us to pack as well?</h3><div class="opts" role="radiogroup" aria-labelledby="q4" id="optPack"></div></div>
         <div class="q"><h3 class="sub" id="q5">Anything heavy? <span style="font-weight:400;color:var(--fg-2)">Tick all that apply</span></h3><div class="opts" id="optHeavy"></div></div>
         <div class="q">
           <h3 class="sub">When are you moving? <span style="font-weight:400;color:var(--fg-2)">Optional</span></h3>
@@ -931,7 +931,7 @@ nav.main.open{overscroll-behavior:contain}
   <div class="wrap">
     <div class="sec-intro"><h2>Where we work</h2><p>Based on Hall Road. Most jobs are inside Macomb County, which is where we are quickest and cheapest.</p></div>
     <div class="area">
-      <svg viewBox="0 0 520 400" role="img" aria-labeledby="mapT mapD">
+      <svg viewBox="0 0 520 400" role="img" aria-labelledby="mapT mapD">
         <title id="mapT">Nice Moves Michigan service area</title>
         <desc id="mapD">Macomb County is the dominant shape with Lake St Clair as open water to the south east. Clinton Township is marked as the base. Sterling Heights, Shelby Township, Macomb Township, Utica, Mount Clemens, Chesterfield, Warren and St Clair Shores are marked around it. Oakland and Wayne counties form a secondary area to the west.</desc>
         <rect width="520" height="400" fill="var(--panel)"/>
@@ -1603,13 +1603,21 @@ var NM = (function () {
   });
 
   var btn=document.getElementById('menuBtn'),nav=document.getElementById('mainnav'),hdr=document.getElementById('hdr');
-  btn.addEventListener('click',function(){
-    var open=nav.classList.toggle('open');
+  function setMenu(open){
+    nav.classList.toggle('open',open);
     btn.setAttribute('aria-expanded',String(open));
+    /* Keep the label with the state. Setting aria-expanded alone leaves a
+       screen reader announcing "Close menu" on a menu that is already shut. */
     btn.setAttribute('aria-label',open?'Close menu':'Open menu');
-  });
+  }
+  btn.addEventListener('click',function(){ setMenu(!nav.classList.contains('open')); });
   nav.addEventListener('click',function(e){
-    if(e.target.tagName==='A'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    if(e.target.tagName==='A'&&nav.classList.contains('open')){ setMenu(false); }
+  });
+  /* Escape closes it and hands focus back to the button, or a keyboard user is
+     left inside an open menu with nothing to return to. */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('open')){ setMenu(false); btn.focus(); }
   });
   var tick=false;
   addEventListener('scroll',function(){

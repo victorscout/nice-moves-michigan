@@ -52,7 +52,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{
   margin:0;background:var(--bg);color:var(--fg);
   font-family:"Public Sans",system-ui,-apple-system,sans-serif;
@@ -638,9 +638,9 @@ address{font-style:normal;color:rgba(240,241,237,.74);font-size:.95rem;line-heig
           <datalist id="places"></datalist>
           <p class="trip" id="trip" hidden><span>Distance <b id="tMiles"></b></span><span>Driving <b id="tTime"></b></span><span id="tKind"></span></p>
         </div>
-        <div class="q"><h3 id="qa">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labeledby="qa" id="optSize"></div></div>
-        <div class="q"><h3 id="qb">Stairs or an elevator at either end?</h3><p class="why">This is the single biggest thing that moves a moving bill.</p><div class="opts" role="radiogroup" aria-labeledby="qb" id="optAccess"></div></div>
-        <div class="q"><h3 id="qc">Do you want us to pack as well?</h3><div class="opts" role="radiogroup" aria-labeledby="qc" id="optPack"></div></div>
+        <div class="q"><h3 id="qa">How big is the place you are leaving?</h3><div class="opts" role="radiogroup" aria-labelledby="qa" id="optSize"></div></div>
+        <div class="q"><h3 id="qb">Stairs or an elevator at either end?</h3><p class="why">This is the single biggest thing that moves a moving bill.</p><div class="opts" role="radiogroup" aria-labelledby="qb" id="optAccess"></div></div>
+        <div class="q"><h3 id="qc">Do you want us to pack as well?</h3><div class="opts" role="radiogroup" aria-labelledby="qc" id="optPack"></div></div>
         <div class="q"><h3 id="qd">Anything heavy?</h3><p class="why">Tick all that apply.</p><div class="opts" id="optHeavy"></div></div>
         <div class="q"><h3>When are you moving?</h3><p class="why">Late May through September and the last days of any month are the busiest, and cost more everywhere.</p><div class="where" style="grid-template-columns:1fr"><div class="f2"><label for="inDate">Move date, optional</label><input id="inDate" type="date"></div></div></div>
       </div>
@@ -809,7 +809,7 @@ address{font-style:normal;color:rgba(240,241,237,.74);font-size:.95rem;line-heig
       </div>
     </div>
     <div class="area">
-      <svg class="map" viewBox="0 0 520 400" role="img" aria-labeledby="mT mD">
+      <svg class="map" viewBox="0 0 520 400" role="img" aria-labelledby="mT mD">
         <title id="mT">Nice Moves Michigan service area</title>
         <desc id="mD">Macomb County is the dominant shape with Lake St Clair as open water to the south east. Clinton Township is marked as the base. Sterling Heights, Shelby Township, Macomb Township, Utica, Mount Clemens, Chesterfield, Warren and St Clair Shores are marked around it. Oakland and Wayne counties form a secondary area to the west.</desc>
         <rect width="520" height="400" fill="var(--surface)"/>

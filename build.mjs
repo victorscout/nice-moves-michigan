@@ -166,11 +166,14 @@ for (const [key, entry] of Object.entries(social)) {
         `It has to start with https:// or it will not work.`);
 }
 
-if (!site.noindex && !forms.endpoint)
+const formSends = forms.netlify === true || !!forms.endpoint;
+if (forms.netlify === true && forms.endpoint)
+  die(`Pick one place for quote requests: tick "Use Netlify's built-in forms" or fill in a form endpoint, not both.`);
+if (!site.noindex && !formSends)
   die(`The site is set to appear on Google, but the quote form has nowhere to send. ` +
       `Set up the form (README, "Making the form send") before unticking "Keep out of Google".`);
 
-if (forms.endpoint && !forms.subject)
+if (formSends && !forms.netlify && !forms.subject)
   die(`"Subject line on the email you receive" cannot be empty once a form endpoint is set.`);
 
 if (!DESIGNS[design])
@@ -395,15 +398,28 @@ page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)")(?![^>]*\bmethod=)/,
 const SUCCESS_LINE =
   /form\.style\.display\s*=\s*'none';\s*sent\.classList\.add\('show'\);\s*sent\.focus\(\);/;
 
-if (forms.endpoint) {
-  if (!/^https:\/\/\S+$/.test(forms.endpoint))
-    die(`forms.endpoint must be an https address, got "${forms.endpoint}"`);
+/* The calculator summary is filled in by script, but it has to exist in the
+   HTML as built: Netlify reads the form's fields when the site is published
+   and silently drops any field it did not see then. */
+page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)"[^>]*>)/,
+  `$1<input type="hidden" name="From the price calculator" value="">`);
 
-  page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)")/,
-    `$1 action="${esc(forms.endpoint)}"`);
-
-  page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)"[^>]*>)/,
-    `$1<input type="hidden" name="_subject" value="${esc(forms.subject)}">`);
+if (formSends) {
+  if (forms.netlify === true) {
+    /* Netlify finds this form when it publishes the site, stores each request
+       and emails it to the address set under Forms > notifications. */
+    page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)")/,
+      `$1 name="quote" action="/" data-netlify="true" netlify-honeypot="_gotcha"`);
+    page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)"[^>]*>)/,
+      `$1<input type="hidden" name="form-name" value="quote">`);
+  } else {
+    if (!/^https:\/\/\S+$/.test(forms.endpoint))
+      die(`forms.endpoint must be an https address, got "${forms.endpoint}"`);
+    page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)")/,
+      `$1 action="${esc(forms.endpoint)}"`);
+    page = page.replace(/(<form[^>]*\bid="(?:rqForm|quoteForm)"[^>]*>)/,
+      `$1<input type="hidden" name="_subject" value="${esc(forms.subject)}">`);
+  }
 
   if (!SUCCESS_LINE.test(page)) die(`could not find the form's success step in ${design}`);
   page = page.replace(SUCCESS_LINE, "NM_send(form, sent);");
@@ -416,7 +432,12 @@ function NM_send(form, sent){
   sent.classList.add('show');
   sent.innerHTML = '<h3>Sending your details</h3>';
   sent.focus();
-  fetch(form.action, {
+  var netlify = form.hasAttribute('data-netlify') || !!form.querySelector('input[name="form-name"]');
+  fetch(netlify ? '/' : form.action, netlify ? {
+    method: 'POST',
+    body: new URLSearchParams(new FormData(form)).toString(),
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+  } : {
     method: 'POST',
     body: new FormData(form),
     headers: { 'Accept': 'application/json' }
@@ -444,7 +465,7 @@ function NM_send(form, sent){
     "We have it. You will get a text or call back on the number you gave us, with your price.");
 } else {
   console.warn(
-    "\n  WARNING: forms.endpoint is empty, so the quote form sends nowhere.\n" +
+    "\n  WARNING: no form service is set (Netlify forms or an endpoint), so the quote form sends nowhere.\n" +
     "  The page says so in as many words, but do not go live like this.\n" +
     "  See 'Making the form send' in the README.\n");
 }
@@ -461,10 +482,7 @@ page = page.replace("</script>", `
   var form = document.getElementById('rqForm') || document.getElementById('quoteForm');
   if (!form || !window.NM) return;
 
-  var summary = document.createElement('input');
-  summary.type = 'hidden';
-  summary.name = 'From the price calculator';
-  form.appendChild(summary);
+  var summary = form.querySelector('input[name="From the price calculator"]');
 
   function labelOf(list, id){
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].label;

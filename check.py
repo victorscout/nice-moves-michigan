@@ -269,12 +269,15 @@ def check(design):
     # the one that loses money if it is missed
     form = re.search(r'<form[^>]*id="(?:rqForm|quoteForm)"[^>]*>', html)
     ok(bool(form), "quote form present")
-    if form and 'action="https' in form.group(0):
+    if form and ('action="https' in form.group(0) or 'data-netlify="true"' in form.group(0)):
         ok('NM_send(form, sent)' in html, "the form posts to its endpoint")
+        if 'data-netlify="true"' in form.group(0):
+            ok('name="form-name" value="quote"' in html and 'name="From the price calculator"' in html,
+               "Netlify sees every field when it publishes (form-name and the calculator summary are in the HTML)")
         ok('That did not send' in html, "the form tells the visitor if the send fails")
         ok("design demonstration" not in html, "demo wording replaced")
     else:
-        note("THE QUOTE FORM SENDS NOWHERE. Set forms.endpoint before going live.")
+        note("THE QUOTE FORM SENDS NOWHERE. Tick Netlify forms or set forms.endpoint before going live.")
 
     fails = [m for lvl, m in results if lvl == "FAIL"]
     print(f"\n{'='*66}\n  {design}\n{'='*66}")

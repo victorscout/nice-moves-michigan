@@ -73,6 +73,7 @@
     }
   },
   "forms": {
+    "netlify": true,
     "endpoint": "",
     "subject": "New quote request from the website"
   },

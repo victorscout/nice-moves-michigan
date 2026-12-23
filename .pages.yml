@@ -124,9 +124,10 @@ content:
       - name: forms
         label: Where quote requests go
         type: object
-        description: Until this has an address, the form on the site sends nowhere and says so. See the README.
+        description: Where quote requests are sent. The site cannot be shown on Google until this is set.
         fields:
-          - { name: endpoint, label: Form endpoint, type: string, description: "Your Formspree address, like https://formspree.io/f/abcdwxyz" }
+          - { name: netlify, label: "Use Netlify's built-in forms", type: boolean, description: "Leave ticked. Requests arrive in Netlify under Forms and are emailed to the address set there." }
+          - { name: endpoint, label: Form endpoint, type: string, description: "Only if not using Netlify forms. A Formspree address, like https://formspree.io/f/abcdwxyz" }
           - { name: subject, label: Subject line on the email you receive, type: string }
 
       - name: photos

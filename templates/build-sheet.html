@@ -1303,11 +1303,19 @@ var NM = (function () {
        customer a distance and a long-distance label next to "we do not have
        that one on file". Each design names these parts differently, hence the
        list. */
-    ['trip', 'estTrip', 'tripRow', 'estMeta', 'peak', 'estPeak', 'peakNote']
-      .forEach(function(id){
-        var el = document.getElementById(id);
-        if(el){ el.hidden = true; el.classList.remove('on'); }
-      });
+    /* Only parts that render() sets back to hidden=false on the next
+       priceable quote go in the first list. Don't move 'peak' or 'peakNote'
+       into it: those two designs show the busy-date notice with an 'on' class
+       and never touch hidden, so hiding it here would suppress the warning
+       for the rest of the visit. */
+    ['trip', 'estTrip', 'tripRow', 'estMeta', 'estPeak'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.hidden = true; }
+    });
+    ['peak', 'peakNote'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.classList.remove('on'); }
+    });
     var metaRow = document.querySelector('.est-meta');
     if(metaRow){ metaRow.hidden = true; }
     var lines = document.getElementById('estLines');

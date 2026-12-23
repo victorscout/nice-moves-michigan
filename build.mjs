@@ -58,7 +58,12 @@ const HEADING_BLANKS = new Set(["crew_1_name", "crew_2_name", "crew_3_name"]);
 const HIDDEN_LABEL = '<span class="vh">Name to be added</span>';
 const VISUALLY_HIDDEN_CSS =
   "\n.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;" +
-  "overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}\n";
+  "overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}\n" +
+  /* The designs give rows a class with display:flex or display:grid, and a
+     class beats the browser's own [hidden] rule. Without this, every
+     `el.hidden = true` in the estimator silently does nothing and a stale
+     distance stays on screen next to "we do not have that one on file". */
+  "[hidden]{display:none !important}\n";
 
 /* 07:00 -> 7am, 20:00 -> 8pm, 13:30 -> 1:30pm */
 const hhmm = (t) => {

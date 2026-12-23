@@ -12,7 +12,7 @@
   "business": {
     "phone_display": "586.335.6990",
     "phone_e164": "+15863356990",
-    "email": "hello@nicemovesmi.com",
+    "email": "Nicemoves25@gmail.com",
     "address_street": "21366 Hall Rd, Unit 4166",
     "address_city": "Clinton Township, MI 48038",
     "address_locality": "Clinton Township",
@@ -59,8 +59,8 @@
       "url": ""
     },
     "instagram": {
-      "live": false,
-      "url": ""
+      "live": true,
+      "url": "https://www.instagram.com/nicemovesmi"
     },
     "bbb": {
       "live": false,
@@ -74,7 +74,7 @@
   "fields": {
     "usdot": "",
     "mc": "",
-    "state_reg": "",
+    "state_reg": "333629337",
     "fv_deductible": "",
     "fv_per_1000": "",
     "late_minutes": "",

@@ -21,7 +21,7 @@ dist/                 what gets served. Generated — never edit, never commit.
 In `content/site.json`:
 
 ```json
-"url":   "https://nicemovesmi.com",
+"url":   "https://nicemovesmichigan.com",
 "email": "Nicemoves25@gmail.com",
 ```
 
@@ -42,7 +42,7 @@ numbers, and you cannot take those back from anyone who saw them.
 sells at cost with free WHOIS privacy and no renewal price jump. Porkbun is
 the good alternative.
 
-**2. Set up email on it, before anything else needs it.** Google Workspace or
+**2. Email (optional for now).** The site uses Carlos's Gmail, Nicemoves25@gmail.com, which works as it is. If he later wants an address on the domain: Google Workspace or
 Fastmail. Add the SPF, DKIM and DMARC records they give you at the same time.
 Skip those three and the quotes this business sends will land in Gmail's spam
 folder, which is a slow and invisible way to lose work. Then set
@@ -81,7 +81,7 @@ advertising interstate work is required to show its USDOT number. Do this
 before the domain is pointing at anything, not after.
 
 **7. Now point the domain at it.** Pages → your project → Custom domains. Add
-**both** `nicemovesmi.com` and `www.nicemovesmi.com`, then add a Redirect
+**both** `nicemovesmichigan.com` and `www.nicemovesmichigan.com`, then add a Redirect
 Rule on the zone sending `www` to the bare domain with a 301. Without the
 `www` entry, anyone who types it gets nothing; with both and no redirect, you
 have the same site on two addresses competing with each other in search.

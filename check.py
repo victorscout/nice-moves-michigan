@@ -198,8 +198,8 @@ def check(design):
     blanks = html.count('<span class="blank">')
     if blanks:
         note(f"{blanks} figures still show as ruled blanks (USDOT, guarantees, etc.)")
-    if "nicemovesmi.com" in html:
-        note("domain is still the placeholder nicemovesmi.com")
+    if "github.io" in html:
+        note("canonical still points at the github.io preview")
 
     # A mistyped ARIA attribute fails silently: the browser ignores it and the
     # control just has no name. aria-labeledby (one l) cost this page four

@@ -105,7 +105,7 @@ if (!Array.isArray(business.areas_served) || !business.areas_served.length)
   die(`"business.areas_served" has to be a list of town names; Google reads it.`);
 
 if (!/^https:\/\/[^\s/]+\/?$/.test(site.url))
-  die(`"Website address" should be just the domain, like https://nicemovesmi.com, got "${site.url}"`);
+  die(`"Website address" should be just the domain, like https://nicemovesmichigan.com, got "${site.url}"`);
 
 /* A rate of 0 is not a rate. The old code divided deposit_percent by 100
    before checking it, and "" / 100 is 0 in JavaScript, so clearing the box

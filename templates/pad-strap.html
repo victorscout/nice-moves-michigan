@@ -1763,6 +1763,10 @@ window.NM = NM;
         if(raf === null){ last = performance.now(); raf = requestAnimationFrame(step); }
       },
       set:function(t){ if(raf){cancelAnimationFrame(raf); raf=null;} v = vel = 0; v = target = t; onFrame(v); },
+      /* Stop without painting. The caller is about to put its own words where
+         this number lives, and a frame landing after that would overwrite
+         them with a price. */
+      stop:function(){ if(raf){cancelAnimationFrame(raf); raf=null;} target = v; vel = 0; },
       get:function(){ return v; }
     };
   }
@@ -1920,7 +1924,15 @@ window.NM = NM;
 
   function render(){
     var q = NM.quote();
-    if (q && q.unpriceable){ NM.sayUnpriceable(q.unpriceable); return; }
+    if (q && q.unpriceable){
+      /* The headline is spring-animated. Left running, its next frame writes
+         a dollar figure straight over "we need a town we recognize", so the
+         page shows a confident price for a place it just said it cannot
+         find. Stop the springs before the message goes in. */
+      lowS.stop(); highS.stop(); lastShown = null;
+      NM.sayUnpriceable(q.unpriceable);
+      return;
+    }
     var range = document.getElementById('estRange'), sub = document.getElementById('estSub');
     var lines = document.getElementById('estLines'), trip = document.getElementById('tripRow');
     var peak = document.getElementById('peakNote');
